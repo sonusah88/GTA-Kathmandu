@@ -202,7 +202,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     scene.add(m);
   }
 
-  // 68,674 Architectural Kathmandu Buildings + Rooftop Water Tanks!
+  // 68,674 Architectural Kathmandu Buildings + Lightweight Rooftop Water Tanks
   const facTex = createKathmanduFacadeTextures();
   const bldgMat = new THREE.MeshStandardMaterial({
     map: facTex.map,
@@ -214,14 +214,15 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   });
   const bldgGeo = new THREE.BoxGeometry(1, 1, 1);
   const bldgInst = new THREE.InstancedMesh(bldgGeo, bldgMat, buildings.length);
-  bldgInst.castShadow = true;
+  bldgInst.castShadow = false; // Performance Recovery default (toggled in High mode)
   bldgInst.receiveShadow = true;
 
-  // Rooftop polyethylene black/blue water tanks (every 2nd building)
-  const tankCount = Math.floor(buildings.length / 2);
-  const tankGeo = new THREE.CylinderGeometry(0.62, 0.62, 1.35, 10);
-  const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.08 });
+  // Lightweight 4-sided rooftop water tanks (every 3rd building)
+  const tankCount = Math.floor(buildings.length / 3);
+  const tankGeo = new THREE.BoxGeometry(1.15, 1.3, 1.15);
+  const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05 });
   const tankInst = new THREE.InstancedMesh(tankGeo, tankMat, tankCount);
+  tankInst.visible = false; // Hidden in Performance Recovery mode; enabled in High mode
 
   const palette = [0xebd8be, 0xd8a888, 0xc9d7e3, 0xe8e2d5, 0xc47760, 0xbbc4cf];
   const tankCols = [0x141619, 0x1e4d8c];
@@ -239,8 +240,8 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     col.setHex(palette[pIdx]);
     bldgInst.setColorAt(i, col);
 
-    if (i % 2 === 0 && tIdx < tankCount) {
-      dummy.position.set(x + (i % 3 - 1) * 1.1, y + h + 0.68, z);
+    if (i % 3 === 0 && tIdx < tankCount) {
+      dummy.position.set(x, y + h + 0.65, z);
       dummy.rotation.set(0, 0, 0);
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
@@ -256,29 +257,29 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   if (tankInst.instanceColor) tankInst.instanceColor.needsUpdate = true;
   scene.add(bldgInst, tankInst);
 
-  // Vegetation (2,400 Kathmandu Trees along parks, riverbanks & arterial avenues)
+  // Vegetation (1,200 lightweight Kathmandu Trees along parks, riverbanks & arterial avenues)
   const treePositions = [];
   for (const p of worldData.parks) {
     if (p.aero || p.pts.length < 3) continue;
-    for (let k = 0; k < p.pts.length; k += 2) {
+    for (let k = 0; k < p.pts.length; k += 3) {
       const [px, , pz] = p.pts[k];
       treePositions.push([px, terrainSampler(px, pz), pz]);
     }
   }
-  for (let i = 0; i < worldData.roads.length && treePositions.length < 2400; i += 3) {
+  for (let i = 0; i < worldData.roads.length && treePositions.length < 1200; i += 5) {
     const r = worldData.roads[i];
     if (!(r.hw.includes("trunk") || r.hw.includes("primary") || r.hw.includes("secondary"))) continue;
-    for (let j = 0; j < r.pts.length; j += 2) {
+    for (let j = 0; j < r.pts.length; j += 3) {
       const [rx, , rz] = r.pts[j];
       const ox = rx + ((i + j) % 2 === 0 ? 9.5 : -9.5);
       treePositions.push([ox, terrainSampler(ox, rz), rz]);
     }
   }
   const treeCount = treePositions.length;
-  const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.32, 3.6, 7), new THREE.MeshStandardMaterial({ color: 0x5c4433, roughness: 0.95 }), treeCount);
-  const crownInst = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(2.6, 1), new THREE.MeshStandardMaterial({ roughness: 0.85 }), treeCount);
-  crownInst.castShadow = true;
-  const treePalette = [0x356936, 0x417a3d, 0x2c5930, 0x7656a8]; // Includes purple Jacaranda accent near Tundikhel/Ghantaghar!
+  const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.30, 3.6, 5), new THREE.MeshStandardMaterial({ color: 0x5c4433, roughness: 0.95 }), treeCount);
+  const crownInst = new THREE.InstancedMesh(new THREE.OctahedronGeometry(2.6, 0), new THREE.MeshStandardMaterial({ roughness: 0.85 }), treeCount);
+  crownInst.castShadow = false;
+  const treePalette = [0x356936, 0x417a3d, 0x2c5930, 0x7656a8];
   for (let i = 0; i < treeCount; i++) {
     const [tx, ty, tz] = treePositions[i];
     dummy.position.set(tx, ty + 1.8, tz);
@@ -444,6 +445,9 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
 
   return {
     bldgMat,
+    bldgInst,
+    tankInst,
+    crownInst,
     roadMats,
     lampMat,
     nightLightsGroup,

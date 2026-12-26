@@ -71,10 +71,10 @@ export class VehiclePhysicsController {
     this.colliderGrid = colliderGrid;
     this.accum = 0;
 
-    this.x = 1314.95; // Koteshwor First Playable Spawn
-    this.y = terrainSampler(this.x, 1323.09);
-    this.z = 1323.09;
-    this.heading = Math.PI * 0.78;
+    this.x = 1325.0; // Koteshwor Ring Road LHT lane (northbound toward Tinkune)
+    this.y = terrainSampler(this.x, 1318.0);
+    this.z = 1318.0;
+    this.heading = Math.PI; // Facing North (-Z) along Koteshwor -> Tinkune Ring Road
     this.vx = 0;
     this.vz = 0;
     this.vy = 0;

@@ -168,13 +168,12 @@ export function buildVehicleRig(spec) {
   });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1d2128, roughness: 0.75, metalness: 0.15 });
   const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.15, metalness: 0.92 });
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0x1a2c38,
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0x182b3a,
     roughness: 0.08,
-    metalness: 0.1,
-    transmission: 0.45,
+    metalness: 0.35,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.68,
   });
   const dashMat = new THREE.MeshStandardMaterial({ color: 0x1f242b, roughness: 0.85 });
   const seatMat = new THREE.MeshStandardMaterial({ color: 0x3b332d, roughness: 0.85 });

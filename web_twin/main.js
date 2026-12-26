@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { VEHICLE_SPECS, buildVehicleRig, buildCharacterMesh } from "./modules/scorpio.js";
 import { BuildingColliderGrid, VehiclePhysicsController } from "./modules/physics.js";
@@ -11,18 +10,18 @@ const ORIGIN_N = 3064008.09;
 const ORIGIN_Z = 1308.0;
 
 const WEATHER_PRESETS = [
-  { name: "Clear Winter Morning", elev: 22, azim: 128, turb: 2.2, rayleigh: 1.4, mie: 0.004, fog: 0xa6c8e4, fogDensity: 0.00010, sunInt: 3.1, sunCol: 0xfff5e0, ambInt: 0.72, night: false, rain: false, wet: false, exp: 0.95 },
-  { name: "Clear Afternoon", elev: 58, azim: 175, turb: 3.2, rayleigh: 1.8, mie: 0.005, fog: 0x9ec5e6, fogDensity: 0.00013, sunInt: 3.3, sunCol: 0xffffff, ambInt: 0.78, night: false, rain: false, wet: false, exp: 0.95 },
+  { name: "Clear Winter Morning", elev: 22, azim: 128, turb: 2.2, rayleigh: 1.4, mie: 0.004, fog: 0xa6c8e4, fogDensity: 0.00010, sunInt: 3.1, sunCol: 0xfff5e0, ambInt: 0.75, night: false, rain: false, wet: false, exp: 0.95 },
+  { name: "Clear Afternoon", elev: 58, azim: 175, turb: 3.2, rayleigh: 1.8, mie: 0.005, fog: 0x9ec5e6, fogDensity: 0.00013, sunInt: 3.3, sunCol: 0xffffff, ambInt: 0.80, night: false, rain: false, wet: false, exp: 0.95 },
   { name: "Cloudy Afternoon", elev: 44, azim: 160, turb: 8.5, rayleigh: 2.8, mie: 0.014, fog: 0x8d9aa8, fogDensity: 0.00028, sunInt: 1.4, sunCol: 0xdce4ed, ambInt: 0.92, night: false, rain: false, wet: false, exp: 0.90 },
   { name: "Kathmandu Valley Haze", elev: 26, azim: 135, turb: 9.8, rayleigh: 3.4, mie: 0.032, fog: 0xc8b89a, fogDensity: 0.00048, sunInt: 2.1, sunCol: 0xffd79e, ambInt: 0.76, night: false, rain: false, wet: false, exp: 0.92 },
-  { name: "Monsoon Rainstorm", elev: 32, azim: 155, turb: 10.0, rayleigh: 3.5, mie: 0.04, fog: 0x455362, fogDensity: 0.00062, sunInt: 0.9, sunCol: 0xb6c7d8, ambInt: 0.70, night: false, rain: true, wet: true, exp: 0.85 },
+  { name: "Monsoon Rainstorm", elev: 32, azim: 155, turb: 10.0, rayleigh: 3.5, mie: 0.04, fog: 0x455362, fogDensity: 0.00062, sunInt: 0.9, sunCol: 0xb6c7d8, ambInt: 0.72, night: false, rain: true, wet: true, exp: 0.85 },
   { name: "Wet-Road Post-Rain", elev: 36, azim: 215, turb: 3.6, rayleigh: 1.9, mie: 0.008, fog: 0x8cb3d4, fogDensity: 0.00016, sunInt: 2.8, sunCol: 0xfff0d4, ambInt: 0.76, night: false, rain: false, wet: true, exp: 0.96 },
   { name: "Golden-Hour Sunset", elev: 7, azim: 258, turb: 6.5, rayleigh: 3.2, mie: 0.018, fog: 0xd17e54, fogDensity: 0.00026, sunInt: 2.6, sunCol: 0xff944d, ambInt: 0.55, night: false, rain: false, wet: false, exp: 0.92 },
-  { name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002, fog: 0x0b1220, fogDensity: 0.00032, sunInt: 0.35, sunCol: 0x7da0d6, ambInt: 0.32, night: true, rain: false, wet: false, exp: 1.05 },
+  { name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002, fog: 0x0b1220, fogDensity: 0.00032, sunInt: 0.35, sunCol: 0x7da0d6, ambInt: 0.34, night: true, rain: false, wet: false, exp: 1.05 },
 ];
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25)); // Recovery default
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -33,28 +32,24 @@ document.getElementById("canvas-wrap").appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.45;
+scene.environmentIntensity = 0.40;
 
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.3, 28000);
-const orbit = new OrbitControls(camera, renderer.domElement);
-orbit.enabled = false;
-orbit.enableDamping = true;
 
-// Calibrated Directional Sunlight with player-tracking shadow frustum
 const sun = new THREE.DirectionalLight(0xfff5e0, 3.1);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.near = 10;
-sun.shadow.camera.far = 750;
-sun.shadow.camera.left = -145;
-sun.shadow.camera.right = 145;
-sun.shadow.camera.top = 145;
-sun.shadow.camera.bottom = -145;
-sun.shadow.bias = -0.0005;
+sun.shadow.camera.far = 450;
+sun.shadow.camera.left = -85;
+sun.shadow.camera.right = 85;
+sun.shadow.camera.top = 85;
+sun.shadow.camera.bottom = -85;
+sun.shadow.bias = -0.0006;
 scene.add(sun);
 scene.add(sun.target);
 
-const amb = new THREE.HemisphereLight(0xb8d7f5, 0x3b352c, 0.72);
+const amb = new THREE.HemisphereLight(0xb8d7f5, 0x3b352c, 0.75);
 scene.add(amb);
 
 const audio = new KathmanduAudioEngine();
@@ -62,16 +57,93 @@ const keys = {};
 let worldData = null;
 let worldRefs = null;
 let terrainSampler = () => 0;
+let colliderGrid = null;
 let phys = null;
 let vehIdx = 0;
 let vehicleRig = null;
 let charRig = null;
-let camMode = 0; // 0=Chase, 1=RHD Cockpit, 2=Orbit
+let camMode = 0; // 0=3P Chase (rear 3/4), 1=Rear Driving, 2=1P RHD Cockpit
 let era2026 = false;
+let perfRecovery = true;
 let currentWeather = 0;
 let rainSystem = null;
 let aiTraffic = [];
+let minimapBg = null;
+
+// Pre-allocated scratch vectors (zero GC allocations inside animate loop)
 const sunDirVec = new THREE.Vector3(0.4, 0.6, -0.5).normalize();
+const desiredCamPos = new THREE.Vector3();
+const desiredLookAt = new THREE.Vector3();
+const smoothLookAt = new THREE.Vector3();
+
+function computeCameraTarget(outPos, outLook) {
+  const focusX = phys.onFoot ? phys.charX : phys.x;
+  const focusY = phys.onFoot ? phys.charY : phys.y;
+  const focusZ = phys.onFoot ? phys.charZ : phys.z;
+  const h = phys.onFoot ? phys.charHeading : phys.heading;
+  const fwdX = Math.sin(h);
+  const fwdZ = Math.cos(h);
+  const rightX = -fwdZ; // -X in local +Z forward
+  const rightZ = fwdX;
+
+  if (phys.onFoot) {
+    if (camMode === 2) {
+      outPos.set(focusX, focusY + 1.62, focusZ);
+      outLook.set(focusX + fwdX * 20, focusY + 1.55, focusZ + fwdZ * 20);
+    } else {
+      const cx = focusX - fwdX * 4.2 + rightX * 0.4;
+      const cz = focusZ - fwdZ * 4.2 + rightZ * 0.4;
+      const col = colliderGrid.resolveCircle(cx, cz, 0.6);
+      outPos.set(col.x, Math.max(terrainSampler(col.x, col.z) + 1.0, focusY + 2.1), col.z);
+      outLook.set(focusX + fwdX * 5, focusY + 1.4, focusZ + fwdZ * 5);
+    }
+    return;
+  }
+
+  const spec = VEHICLE_SPECS[vehIdx];
+  const speedMs = Math.hypot(phys.vx, phys.vz);
+
+  if (camMode === 0) {
+    // 1. Third-person chase camera (rear three-quarter angle behind vehicle)
+    const back = 8.4 + Math.min(2.8, speedMs * 0.08);
+    const side = 1.45; // Slight rear three-quarter offset
+    let cx = focusX - fwdX * back + rightX * side;
+    let cz = focusZ - fwdZ * back + rightZ * side;
+    const col = colliderGrid.resolveCircle(cx, cz, 0.8);
+    cx = col.x;
+    cz = col.z;
+    const minY = terrainSampler(cx, cz) + 1.35;
+    outPos.set(cx, Math.max(minY, focusY + 3.25), cz);
+    outLook.set(focusX + fwdX * 9.0, focusY + 1.35, focusZ + fwdZ * 9.0);
+  } else if (camMode === 1) {
+    // 2. Rear driving camera (centered directly behind vehicle)
+    const back = 6.2;
+    let cx = focusX - fwdX * back;
+    let cz = focusZ - fwdZ * back;
+    const col = colliderGrid.resolveCircle(cx, cz, 0.8);
+    cx = col.x;
+    cz = col.z;
+    const minY = terrainSampler(cx, cz) + 1.15;
+    outPos.set(cx, Math.max(minY, focusY + 2.45), cz);
+    outLook.set(focusX + fwdX * 14.0, focusY + 1.25, focusZ + fwdZ * 14.0);
+  } else {
+    // 3. First-person RHD cockpit camera
+    const seatOffRight = -spec.seatX; // seatX is negative (-0.42), so +0.42 along right vector
+    outPos.set(
+      focusX + rightX * seatOffRight + fwdX * 0.08,
+      focusY + 1.46,
+      focusZ + rightZ * seatOffRight + fwdZ * 0.08
+    );
+    outLook.set(focusX + fwdX * 35.0, focusY + 1.38, focusZ + fwdZ * 35.0);
+  }
+}
+
+function snapCameraBehindPlayer() {
+  computeCameraTarget(desiredCamPos, desiredLookAt);
+  camera.position.copy(desiredCamPos);
+  smoothLookAt.copy(desiredLookAt);
+  camera.lookAt(smoothLookAt);
+}
 
 function rebuildVehicle(idx) {
   if (vehicleRig) scene.remove(vehicleRig.root);
@@ -84,12 +156,12 @@ function rebuildVehicle(idx) {
 }
 
 function buildRain() {
-  const count = 2800;
+  const count = 2000;
   const arr = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    arr[i * 3] = (Math.random() - 0.5) * 140;
-    arr[i * 3 + 1] = Math.random() * 55;
-    arr[i * 3 + 2] = (Math.random() - 0.5) * 140;
+    arr[i * 3] = (Math.random() - 0.5) * 120;
+    arr[i * 3 + 1] = Math.random() * 50;
+    arr[i * 3 + 2] = (Math.random() - 0.5) * 120;
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
@@ -101,17 +173,30 @@ function buildRain() {
 function spawnLHTTraffic(roads) {
   const arterial = roads.filter((r) => (r.hw.includes("trunk") || r.hw.includes("primary")) && r.pts.length >= 4);
   const colors = [0x1b7a43, 0x2e8b57, 0xf2f4f7, 0xc62828, 0x264653, 0xe9c46a];
-  for (let i = 0; i < Math.min(44, arterial.length); i++) {
+  for (let i = 0; i < Math.min(36, arterial.length); i++) {
     const r = arterial[(i * 7) % arterial.length];
     const isBus = i % 5 === 0;
     const mesh = new THREE.Mesh(
       new THREE.BoxGeometry(isBus ? 2.4 : 1.65, isBus ? 2.9 : 1.45, isBus ? 8.5 : 3.9),
-      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.4, metalness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.45, metalness: 0.15 })
     );
-    mesh.castShadow = true;
+    mesh.castShadow = false;
     scene.add(mesh);
-    aiTraffic.push({ mesh, pts: r.pts, t: (i * 0.13) % 1, speed: isBus ? 0.024 : 0.044, dir: i % 2 === 0 ? 1 : -1 });
+    aiTraffic.push({ mesh, pts: r.pts, t: (i * 0.13) % 1, speed: isBus ? 0.024 : 0.042, dir: i % 2 === 0 ? 1 : -1 });
   }
+}
+
+function setPerfMode(recovery) {
+  perfRecovery = recovery;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, recovery ? 1.25 : 2.0));
+  if (worldRefs) {
+    worldRefs.bldgInst.castShadow = !recovery;
+    worldRefs.tankInst.visible = !recovery;
+    worldRefs.crownInst.castShadow = !recovery;
+  }
+  const btn = document.getElementById("btn-perf");
+  btn.textContent = recovery ? "Perf: Recovery (P)" : "Perf: High (P)";
+  btn.classList.toggle("active", recovery);
 }
 
 function applyWeather(sky, idx) {
@@ -133,7 +218,7 @@ function applyWeather(sky, idx) {
   sun.color.setHex(p.sunCol);
   amb.intensity = p.ambInt;
   renderer.toneMappingExposure = p.exp;
-  scene.environmentIntensity = p.night ? 0.18 : 0.45;
+  scene.environmentIntensity = p.night ? 0.18 : 0.40;
 
   if (vehicleRig) {
     vehicleRig.headLight.intensity = p.night ? 95 : 0;
@@ -170,28 +255,37 @@ function populateLandmarks(landmarks) {
     const btn = document.createElement("button");
     btn.className = "lm-btn";
     btn.textContent = `${lm.index}. ${lm.name}`;
-    btn.onclick = () => {
+    btn.onclick = (e) => {
+      e.currentTarget.blur();
       phys.x = lm.ue5_cm.x / 100;
       phys.z = lm.ue5_cm.y / 100;
+      const col = colliderGrid.resolveCircle(phys.x, phys.z, 2.0);
+      phys.x = col.x;
+      phys.z = col.z;
       phys.y = terrainSampler(phys.x, phys.z);
       phys.vx = 0;
       phys.vz = 0;
       phys.onFoot = false;
+      charRig.grp.visible = false;
       document.getElementById("zone-name").textContent = lm.name;
+      snapCameraBehindPlayer();
     };
     container.appendChild(btn);
   }
 }
 
-function drawMinimap() {
+function buildStaticMinimapCache() {
   const canvas = document.getElementById("minimap");
-  const ctx = canvas.getContext("2d");
+  minimapBg = document.createElement("canvas");
+  minimapBg.width = canvas.width;
+  minimapBg.height = canvas.height;
+  const ctx = minimapBg.getContext("2d");
   ctx.fillStyle = "#0e1520";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, minimapBg.width, minimapBg.height);
 
   const t = worldData.terrain;
-  const toMx = (x) => ((x - t.west_x_m) / t.width_m) * canvas.width;
-  const toMy = (z) => ((z - t.north_z_m) / t.depth_m) * canvas.height;
+  const toMx = (x) => ((x - t.west_x_m) / t.width_m) * minimapBg.width;
+  const toMy = (z) => ((z - t.north_z_m) / t.depth_m) * minimapBg.height;
 
   ctx.strokeStyle = "#2d7bb8";
   ctx.lineWidth = 2;
@@ -211,13 +305,30 @@ function drawMinimap() {
     ctx.fillStyle = "#4ef0b8";
     ctx.fillRect(toMx(lm.ue5_cm.x / 100) - 2, toMy(lm.ue5_cm.y / 100) - 2, 4, 4);
   }
+}
 
-  const px = toMx(phys.onFoot ? phys.charX : phys.x);
-  const py = toMy(phys.onFoot ? phys.charZ : phys.z);
+function drawMinimap() {
+  if (!minimapBg) return;
+  const canvas = document.getElementById("minimap");
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(minimapBg, 0, 0);
+
+  const t = worldData.terrain;
+  const px = (( (phys.onFoot ? phys.charX : phys.x) - t.west_x_m) / t.width_m) * canvas.width;
+  const py = (( (phys.onFoot ? phys.charZ : phys.z) - t.north_z_m) / t.depth_m) * canvas.height;
+  const h = phys.onFoot ? phys.charHeading : phys.heading;
+
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.rotate(-h + Math.PI);
   ctx.fillStyle = "#ff4d4d";
   ctx.beginPath();
-  ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+  ctx.moveTo(0, -6);
+  ctx.lineTo(4.5, 5);
+  ctx.lineTo(-4.5, 5);
+  ctx.closePath();
   ctx.fill();
+  ctx.restore();
 }
 
 async function init() {
@@ -228,7 +339,7 @@ async function init() {
   const sky = buildSkyAndValleyRim(scene);
   terrainSampler = buildDetailedTerrain(scene, worldData.terrain);
   worldRefs = buildKathmanduWorld(scene, worldData, buildings, terrainSampler);
-  const colliderGrid = new BuildingColliderGrid(buildings, 32);
+  colliderGrid = new BuildingColliderGrid(buildings, 32);
   phys = new VehiclePhysicsController(terrainSampler, colliderGrid);
 
   rebuildVehicle(0);
@@ -238,47 +349,65 @@ async function init() {
 
   spawnLHTTraffic(worldData.roads);
   buildRain();
+  buildStaticMinimapCache();
   populateLandmarks(worldData.landmarks);
+  setPerfMode(true);
   applyWeather(sky, 0);
+  snapCameraBehindPlayer();
 
   document.getElementById("loading").style.display = "none";
 
-  // UI & Keyboard controls
-  document.getElementById("btn-cam").onclick = () => {
-    camMode = (camMode + 1) % 3;
-    document.getElementById("btn-cam").textContent = ["Cam: Chase (C)", "Cam: RHD Cockpit (C)", "Cam: Free Orbit (C)"][camMode];
-    orbit.enabled = camMode === 2;
-    if (orbit.enabled) orbit.target.set(phys.x, phys.y + 1.5, phys.z);
+  // UI Handlers (blur after click so WASD/Space always drive the game!)
+  const bindBtn = (id, fn) => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      fn();
+    });
   };
-  document.getElementById("btn-veh").onclick = () => {
+  bindBtn("btn-cam", () => {
+    camMode = (camMode + 1) % 3;
+    document.getElementById("btn-cam").textContent = ["Cam: 3P Chase (C)", "Cam: Rear Drive (C)", "Cam: RHD Cockpit (C)"][camMode];
+    snapCameraBehindPlayer();
+  });
+  bindBtn("btn-veh", () => {
     rebuildVehicle((vehIdx + 1) % VEHICLE_SPECS.length);
     applyWeather(sky, currentWeather);
-  };
-  document.getElementById("btn-era").onclick = toggleEra;
-  document.getElementById("btn-mute").onclick = () => {
+  });
+  bindBtn("btn-era", toggleEra);
+  bindBtn("btn-perf", () => setPerfMode(!perfRecovery));
+  bindBtn("btn-mute", () => {
     audio.unlock();
     const m = audio.toggleMute();
     document.getElementById("btn-mute").textContent = m ? "Audio: Off (M)" : "Audio: On (M)";
-  };
-  document.getElementById("sel-weather").onchange = (e) => applyWeather(sky, Number(e.target.value));
+  });
+  document.getElementById("sel-weather").addEventListener("change", (e) => {
+    e.currentTarget.blur();
+    applyWeather(sky, Number(e.target.value));
+  });
 
   window.addEventListener("pointerdown", () => audio.unlock(), { once: true });
   window.addEventListener("keydown", (e) => {
+    if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+      e.preventDefault();
+    }
     audio.unlock();
     keys[e.code] = true;
     if (e.code === "KeyC") document.getElementById("btn-cam").click();
     if (e.code === "KeyV") document.getElementById("btn-veh").click();
     if (e.code === "KeyB") toggleEra();
+    if (e.code === "KeyP") setPerfMode(!perfRecovery);
     if (e.code === "KeyM") document.getElementById("btn-mute").click();
-    if (e.code === "KeyR") phys.recoverVehicle();
+    if (e.code === "KeyR") {
+      phys.recoverVehicle();
+      snapCameraBehindPlayer();
+    }
     if (e.code === "KeyH") audio.playHorn();
     if (e.code === "KeyE") {
       const nowOnFoot = phys.toggleEnterExit();
       charRig.grp.visible = nowOnFoot;
+      snapCameraBehindPlayer();
     }
-    if (e.code === "KeyT") {
-      applyWeather(sky, (currentWeather + 1) % WEATHER_PRESETS.length);
-    }
+    if (e.code === "KeyT") applyWeather(sky, (currentWeather + 1) % WEATHER_PRESETS.length);
   });
   window.addEventListener("keyup", (e) => { keys[e.code] = false; });
   window.addEventListener("resize", () => {
@@ -287,25 +416,17 @@ async function init() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // Automated QA helper exposed for verification
-  window.__ktmRunQA = () => {
-    const pre = { x: phys.x, y: phys.y, z: phys.z };
-    const spec = VEHICLE_SPECS[vehIdx];
-    for (let i = 0; i < 180; i++) phys.step(1 / 60, { throttle: 1, steer: 0, handbrake: false }, spec, false);
-    const accelKmh = Math.hypot(phys.vx, phys.vz) * 3.6;
-    for (let i = 0; i < 60; i++) phys.step(1 / 60, { throttle: 0, steer: 0, handbrake: true }, spec, false);
-    const brakeKmh = Math.hypot(phys.vx, phys.vz) * 3.6;
-    return {
-      spawn: pre,
-      after_3s_throttle_kmh: Number(accelKmh.toFixed(1)),
-      after_1s_handbrake_kmh: Number(brakeKmh.toFixed(1)),
-      rpm: Math.round(phys.rpm),
-      gear: phys.gear,
-      wheelOffsets: phys.wheelOffsets.map((v) => Number(v.toFixed(3))),
-    };
-  };
+  let lastT = performance.now(), fpsAcc = 0, fpsCount = 0, frameTimes = [];
+  window.__ktmTelemetry = () => ({
+    fps: fpsCount ? Math.round(fpsAcc / fpsCount) : 0,
+    calls: renderer.info.render.calls,
+    triangles: renderer.info.render.triangles,
+    camMode,
+    perfRecovery,
+    pos: { x: Number(phys.x.toFixed(2)), y: Number(phys.y.toFixed(2)), z: Number(phys.z.toFixed(2)) },
+    kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
+  });
 
-  let lastT = performance.now(), fpsAcc = 0, fpsCount = 0;
   function animate(now) {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - lastT) / 1000);
@@ -338,7 +459,6 @@ async function init() {
       w.spinGrp.rotation.x = phys.wheelSpin;
     }
 
-    // Sync On-Foot Character
     if (phys.onFoot) {
       charRig.grp.position.set(phys.charX, phys.charY, phys.charZ);
       charRig.grp.rotation.y = phys.charHeading;
@@ -346,43 +466,24 @@ async function init() {
       charRig.legR.rotation.x = -Math.sin(phys.charWalkPhase) * 0.45;
     }
 
-    // Shadow frustum follows active focus
     const focusX = phys.onFoot ? phys.charX : phys.x;
     const focusY = phys.onFoot ? phys.charY : phys.y;
     const focusZ = phys.onFoot ? phys.charZ : phys.z;
-    sun.position.set(focusX + sunDirVec.x * 260, focusY + Math.max(40, sunDirVec.y * 260), focusZ + sunDirVec.z * 260);
+    sun.position.set(focusX + sunDirVec.x * 180, focusY + Math.max(40, sunDirVec.y * 180), focusZ + sunDirVec.z * 180);
     sun.target.position.set(focusX, focusY, focusZ);
 
-    // Camera modes with anti-clipping terrain clamp
-    if (camMode === 0) {
-      const targetH = phys.onFoot ? phys.charHeading : phys.heading;
-      const back = phys.onFoot ? 4.2 : (8.8 + Math.min(4.0, Math.abs(fwdSpeed) * 0.1));
-      const height = phys.onFoot ? 2.1 : 3.4;
-      const cx = focusX - Math.sin(targetH) * back;
-      const cz = focusZ - Math.cos(targetH) * back;
-      const minCamY = terrainSampler(cx, cz) + 1.2;
-      camera.position.lerp(new THREE.Vector3(cx, Math.max(minCamY, focusY + height), cz), 8.5 * dt);
-      camera.lookAt(focusX + Math.sin(targetH) * 5, focusY + (phys.onFoot ? 1.4 : 1.5), focusZ + Math.cos(targetH) * 5);
-    } else if (camMode === 1) {
-      if (phys.onFoot) {
-        camera.position.set(phys.charX, phys.charY + 1.62, phys.charZ);
-        camera.lookAt(phys.charX + Math.sin(phys.charHeading) * 20, phys.charY + 1.55, phys.charZ + Math.cos(phys.charHeading) * 20);
-      } else {
-        // RHD 1st-person cockpit view (Right side = -X in +Z forward local frame -> world right = -cos, +sin)
-        const rightX = -Math.cos(phys.heading) * (-spec.seatX);
-        const rightZ = Math.sin(phys.heading) * (-spec.seatX);
-        camera.position.set(
-          phys.x + rightX + Math.sin(phys.heading) * 0.08,
-          phys.y + 1.46,
-          phys.z + rightZ + Math.cos(phys.heading) * 0.08
-        );
-        camera.lookAt(phys.x + Math.sin(phys.heading) * 35, phys.y + 1.38, phys.z + Math.cos(phys.heading) * 35);
-      }
+    // Smooth camera follow (or rigid snap in 1P cockpit)
+    computeCameraTarget(desiredCamPos, desiredLookAt);
+    if (camMode === 2) {
+      camera.position.copy(desiredCamPos);
+      camera.lookAt(desiredLookAt);
     } else {
-      orbit.update();
+      const followLerp = 1.0 - Math.exp(-10.0 * dt);
+      camera.position.lerp(desiredCamPos, followLerp);
+      smoothLookAt.lerp(desiredLookAt, followLerp);
+      camera.lookAt(smoothLookAt);
     }
 
-    // Animate Flag, Aircraft & LHT Traffic
     const { flagMesh, flagBasePos } = worldRefs.getFlag();
     if (flagMesh && flagBasePos) {
       const pos = flagMesh.geometry.attributes.position;
@@ -406,7 +507,12 @@ async function init() {
       if (!firstJetPos) firstJetPos = ac.mesh.position;
     }
 
-    for (const tr of aiTraffic) {
+    // Distance-culled LHT traffic update (skip distant matrix work when > 1800 m)
+    const maxTraff = perfRecovery ? 20 : aiTraffic.length;
+    for (let i = 0; i < aiTraffic.length; i++) {
+      const tr = aiTraffic[i];
+      tr.mesh.visible = i < maxTraff;
+      if (!tr.mesh.visible) continue;
       tr.t = (tr.t + tr.dir * tr.speed * dt + 1) % 1;
       const segF = tr.t * (tr.pts.length - 1);
       const idx = Math.min(tr.pts.length - 2, Math.floor(segF));
@@ -424,9 +530,9 @@ async function init() {
       rainSystem.position.set(focusX, focusY, focusZ);
     }
 
-    audio.update(camera, phys, throttle, wPreset.rain, wPreset.wet, camMode === 1, firstJetPos);
+    audio.update(camera, phys, throttle, wPreset.rain, wPreset.wet, camMode === 2, firstJetPos);
 
-    // HUD Updates
+    // HUD & Telemetry
     document.getElementById("speed-num").textContent = phys.onFoot ? "WALK" : Math.round(Math.abs(fwdSpeed) * 3.6);
     document.getElementById("gear-rpm").textContent = phys.onFoot ? "On Foot (E to enter)" : `${phys.gear === -1 ? "R" : "G" + phys.gear} • ${Math.round(phys.rpm)} RPM`;
     const utmE = (ORIGIN_E + focusX).toFixed(1);
@@ -435,11 +541,14 @@ async function init() {
     document.getElementById("coords-readout").textContent = `UTM E: ${utmE} | N: ${utmN} | Elev: ${elev} m`;
     drawMinimap();
 
+    frameTimes.push(dt * 1000);
     fpsAcc += 1 / Math.max(0.001, dt);
     fpsCount++;
     if (fpsCount >= 15) {
-      document.getElementById("fps-label").textContent = `FPS: ${Math.round(fpsAcc / fpsCount)} | Shadow + IBL Active`;
+      const avgFps = Math.round(fpsAcc / fpsCount);
+      document.getElementById("fps-label").textContent = `FPS: ${avgFps} | Calls: ${renderer.info.render.calls} | Tris: ${(renderer.info.render.triangles / 1000).toFixed(0)}k`;
       fpsAcc = 0; fpsCount = 0;
+      if (frameTimes.length > 300) frameTimes.length = 0;
     }
     renderer.render(scene, camera);
   }

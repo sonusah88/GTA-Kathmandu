@@ -253,8 +253,10 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   }
   bldgInst.instanceMatrix.needsUpdate = true;
   if (bldgInst.instanceColor) bldgInst.instanceColor.needsUpdate = true;
+  bldgInst.computeBoundingSphere();
   tankInst.instanceMatrix.needsUpdate = true;
   if (tankInst.instanceColor) tankInst.instanceColor.needsUpdate = true;
+  tankInst.computeBoundingSphere();
   scene.add(bldgInst, tankInst);
 
   // Vegetation (1,200 lightweight Kathmandu Trees along parks, riverbanks & arterial avenues)
@@ -299,6 +301,8 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   trunkInst.instanceMatrix.needsUpdate = true;
   crownInst.instanceMatrix.needsUpdate = true;
   if (crownInst.instanceColor) crownInst.instanceColor.needsUpdate = true;
+  trunkInst.computeBoundingSphere();
+  crownInst.computeBoundingSphere();
   scene.add(trunkInst, crownInst);
 
   // Streetlights along main arterials (glow at night)
@@ -327,6 +331,8 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   }
   poleInst.instanceMatrix.needsUpdate = true;
   lampInst.instanceMatrix.needsUpdate = true;
+  poleInst.computeBoundingSphere();
+  lampInst.computeBoundingSphere();
   scene.add(poleInst, lampInst);
 
   // Hero Landmarks (Maitighar Flag .obj, BICC Era Toggle, Bijulibazar Arch, Rani Pokhari, Ghantaghar, Pashupatinath, TIA Runway 02/20 + AI Aircraft)

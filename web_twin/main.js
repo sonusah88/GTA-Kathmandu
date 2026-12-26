@@ -20,6 +20,29 @@ const WEATHER_PRESETS = [
   { name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002, fog: 0x0b1220, fogDensity: 0.00032, sunInt: 0.35, sunCol: 0x7da0d6, ambInt: 0.34, night: true, rain: false, wet: false, exp: 1.05 },
 ];
 
+function sendDiag(stage, extra = {}) {
+  const payload = { stage, ts: Math.round(performance.now()), ...extra };
+  console.log("[KTM_DIAG]", payload);
+  fetch("/_diag", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch(() => {});
+}
+
+function showFatalError(msg) {
+  const el = document.getElementById("loading");
+  if (el) {
+    el.style.display = "flex";
+    document.getElementById("load-status").innerHTML =
+      `<span style="color:#ff6b6b;font-weight:700;">Runtime Error:</span> ${String(msg)}`;
+  }
+  sendDiag("fatal_error", { msg: String(msg) });
+}
+
+window.addEventListener("error", (e) => showFatalError(e.message || e.error));
+window.addEventListener("unhandledrejection", (e) => showFatalError(e.reason));
+
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25)); // Recovery default
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -27,6 +50,10 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.95;
+renderer.domElement.addEventListener("webglcontextlost", (e) => {
+  e.preventDefault();
+  showFatalError("WebGL context lost — GPU driver reset or VRAM limit hit.");
+});
 document.getElementById("canvas-wrap").appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -332,9 +359,11 @@ function drawMinimap() {
 }
 
 async function init() {
+  sendDiag("init_start");
   const [worldRes, bldgRes] = await Promise.all([fetch("./data/ktm_world.json"), fetch("./data/ktm_buildings.json")]);
   worldData = await worldRes.json();
   const buildings = await bldgRes.json();
+  sendDiag("json_loaded", { roads: worldData.roads.length, buildings: buildings.length });
 
   const sky = buildSkyAndValleyRim(scene);
   terrainSampler = buildDetailedTerrain(scene, worldData.terrain);
@@ -356,6 +385,10 @@ async function init() {
   snapCameraBehindPlayer();
 
   document.getElementById("loading").style.display = "none";
+  sendDiag("scene_ready", {
+    pos: [Number(phys.x.toFixed(1)), Number(phys.y.toFixed(1)), Number(phys.z.toFixed(1))],
+    cam: [Number(camera.position.x.toFixed(1)), Number(camera.position.y.toFixed(1)), Number(camera.position.z.toFixed(1))],
+  });
 
   // UI Handlers (blur after click so WASD/Space always drive the game!)
   const bindBtn = (id, fn) => {
@@ -416,7 +449,7 @@ async function init() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  let lastT = performance.now(), fpsAcc = 0, fpsCount = 0, frameTimes = [];
+  let lastT = performance.now(), fpsAcc = 0, fpsCount = 0, frameTimes = [], totalFrames = 0;
   window.__ktmTelemetry = () => ({
     fps: fpsCount ? Math.round(fpsAcc / fpsCount) : 0,
     calls: renderer.info.render.calls,
@@ -551,8 +584,17 @@ async function init() {
       if (frameTimes.length > 300) frameTimes.length = 0;
     }
     renderer.render(scene, camera);
+    totalFrames++;
+    if (totalFrames === 1 || totalFrames === 60) {
+      sendDiag(`frame_${totalFrames}`, {
+        fps: totalFrames === 1 ? 0 : Math.round(1000 / Math.max(1, frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length)),
+        calls: renderer.info.render.calls,
+        tris: renderer.info.render.triangles,
+        kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
+      });
+    }
   }
   requestAnimationFrame(animate);
 }
 
-init();
+init().catch(showFatalError);

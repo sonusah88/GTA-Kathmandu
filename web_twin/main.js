@@ -533,15 +533,16 @@ async function init() {
       camera.lookAt(smoothLookAt);
     }
 
+    const tSec = now * 0.001;
     const { flagMesh, flagBasePos } = worldRefs.getFlag();
     if (flagMesh && flagBasePos) {
       const pos = flagMesh.geometry.attributes.position;
-      const tSec = now * 0.003;
+      const tFlag = tSec * 3.0;
       for (let i = 0; i < pos.count; i++) {
         const bx = flagBasePos[i * 3];
         const bz = flagBasePos[i * 3 + 2];
         const pin = THREE.MathUtils.clamp(bx / 8.2, 0, 1);
-        pos.setY(i, flagBasePos[i * 3 + 1] + Math.sin(bx * 0.9 - tSec * 2.5 + bz * 0.4) * 0.95 * pin);
+        pos.setY(i, flagBasePos[i * 3 + 1] + Math.sin(bx * 0.9 - tFlag * 2.5 + bz * 0.4) * 0.95 * pin);
       }
       pos.needsUpdate = true;
     }

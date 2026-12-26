@@ -1,0 +1,17 @@
+{
+  "aspect_ratio_h_over_w": 1.2190103378,
+  "colors": {
+    "crimson": "#DC143C",
+    "deep_blue": "#003893",
+    "white": "#FFFFFF"
+  },
+  "textures": {
+    "albedo": "nepal_schedule1_albedo_4k.png",
+    "emblem_sdf": "nepal_schedule1_emblem_sdf_4k.png",
+    "resolution": 4096
+  },
+  "meshes": {
+    "maitighar_10m": "nepal_schedule1_flag_maitighar_10m.obj",
+    "civic_2_4m": "nepal_schedule1_flag_civic_2_4m.obj"
+  }
+}

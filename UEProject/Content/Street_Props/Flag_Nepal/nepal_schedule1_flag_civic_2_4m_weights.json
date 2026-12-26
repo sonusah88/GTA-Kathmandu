@@ -1,0 +1,6169 @@
+{
+  "tag": "civic_2_4m",
+  "vertex_count": 1027,
+  "triangle_count": 1852,
+  "weights": [
+    {
+      "vertex_index": 0,
+      "x_m": 0.0,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 1,
+      "x_m": 0.0547,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 2,
+      "x_m": 0.0547,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 3,
+      "x_m": 0.0,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 4,
+      "x_m": 0.1094,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 5,
+      "x_m": 0.1094,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 6,
+      "x_m": 0.1641,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 7,
+      "x_m": 0.1641,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 8,
+      "x_m": 0.2188,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 9,
+      "x_m": 0.2188,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 10,
+      "x_m": 0.2734,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 11,
+      "x_m": 0.2734,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 12,
+      "x_m": 0.3281,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 13,
+      "x_m": 0.3281,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 14,
+      "x_m": 0.3828,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 15,
+      "x_m": 0.3828,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 16,
+      "x_m": 0.4375,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 17,
+      "x_m": 0.4375,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 18,
+      "x_m": 0.4922,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 19,
+      "x_m": 0.4922,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 20,
+      "x_m": 0.5469,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 21,
+      "x_m": 0.5469,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 22,
+      "x_m": 0.6016,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 23,
+      "x_m": 0.6016,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 24,
+      "x_m": 0.6563,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 25,
+      "x_m": 0.6563,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 26,
+      "x_m": 0.711,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 27,
+      "x_m": 0.711,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 28,
+      "x_m": 0.7656,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 29,
+      "x_m": 0.7656,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 30,
+      "x_m": 0.8203,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 31,
+      "x_m": 0.8203,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 32,
+      "x_m": 0.875,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 33,
+      "x_m": 0.875,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 34,
+      "x_m": 0.9297,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 35,
+      "x_m": 0.9297,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 36,
+      "x_m": 0.9844,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 37,
+      "x_m": 0.9844,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 38,
+      "x_m": 1.0391,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 39,
+      "x_m": 1.0391,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 40,
+      "x_m": 1.0938,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 41,
+      "x_m": 1.0938,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 42,
+      "x_m": 1.1485,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 43,
+      "x_m": 1.1485,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 44,
+      "x_m": 1.2032,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 45,
+      "x_m": 1.2032,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 46,
+      "x_m": 1.2579,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 47,
+      "x_m": 1.2579,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 48,
+      "x_m": 1.3125,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 49,
+      "x_m": 1.3125,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 50,
+      "x_m": 1.3672,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 51,
+      "x_m": 1.3672,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 52,
+      "x_m": 1.4219,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 53,
+      "x_m": 1.4219,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 54,
+      "x_m": 1.4766,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 55,
+      "x_m": 1.4766,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 56,
+      "x_m": 1.5313,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 57,
+      "x_m": 1.5313,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 58,
+      "x_m": 1.586,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 59,
+      "x_m": 1.586,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 60,
+      "x_m": 1.6407,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 61,
+      "x_m": 1.6407,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 62,
+      "x_m": 1.6954,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 63,
+      "x_m": 1.6954,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 64,
+      "x_m": 1.7501,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 65,
+      "x_m": 1.7501,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 66,
+      "x_m": 1.8047,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 67,
+      "x_m": 1.8047,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 68,
+      "x_m": 1.8594,
+      "z_m": 0.0,
+      "chaos_max_distance_cm": 27.2
+    },
+    {
+      "vertex_index": 69,
+      "x_m": 1.8594,
+      "z_m": 0.0545,
+      "chaos_max_distance_cm": 27.2
+    },
+    {
+      "vertex_index": 70,
+      "x_m": 0.0547,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 71,
+      "x_m": 0.0,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 72,
+      "x_m": 0.1094,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 73,
+      "x_m": 0.1641,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 74,
+      "x_m": 0.2188,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 75,
+      "x_m": 0.2734,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 76,
+      "x_m": 0.3281,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 77,
+      "x_m": 0.3828,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 78,
+      "x_m": 0.4375,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 79,
+      "x_m": 0.4922,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 80,
+      "x_m": 0.5469,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 81,
+      "x_m": 0.6016,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 82,
+      "x_m": 0.6563,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 83,
+      "x_m": 0.711,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 84,
+      "x_m": 0.7656,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 85,
+      "x_m": 0.8203,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 86,
+      "x_m": 0.875,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 87,
+      "x_m": 0.9297,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 88,
+      "x_m": 0.9844,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 89,
+      "x_m": 1.0391,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 90,
+      "x_m": 1.0938,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 91,
+      "x_m": 1.1485,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 92,
+      "x_m": 1.2032,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 93,
+      "x_m": 1.2579,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 94,
+      "x_m": 1.3125,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 95,
+      "x_m": 1.3672,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 96,
+      "x_m": 1.4219,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 97,
+      "x_m": 1.4766,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 98,
+      "x_m": 1.5313,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 99,
+      "x_m": 1.586,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 100,
+      "x_m": 1.6407,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 101,
+      "x_m": 1.6954,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 102,
+      "x_m": 1.7501,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 103,
+      "x_m": 1.8047,
+      "z_m": 0.1091,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 104,
+      "x_m": 0.0547,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 105,
+      "x_m": 0.0,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 106,
+      "x_m": 0.1094,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 107,
+      "x_m": 0.1641,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 108,
+      "x_m": 0.2188,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 109,
+      "x_m": 0.2734,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 110,
+      "x_m": 0.3281,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 111,
+      "x_m": 0.3828,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 112,
+      "x_m": 0.4375,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 113,
+      "x_m": 0.4922,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 114,
+      "x_m": 0.5469,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 115,
+      "x_m": 0.6016,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 116,
+      "x_m": 0.6563,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 117,
+      "x_m": 0.711,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 118,
+      "x_m": 0.7656,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 119,
+      "x_m": 0.8203,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 120,
+      "x_m": 0.875,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 121,
+      "x_m": 0.9297,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 122,
+      "x_m": 0.9844,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 123,
+      "x_m": 1.0391,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 124,
+      "x_m": 1.0938,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 125,
+      "x_m": 1.1485,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 126,
+      "x_m": 1.2032,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 127,
+      "x_m": 1.2579,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 128,
+      "x_m": 1.3125,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 129,
+      "x_m": 1.3672,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 130,
+      "x_m": 1.4219,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 131,
+      "x_m": 1.4766,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 132,
+      "x_m": 1.5313,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 133,
+      "x_m": 1.586,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 134,
+      "x_m": 1.6407,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 135,
+      "x_m": 1.6954,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 136,
+      "x_m": 1.7501,
+      "z_m": 0.1636,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 137,
+      "x_m": 0.0547,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 138,
+      "x_m": 0.0,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 139,
+      "x_m": 0.1094,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 140,
+      "x_m": 0.1641,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 141,
+      "x_m": 0.2188,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 142,
+      "x_m": 0.2734,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 143,
+      "x_m": 0.3281,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 144,
+      "x_m": 0.3828,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 145,
+      "x_m": 0.4375,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 146,
+      "x_m": 0.4922,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 147,
+      "x_m": 0.5469,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 148,
+      "x_m": 0.6016,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 149,
+      "x_m": 0.6563,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 150,
+      "x_m": 0.711,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 151,
+      "x_m": 0.7656,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 152,
+      "x_m": 0.8203,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 153,
+      "x_m": 0.875,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 154,
+      "x_m": 0.9297,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 155,
+      "x_m": 0.9844,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 156,
+      "x_m": 1.0391,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 157,
+      "x_m": 1.0938,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 158,
+      "x_m": 1.1485,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 159,
+      "x_m": 1.2032,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 160,
+      "x_m": 1.2579,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 161,
+      "x_m": 1.3125,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 162,
+      "x_m": 1.3672,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 163,
+      "x_m": 1.4219,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 164,
+      "x_m": 1.4766,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 165,
+      "x_m": 1.5313,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 166,
+      "x_m": 1.586,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 167,
+      "x_m": 1.6407,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 168,
+      "x_m": 1.6954,
+      "z_m": 0.2182,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 169,
+      "x_m": 0.0547,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 170,
+      "x_m": 0.0,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 171,
+      "x_m": 0.1094,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 172,
+      "x_m": 0.1641,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 173,
+      "x_m": 0.2188,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 174,
+      "x_m": 0.2734,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 175,
+      "x_m": 0.3281,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 176,
+      "x_m": 0.3828,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 177,
+      "x_m": 0.4375,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 178,
+      "x_m": 0.4922,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 179,
+      "x_m": 0.5469,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 180,
+      "x_m": 0.6016,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 181,
+      "x_m": 0.6563,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 182,
+      "x_m": 0.711,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 183,
+      "x_m": 0.7656,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 184,
+      "x_m": 0.8203,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 185,
+      "x_m": 0.875,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 186,
+      "x_m": 0.9297,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 187,
+      "x_m": 0.9844,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 188,
+      "x_m": 1.0391,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 189,
+      "x_m": 1.0938,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 190,
+      "x_m": 1.1485,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 191,
+      "x_m": 1.2032,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 192,
+      "x_m": 1.2579,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 193,
+      "x_m": 1.3125,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 194,
+      "x_m": 1.3672,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 195,
+      "x_m": 1.4219,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 196,
+      "x_m": 1.4766,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 197,
+      "x_m": 1.5313,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 198,
+      "x_m": 1.586,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 199,
+      "x_m": 1.6407,
+      "z_m": 0.2727,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 200,
+      "x_m": 0.0547,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 201,
+      "x_m": 0.0,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 202,
+      "x_m": 0.1094,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 203,
+      "x_m": 0.1641,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 204,
+      "x_m": 0.2188,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 205,
+      "x_m": 0.2734,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 206,
+      "x_m": 0.3281,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 207,
+      "x_m": 0.3828,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 208,
+      "x_m": 0.4375,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 209,
+      "x_m": 0.4922,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 210,
+      "x_m": 0.5469,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 211,
+      "x_m": 0.6016,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 212,
+      "x_m": 0.6563,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 213,
+      "x_m": 0.711,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 214,
+      "x_m": 0.7656,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 215,
+      "x_m": 0.8203,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 216,
+      "x_m": 0.875,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 217,
+      "x_m": 0.9297,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 218,
+      "x_m": 0.9844,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 219,
+      "x_m": 1.0391,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 220,
+      "x_m": 1.0938,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 221,
+      "x_m": 1.1485,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 222,
+      "x_m": 1.2032,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 223,
+      "x_m": 1.2579,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 224,
+      "x_m": 1.3125,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 225,
+      "x_m": 1.3672,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 226,
+      "x_m": 1.4219,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 227,
+      "x_m": 1.4766,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 228,
+      "x_m": 1.5313,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 229,
+      "x_m": 1.586,
+      "z_m": 0.3273,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 230,
+      "x_m": 0.0547,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 231,
+      "x_m": 0.0,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 232,
+      "x_m": 0.1094,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 233,
+      "x_m": 0.1641,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 234,
+      "x_m": 0.2188,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 235,
+      "x_m": 0.2734,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 236,
+      "x_m": 0.3281,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 237,
+      "x_m": 0.3828,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 238,
+      "x_m": 0.4375,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 239,
+      "x_m": 0.4922,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 240,
+      "x_m": 0.5469,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 241,
+      "x_m": 0.6016,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 242,
+      "x_m": 0.6563,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 243,
+      "x_m": 0.711,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 244,
+      "x_m": 0.7656,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 245,
+      "x_m": 0.8203,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 246,
+      "x_m": 0.875,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 247,
+      "x_m": 0.9297,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 248,
+      "x_m": 0.9844,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 249,
+      "x_m": 1.0391,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 250,
+      "x_m": 1.0938,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 251,
+      "x_m": 1.1485,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 252,
+      "x_m": 1.2032,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 253,
+      "x_m": 1.2579,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 254,
+      "x_m": 1.3125,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 255,
+      "x_m": 1.3672,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 256,
+      "x_m": 1.4219,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 257,
+      "x_m": 1.4766,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 258,
+      "x_m": 1.5313,
+      "z_m": 0.3818,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 259,
+      "x_m": 0.0547,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 260,
+      "x_m": 0.0,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 261,
+      "x_m": 0.1094,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 262,
+      "x_m": 0.1641,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 263,
+      "x_m": 0.2188,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 264,
+      "x_m": 0.2734,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 265,
+      "x_m": 0.3281,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 266,
+      "x_m": 0.3828,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 267,
+      "x_m": 0.4375,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 268,
+      "x_m": 0.4922,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 269,
+      "x_m": 0.5469,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 270,
+      "x_m": 0.6016,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 271,
+      "x_m": 0.6563,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 272,
+      "x_m": 0.711,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 273,
+      "x_m": 0.7656,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 274,
+      "x_m": 0.8203,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 275,
+      "x_m": 0.875,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 276,
+      "x_m": 0.9297,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 277,
+      "x_m": 0.9844,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 278,
+      "x_m": 1.0391,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 279,
+      "x_m": 1.0938,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 280,
+      "x_m": 1.1485,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 281,
+      "x_m": 1.2032,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 282,
+      "x_m": 1.2579,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 283,
+      "x_m": 1.3125,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 284,
+      "x_m": 1.3672,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 285,
+      "x_m": 1.4219,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 286,
+      "x_m": 1.4766,
+      "z_m": 0.4364,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 287,
+      "x_m": 0.0547,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 288,
+      "x_m": 0.0,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 289,
+      "x_m": 0.1094,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 290,
+      "x_m": 0.1641,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 291,
+      "x_m": 0.2188,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 292,
+      "x_m": 0.2734,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 293,
+      "x_m": 0.3281,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 294,
+      "x_m": 0.3828,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 295,
+      "x_m": 0.4375,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 296,
+      "x_m": 0.4922,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 297,
+      "x_m": 0.5469,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 298,
+      "x_m": 0.6016,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 299,
+      "x_m": 0.6563,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 300,
+      "x_m": 0.711,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 301,
+      "x_m": 0.7656,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 302,
+      "x_m": 0.8203,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 303,
+      "x_m": 0.875,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 304,
+      "x_m": 0.9297,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 305,
+      "x_m": 0.9844,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 306,
+      "x_m": 1.0391,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 307,
+      "x_m": 1.0938,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 308,
+      "x_m": 1.1485,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 309,
+      "x_m": 1.2032,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 310,
+      "x_m": 1.2579,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 311,
+      "x_m": 1.3125,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 312,
+      "x_m": 1.3672,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 313,
+      "x_m": 1.4219,
+      "z_m": 0.4909,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 314,
+      "x_m": 0.0547,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 315,
+      "x_m": 0.0,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 316,
+      "x_m": 0.1094,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 317,
+      "x_m": 0.1641,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 318,
+      "x_m": 0.2188,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 319,
+      "x_m": 0.2734,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 320,
+      "x_m": 0.3281,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 321,
+      "x_m": 0.3828,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 322,
+      "x_m": 0.4375,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 323,
+      "x_m": 0.4922,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 324,
+      "x_m": 0.5469,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 325,
+      "x_m": 0.6016,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 326,
+      "x_m": 0.6563,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 327,
+      "x_m": 0.711,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 328,
+      "x_m": 0.7656,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 329,
+      "x_m": 0.8203,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 330,
+      "x_m": 0.875,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 331,
+      "x_m": 0.9297,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 332,
+      "x_m": 0.9844,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 333,
+      "x_m": 1.0391,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 334,
+      "x_m": 1.0938,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 335,
+      "x_m": 1.1485,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 336,
+      "x_m": 1.2032,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 337,
+      "x_m": 1.2579,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 338,
+      "x_m": 1.3125,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 339,
+      "x_m": 1.3672,
+      "z_m": 0.5455,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 340,
+      "x_m": 0.0547,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 341,
+      "x_m": 0.0,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 342,
+      "x_m": 0.1094,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 343,
+      "x_m": 0.1641,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 344,
+      "x_m": 0.2188,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 345,
+      "x_m": 0.2734,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 346,
+      "x_m": 0.3281,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 347,
+      "x_m": 0.3828,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 348,
+      "x_m": 0.4375,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 349,
+      "x_m": 0.4922,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 350,
+      "x_m": 0.5469,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 351,
+      "x_m": 0.6016,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 352,
+      "x_m": 0.6563,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 353,
+      "x_m": 0.711,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 354,
+      "x_m": 0.7656,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 355,
+      "x_m": 0.8203,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 356,
+      "x_m": 0.875,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 357,
+      "x_m": 0.9297,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 358,
+      "x_m": 0.9844,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 359,
+      "x_m": 1.0391,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 360,
+      "x_m": 1.0938,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 361,
+      "x_m": 1.1485,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 362,
+      "x_m": 1.2032,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 363,
+      "x_m": 1.2579,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 364,
+      "x_m": 1.3125,
+      "z_m": 0.6,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 365,
+      "x_m": 0.0547,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 366,
+      "x_m": 0.0,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 367,
+      "x_m": 0.1094,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 368,
+      "x_m": 0.1641,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 369,
+      "x_m": 0.2188,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 370,
+      "x_m": 0.2734,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 371,
+      "x_m": 0.3281,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 372,
+      "x_m": 0.3828,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 373,
+      "x_m": 0.4375,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 374,
+      "x_m": 0.4922,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 375,
+      "x_m": 0.5469,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 376,
+      "x_m": 0.6016,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 377,
+      "x_m": 0.6563,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 378,
+      "x_m": 0.711,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 379,
+      "x_m": 0.7656,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 380,
+      "x_m": 0.8203,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 381,
+      "x_m": 0.875,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 382,
+      "x_m": 0.9297,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 383,
+      "x_m": 0.9844,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 384,
+      "x_m": 1.0391,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 385,
+      "x_m": 1.0938,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 386,
+      "x_m": 1.1485,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 387,
+      "x_m": 1.2032,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 388,
+      "x_m": 1.2579,
+      "z_m": 0.6545,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 389,
+      "x_m": 0.0547,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 390,
+      "x_m": 0.0,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 391,
+      "x_m": 0.1094,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 392,
+      "x_m": 0.1641,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 393,
+      "x_m": 0.2188,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 394,
+      "x_m": 0.2734,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 395,
+      "x_m": 0.3281,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 396,
+      "x_m": 0.3828,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 397,
+      "x_m": 0.4375,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 398,
+      "x_m": 0.4922,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 399,
+      "x_m": 0.5469,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 400,
+      "x_m": 0.6016,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 401,
+      "x_m": 0.6563,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 402,
+      "x_m": 0.711,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 403,
+      "x_m": 0.7656,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 404,
+      "x_m": 0.8203,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 405,
+      "x_m": 0.875,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 406,
+      "x_m": 0.9297,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 407,
+      "x_m": 0.9844,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 408,
+      "x_m": 1.0391,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 409,
+      "x_m": 1.0938,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 410,
+      "x_m": 1.1485,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 411,
+      "x_m": 1.2032,
+      "z_m": 0.7091,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 412,
+      "x_m": 0.0547,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 413,
+      "x_m": 0.0,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 414,
+      "x_m": 0.1094,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 415,
+      "x_m": 0.1641,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 416,
+      "x_m": 0.2188,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 417,
+      "x_m": 0.2734,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 418,
+      "x_m": 0.3281,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 419,
+      "x_m": 0.3828,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 420,
+      "x_m": 0.4375,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 421,
+      "x_m": 0.4922,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 422,
+      "x_m": 0.5469,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 423,
+      "x_m": 0.6016,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 424,
+      "x_m": 0.6563,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 425,
+      "x_m": 0.711,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 426,
+      "x_m": 0.7656,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 427,
+      "x_m": 0.8203,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 428,
+      "x_m": 0.875,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 429,
+      "x_m": 0.9297,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 430,
+      "x_m": 0.9844,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 431,
+      "x_m": 1.0391,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 432,
+      "x_m": 1.0938,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 433,
+      "x_m": 1.1485,
+      "z_m": 0.7636,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 434,
+      "x_m": 0.0547,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 435,
+      "x_m": 0.0,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 436,
+      "x_m": 0.1094,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 437,
+      "x_m": 0.1641,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 438,
+      "x_m": 0.2188,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 439,
+      "x_m": 0.2734,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 440,
+      "x_m": 0.3281,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 441,
+      "x_m": 0.3828,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 442,
+      "x_m": 0.4375,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 443,
+      "x_m": 0.4922,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 444,
+      "x_m": 0.5469,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 445,
+      "x_m": 0.6016,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 446,
+      "x_m": 0.6563,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 447,
+      "x_m": 0.711,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 448,
+      "x_m": 0.7656,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 449,
+      "x_m": 0.8203,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 450,
+      "x_m": 0.875,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 451,
+      "x_m": 0.9297,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 452,
+      "x_m": 0.9844,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 453,
+      "x_m": 1.0391,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 454,
+      "x_m": 1.0938,
+      "z_m": 0.8182,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 455,
+      "x_m": 0.0547,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 456,
+      "x_m": 0.0,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 457,
+      "x_m": 0.1094,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 458,
+      "x_m": 0.1641,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 459,
+      "x_m": 0.2188,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 460,
+      "x_m": 0.2734,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 461,
+      "x_m": 0.3281,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 462,
+      "x_m": 0.3828,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 463,
+      "x_m": 0.4375,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 464,
+      "x_m": 0.4922,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 465,
+      "x_m": 0.5469,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 466,
+      "x_m": 0.6016,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 467,
+      "x_m": 0.6563,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 468,
+      "x_m": 0.711,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 469,
+      "x_m": 0.7656,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 470,
+      "x_m": 0.8203,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 471,
+      "x_m": 0.875,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 472,
+      "x_m": 0.9297,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 473,
+      "x_m": 0.9844,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 474,
+      "x_m": 1.0391,
+      "z_m": 0.8727,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 475,
+      "x_m": 0.0547,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 476,
+      "x_m": 0.0,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 477,
+      "x_m": 0.1094,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 478,
+      "x_m": 0.1641,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 479,
+      "x_m": 0.2188,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 480,
+      "x_m": 0.2734,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 481,
+      "x_m": 0.3281,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 482,
+      "x_m": 0.3828,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 483,
+      "x_m": 0.4375,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 484,
+      "x_m": 0.4922,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 485,
+      "x_m": 0.5469,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 486,
+      "x_m": 0.6016,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 487,
+      "x_m": 0.6563,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 488,
+      "x_m": 0.711,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 489,
+      "x_m": 0.7656,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 490,
+      "x_m": 0.8203,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 491,
+      "x_m": 0.875,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 492,
+      "x_m": 0.9297,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 493,
+      "x_m": 0.9844,
+      "z_m": 0.9273,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 494,
+      "x_m": 0.0547,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 495,
+      "x_m": 0.0,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 496,
+      "x_m": 0.1094,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 497,
+      "x_m": 0.1641,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 498,
+      "x_m": 0.2188,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 499,
+      "x_m": 0.2734,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 500,
+      "x_m": 0.3281,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 501,
+      "x_m": 0.3828,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 502,
+      "x_m": 0.4375,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 503,
+      "x_m": 0.4922,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 504,
+      "x_m": 0.5469,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 505,
+      "x_m": 0.6016,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 506,
+      "x_m": 0.6563,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 507,
+      "x_m": 0.711,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 508,
+      "x_m": 0.7656,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 509,
+      "x_m": 0.8203,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 510,
+      "x_m": 0.875,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 511,
+      "x_m": 0.9297,
+      "z_m": 0.9818,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 512,
+      "x_m": 0.0547,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 513,
+      "x_m": 0.0,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 514,
+      "x_m": 0.1094,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 515,
+      "x_m": 0.1641,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 516,
+      "x_m": 0.2188,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 517,
+      "x_m": 0.2734,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 518,
+      "x_m": 0.3281,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 519,
+      "x_m": 0.3828,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 520,
+      "x_m": 0.4375,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 521,
+      "x_m": 0.4922,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 522,
+      "x_m": 0.5469,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 523,
+      "x_m": 0.6016,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 524,
+      "x_m": 0.6563,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 525,
+      "x_m": 0.711,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 526,
+      "x_m": 0.7656,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 527,
+      "x_m": 0.8203,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 528,
+      "x_m": 0.875,
+      "z_m": 1.0364,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 529,
+      "x_m": 0.0547,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 530,
+      "x_m": 0.0,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 531,
+      "x_m": 0.1094,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 532,
+      "x_m": 0.1641,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 533,
+      "x_m": 0.2188,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 534,
+      "x_m": 0.2734,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 535,
+      "x_m": 0.3281,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 536,
+      "x_m": 0.3828,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 537,
+      "x_m": 0.4375,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 538,
+      "x_m": 0.4922,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 539,
+      "x_m": 0.5469,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 540,
+      "x_m": 0.6016,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 541,
+      "x_m": 0.6563,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 542,
+      "x_m": 0.711,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 543,
+      "x_m": 0.7656,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 544,
+      "x_m": 0.8203,
+      "z_m": 1.0909,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 545,
+      "x_m": 0.0547,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 546,
+      "x_m": 0.0,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 547,
+      "x_m": 0.1094,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 548,
+      "x_m": 0.1641,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 549,
+      "x_m": 0.2188,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 550,
+      "x_m": 0.2734,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 551,
+      "x_m": 0.3281,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 552,
+      "x_m": 0.3828,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 553,
+      "x_m": 0.4375,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 554,
+      "x_m": 0.4922,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 555,
+      "x_m": 0.5469,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 556,
+      "x_m": 0.6016,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 557,
+      "x_m": 0.6563,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 558,
+      "x_m": 0.711,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 559,
+      "x_m": 0.7656,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 560,
+      "x_m": 0.0547,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 561,
+      "x_m": 0.0,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 562,
+      "x_m": 0.1094,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 563,
+      "x_m": 0.1641,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 564,
+      "x_m": 0.2188,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 565,
+      "x_m": 0.2734,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 566,
+      "x_m": 0.3281,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 567,
+      "x_m": 0.3828,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 568,
+      "x_m": 0.4375,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 569,
+      "x_m": 0.4922,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 570,
+      "x_m": 0.5469,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 571,
+      "x_m": 0.6016,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 572,
+      "x_m": 0.6563,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 573,
+      "x_m": 0.711,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 574,
+      "x_m": 0.7656,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 575,
+      "x_m": 0.8203,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 576,
+      "x_m": 0.8203,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 577,
+      "x_m": 0.875,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 578,
+      "x_m": 0.875,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 579,
+      "x_m": 0.9297,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 580,
+      "x_m": 0.9297,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 581,
+      "x_m": 0.9844,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 582,
+      "x_m": 0.9844,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 583,
+      "x_m": 1.0391,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 584,
+      "x_m": 1.0391,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 585,
+      "x_m": 1.0938,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 586,
+      "x_m": 1.0938,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 587,
+      "x_m": 1.1485,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 588,
+      "x_m": 1.1485,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 589,
+      "x_m": 1.2032,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 590,
+      "x_m": 1.2032,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 591,
+      "x_m": 1.2579,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 592,
+      "x_m": 1.2579,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 593,
+      "x_m": 1.3125,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 594,
+      "x_m": 1.3125,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 595,
+      "x_m": 1.3672,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 596,
+      "x_m": 1.3672,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 597,
+      "x_m": 1.4219,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 598,
+      "x_m": 1.4219,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 599,
+      "x_m": 1.4766,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 600,
+      "x_m": 1.4766,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 601,
+      "x_m": 1.5313,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 602,
+      "x_m": 1.5313,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 603,
+      "x_m": 1.586,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 604,
+      "x_m": 1.586,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 605,
+      "x_m": 1.6407,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 606,
+      "x_m": 1.6407,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 607,
+      "x_m": 1.6954,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 608,
+      "x_m": 1.6954,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 609,
+      "x_m": 1.7501,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 610,
+      "x_m": 1.7501,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 611,
+      "x_m": 1.8047,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 612,
+      "x_m": 1.8047,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 613,
+      "x_m": 1.8594,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 27.2
+    },
+    {
+      "vertex_index": 614,
+      "x_m": 1.8594,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 27.2
+    },
+    {
+      "vertex_index": 615,
+      "x_m": 1.9141,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 28.0
+    },
+    {
+      "vertex_index": 616,
+      "x_m": 1.9141,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 28.0
+    },
+    {
+      "vertex_index": 617,
+      "x_m": 1.9688,
+      "z_m": 1.1455,
+      "chaos_max_distance_cm": 28.8
+    },
+    {
+      "vertex_index": 618,
+      "x_m": 1.9688,
+      "z_m": 1.2,
+      "chaos_max_distance_cm": 28.8
+    },
+    {
+      "vertex_index": 619,
+      "x_m": 0.0547,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 620,
+      "x_m": 0.0,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 621,
+      "x_m": 0.1094,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 622,
+      "x_m": 0.1641,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 623,
+      "x_m": 0.2188,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 624,
+      "x_m": 0.2734,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 625,
+      "x_m": 0.3281,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 626,
+      "x_m": 0.3828,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 627,
+      "x_m": 0.4375,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 628,
+      "x_m": 0.4922,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 629,
+      "x_m": 0.5469,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 630,
+      "x_m": 0.6016,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 631,
+      "x_m": 0.6563,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 632,
+      "x_m": 0.711,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 633,
+      "x_m": 0.7656,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 634,
+      "x_m": 0.8203,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 635,
+      "x_m": 0.875,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 636,
+      "x_m": 0.9297,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 637,
+      "x_m": 0.9844,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 638,
+      "x_m": 1.0391,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 639,
+      "x_m": 1.0938,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 640,
+      "x_m": 1.1485,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 641,
+      "x_m": 1.2032,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 642,
+      "x_m": 1.2579,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 643,
+      "x_m": 1.3125,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 644,
+      "x_m": 1.3672,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 645,
+      "x_m": 1.4219,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 646,
+      "x_m": 1.4766,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 647,
+      "x_m": 1.5313,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 648,
+      "x_m": 1.586,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 649,
+      "x_m": 1.6407,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 650,
+      "x_m": 1.6954,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 651,
+      "x_m": 1.7501,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 652,
+      "x_m": 1.8047,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 653,
+      "x_m": 1.8594,
+      "z_m": 1.2545,
+      "chaos_max_distance_cm": 27.2
+    },
+    {
+      "vertex_index": 654,
+      "x_m": 0.0547,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 655,
+      "x_m": 0.0,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 656,
+      "x_m": 0.1094,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 657,
+      "x_m": 0.1641,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 658,
+      "x_m": 0.2188,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 659,
+      "x_m": 0.2734,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 660,
+      "x_m": 0.3281,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 661,
+      "x_m": 0.3828,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 662,
+      "x_m": 0.4375,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 663,
+      "x_m": 0.4922,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 664,
+      "x_m": 0.5469,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 665,
+      "x_m": 0.6016,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 666,
+      "x_m": 0.6563,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 667,
+      "x_m": 0.711,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 668,
+      "x_m": 0.7656,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 669,
+      "x_m": 0.8203,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 670,
+      "x_m": 0.875,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 671,
+      "x_m": 0.9297,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 672,
+      "x_m": 0.9844,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 673,
+      "x_m": 1.0391,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 674,
+      "x_m": 1.0938,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 675,
+      "x_m": 1.1485,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 676,
+      "x_m": 1.2032,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 677,
+      "x_m": 1.2579,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 678,
+      "x_m": 1.3125,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 679,
+      "x_m": 1.3672,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 680,
+      "x_m": 1.4219,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 681,
+      "x_m": 1.4766,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 682,
+      "x_m": 1.5313,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 683,
+      "x_m": 1.586,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 684,
+      "x_m": 1.6407,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 685,
+      "x_m": 1.6954,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 686,
+      "x_m": 1.7501,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 25.6
+    },
+    {
+      "vertex_index": 687,
+      "x_m": 1.8047,
+      "z_m": 1.3091,
+      "chaos_max_distance_cm": 26.4
+    },
+    {
+      "vertex_index": 688,
+      "x_m": 0.0547,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 689,
+      "x_m": 0.0,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 690,
+      "x_m": 0.1094,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 691,
+      "x_m": 0.1641,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 692,
+      "x_m": 0.2188,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 693,
+      "x_m": 0.2734,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 694,
+      "x_m": 0.3281,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 695,
+      "x_m": 0.3828,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 696,
+      "x_m": 0.4375,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 697,
+      "x_m": 0.4922,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 698,
+      "x_m": 0.5469,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 699,
+      "x_m": 0.6016,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 700,
+      "x_m": 0.6563,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 701,
+      "x_m": 0.711,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 702,
+      "x_m": 0.7656,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 703,
+      "x_m": 0.8203,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 704,
+      "x_m": 0.875,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 705,
+      "x_m": 0.9297,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 706,
+      "x_m": 0.9844,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 707,
+      "x_m": 1.0391,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 708,
+      "x_m": 1.0938,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 709,
+      "x_m": 1.1485,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 710,
+      "x_m": 1.2032,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 711,
+      "x_m": 1.2579,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 712,
+      "x_m": 1.3125,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 713,
+      "x_m": 1.3672,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 714,
+      "x_m": 1.4219,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 715,
+      "x_m": 1.4766,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 716,
+      "x_m": 1.5313,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 717,
+      "x_m": 1.586,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 718,
+      "x_m": 1.6407,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 24.0
+    },
+    {
+      "vertex_index": 719,
+      "x_m": 1.6954,
+      "z_m": 1.3636,
+      "chaos_max_distance_cm": 24.8
+    },
+    {
+      "vertex_index": 720,
+      "x_m": 0.0547,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 721,
+      "x_m": 0.0,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 722,
+      "x_m": 0.1094,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 723,
+      "x_m": 0.1641,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 724,
+      "x_m": 0.2188,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 725,
+      "x_m": 0.2734,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 726,
+      "x_m": 0.3281,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 727,
+      "x_m": 0.3828,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 728,
+      "x_m": 0.4375,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 729,
+      "x_m": 0.4922,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 730,
+      "x_m": 0.5469,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 731,
+      "x_m": 0.6016,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 732,
+      "x_m": 0.6563,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 733,
+      "x_m": 0.711,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 734,
+      "x_m": 0.7656,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 735,
+      "x_m": 0.8203,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 736,
+      "x_m": 0.875,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 737,
+      "x_m": 0.9297,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 738,
+      "x_m": 0.9844,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 739,
+      "x_m": 1.0391,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 740,
+      "x_m": 1.0938,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 741,
+      "x_m": 1.1485,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 742,
+      "x_m": 1.2032,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 743,
+      "x_m": 1.2579,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 744,
+      "x_m": 1.3125,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 745,
+      "x_m": 1.3672,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 746,
+      "x_m": 1.4219,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 747,
+      "x_m": 1.4766,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 748,
+      "x_m": 1.5313,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 749,
+      "x_m": 1.586,
+      "z_m": 1.4182,
+      "chaos_max_distance_cm": 23.2
+    },
+    {
+      "vertex_index": 750,
+      "x_m": 0.0547,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 751,
+      "x_m": 0.0,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 752,
+      "x_m": 0.1094,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 753,
+      "x_m": 0.1641,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 754,
+      "x_m": 0.2188,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 755,
+      "x_m": 0.2734,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 756,
+      "x_m": 0.3281,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 757,
+      "x_m": 0.3828,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 758,
+      "x_m": 0.4375,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 759,
+      "x_m": 0.4922,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 760,
+      "x_m": 0.5469,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 761,
+      "x_m": 0.6016,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 762,
+      "x_m": 0.6563,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 763,
+      "x_m": 0.711,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 764,
+      "x_m": 0.7656,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 765,
+      "x_m": 0.8203,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 766,
+      "x_m": 0.875,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 767,
+      "x_m": 0.9297,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 768,
+      "x_m": 0.9844,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 769,
+      "x_m": 1.0391,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 770,
+      "x_m": 1.0938,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 771,
+      "x_m": 1.1485,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 772,
+      "x_m": 1.2032,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 773,
+      "x_m": 1.2579,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 774,
+      "x_m": 1.3125,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 775,
+      "x_m": 1.3672,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 776,
+      "x_m": 1.4219,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 777,
+      "x_m": 1.4766,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 21.6
+    },
+    {
+      "vertex_index": 778,
+      "x_m": 1.5313,
+      "z_m": 1.4727,
+      "chaos_max_distance_cm": 22.4
+    },
+    {
+      "vertex_index": 779,
+      "x_m": 0.0547,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 780,
+      "x_m": 0.0,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 781,
+      "x_m": 0.1094,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 782,
+      "x_m": 0.1641,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 783,
+      "x_m": 0.2188,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 784,
+      "x_m": 0.2734,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 785,
+      "x_m": 0.3281,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 786,
+      "x_m": 0.3828,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 787,
+      "x_m": 0.4375,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 788,
+      "x_m": 0.4922,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 789,
+      "x_m": 0.5469,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 790,
+      "x_m": 0.6016,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 791,
+      "x_m": 0.6563,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 792,
+      "x_m": 0.711,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 793,
+      "x_m": 0.7656,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 794,
+      "x_m": 0.8203,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 795,
+      "x_m": 0.875,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 796,
+      "x_m": 0.9297,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 797,
+      "x_m": 0.9844,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 798,
+      "x_m": 1.0391,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 799,
+      "x_m": 1.0938,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 800,
+      "x_m": 1.1485,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 801,
+      "x_m": 1.2032,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 802,
+      "x_m": 1.2579,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 803,
+      "x_m": 1.3125,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 804,
+      "x_m": 1.3672,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 805,
+      "x_m": 1.4219,
+      "z_m": 1.5273,
+      "chaos_max_distance_cm": 20.8
+    },
+    {
+      "vertex_index": 806,
+      "x_m": 0.0547,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 807,
+      "x_m": 0.0,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 808,
+      "x_m": 0.1094,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 809,
+      "x_m": 0.1641,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 810,
+      "x_m": 0.2188,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 811,
+      "x_m": 0.2734,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 812,
+      "x_m": 0.3281,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 813,
+      "x_m": 0.3828,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 814,
+      "x_m": 0.4375,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 815,
+      "x_m": 0.4922,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 816,
+      "x_m": 0.5469,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 817,
+      "x_m": 0.6016,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 818,
+      "x_m": 0.6563,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 819,
+      "x_m": 0.711,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 820,
+      "x_m": 0.7656,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 821,
+      "x_m": 0.8203,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 822,
+      "x_m": 0.875,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 823,
+      "x_m": 0.9297,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 824,
+      "x_m": 0.9844,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 825,
+      "x_m": 1.0391,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 826,
+      "x_m": 1.0938,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 827,
+      "x_m": 1.1485,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 828,
+      "x_m": 1.2032,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 829,
+      "x_m": 1.2579,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 830,
+      "x_m": 1.3125,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 19.2
+    },
+    {
+      "vertex_index": 831,
+      "x_m": 1.3672,
+      "z_m": 1.5818,
+      "chaos_max_distance_cm": 20.0
+    },
+    {
+      "vertex_index": 832,
+      "x_m": 0.0547,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 833,
+      "x_m": 0.0,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 834,
+      "x_m": 0.1094,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 835,
+      "x_m": 0.1641,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 836,
+      "x_m": 0.2188,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 837,
+      "x_m": 0.2734,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 838,
+      "x_m": 0.3281,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 839,
+      "x_m": 0.3828,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 840,
+      "x_m": 0.4375,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 841,
+      "x_m": 0.4922,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 842,
+      "x_m": 0.5469,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 843,
+      "x_m": 0.6016,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 844,
+      "x_m": 0.6563,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 845,
+      "x_m": 0.711,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 846,
+      "x_m": 0.7656,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 847,
+      "x_m": 0.8203,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 848,
+      "x_m": 0.875,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 849,
+      "x_m": 0.9297,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 850,
+      "x_m": 0.9844,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 851,
+      "x_m": 1.0391,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 852,
+      "x_m": 1.0938,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 853,
+      "x_m": 1.1485,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 854,
+      "x_m": 1.2032,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 855,
+      "x_m": 1.2579,
+      "z_m": 1.6364,
+      "chaos_max_distance_cm": 18.4
+    },
+    {
+      "vertex_index": 856,
+      "x_m": 0.0547,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 857,
+      "x_m": 0.0,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 858,
+      "x_m": 0.1094,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 859,
+      "x_m": 0.1641,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 860,
+      "x_m": 0.2188,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 861,
+      "x_m": 0.2734,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 862,
+      "x_m": 0.3281,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 863,
+      "x_m": 0.3828,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 864,
+      "x_m": 0.4375,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 865,
+      "x_m": 0.4922,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 866,
+      "x_m": 0.5469,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 867,
+      "x_m": 0.6016,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 868,
+      "x_m": 0.6563,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 869,
+      "x_m": 0.711,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 870,
+      "x_m": 0.7656,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 871,
+      "x_m": 0.8203,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 872,
+      "x_m": 0.875,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 873,
+      "x_m": 0.9297,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 874,
+      "x_m": 0.9844,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 875,
+      "x_m": 1.0391,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 876,
+      "x_m": 1.0938,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 877,
+      "x_m": 1.1485,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 16.8
+    },
+    {
+      "vertex_index": 878,
+      "x_m": 1.2032,
+      "z_m": 1.6909,
+      "chaos_max_distance_cm": 17.6
+    },
+    {
+      "vertex_index": 879,
+      "x_m": 0.0547,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 880,
+      "x_m": 0.0,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 881,
+      "x_m": 0.1094,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 882,
+      "x_m": 0.1641,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 883,
+      "x_m": 0.2188,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 884,
+      "x_m": 0.2734,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 885,
+      "x_m": 0.3281,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 886,
+      "x_m": 0.3828,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 887,
+      "x_m": 0.4375,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 888,
+      "x_m": 0.4922,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 889,
+      "x_m": 0.5469,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 890,
+      "x_m": 0.6016,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 891,
+      "x_m": 0.6563,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 892,
+      "x_m": 0.711,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 893,
+      "x_m": 0.7656,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 894,
+      "x_m": 0.8203,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 895,
+      "x_m": 0.875,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 896,
+      "x_m": 0.9297,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 897,
+      "x_m": 0.9844,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 898,
+      "x_m": 1.0391,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 15.2
+    },
+    {
+      "vertex_index": 899,
+      "x_m": 1.0938,
+      "z_m": 1.7455,
+      "chaos_max_distance_cm": 16.0
+    },
+    {
+      "vertex_index": 900,
+      "x_m": 0.0547,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 901,
+      "x_m": 0.0,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 902,
+      "x_m": 0.1094,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 903,
+      "x_m": 0.1641,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 904,
+      "x_m": 0.2188,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 905,
+      "x_m": 0.2734,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 906,
+      "x_m": 0.3281,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 907,
+      "x_m": 0.3828,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 908,
+      "x_m": 0.4375,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 909,
+      "x_m": 0.4922,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 910,
+      "x_m": 0.5469,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 911,
+      "x_m": 0.6016,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 912,
+      "x_m": 0.6563,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 913,
+      "x_m": 0.711,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 914,
+      "x_m": 0.7656,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 915,
+      "x_m": 0.8203,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 916,
+      "x_m": 0.875,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 917,
+      "x_m": 0.9297,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 918,
+      "x_m": 0.9844,
+      "z_m": 1.8,
+      "chaos_max_distance_cm": 14.4
+    },
+    {
+      "vertex_index": 919,
+      "x_m": 0.0547,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 920,
+      "x_m": 0.0,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 921,
+      "x_m": 0.1094,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 922,
+      "x_m": 0.1641,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 923,
+      "x_m": 0.2188,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 924,
+      "x_m": 0.2734,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 925,
+      "x_m": 0.3281,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 926,
+      "x_m": 0.3828,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 927,
+      "x_m": 0.4375,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 928,
+      "x_m": 0.4922,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 929,
+      "x_m": 0.5469,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 930,
+      "x_m": 0.6016,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 931,
+      "x_m": 0.6563,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 932,
+      "x_m": 0.711,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 933,
+      "x_m": 0.7656,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 934,
+      "x_m": 0.8203,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 935,
+      "x_m": 0.875,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 12.8
+    },
+    {
+      "vertex_index": 936,
+      "x_m": 0.9297,
+      "z_m": 1.8545,
+      "chaos_max_distance_cm": 13.6
+    },
+    {
+      "vertex_index": 937,
+      "x_m": 0.0547,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 938,
+      "x_m": 0.0,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 939,
+      "x_m": 0.1094,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 940,
+      "x_m": 0.1641,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 941,
+      "x_m": 0.2188,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 942,
+      "x_m": 0.2734,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 943,
+      "x_m": 0.3281,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 944,
+      "x_m": 0.3828,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 945,
+      "x_m": 0.4375,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 946,
+      "x_m": 0.4922,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 947,
+      "x_m": 0.5469,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 948,
+      "x_m": 0.6016,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 949,
+      "x_m": 0.6563,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 950,
+      "x_m": 0.711,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 951,
+      "x_m": 0.7656,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 952,
+      "x_m": 0.8203,
+      "z_m": 1.9091,
+      "chaos_max_distance_cm": 12.0
+    },
+    {
+      "vertex_index": 953,
+      "x_m": 0.0547,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 954,
+      "x_m": 0.0,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 955,
+      "x_m": 0.1094,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 956,
+      "x_m": 0.1641,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 957,
+      "x_m": 0.2188,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 958,
+      "x_m": 0.2734,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 959,
+      "x_m": 0.3281,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 960,
+      "x_m": 0.3828,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 961,
+      "x_m": 0.4375,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 962,
+      "x_m": 0.4922,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 963,
+      "x_m": 0.5469,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 964,
+      "x_m": 0.6016,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 965,
+      "x_m": 0.6563,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 966,
+      "x_m": 0.711,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 10.4
+    },
+    {
+      "vertex_index": 967,
+      "x_m": 0.7656,
+      "z_m": 1.9636,
+      "chaos_max_distance_cm": 11.2
+    },
+    {
+      "vertex_index": 968,
+      "x_m": 0.0547,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 969,
+      "x_m": 0.0,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 970,
+      "x_m": 0.1094,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 971,
+      "x_m": 0.1641,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 972,
+      "x_m": 0.2188,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 973,
+      "x_m": 0.2734,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 974,
+      "x_m": 0.3281,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 975,
+      "x_m": 0.3828,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 976,
+      "x_m": 0.4375,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 977,
+      "x_m": 0.4922,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 978,
+      "x_m": 0.5469,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 979,
+      "x_m": 0.6016,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 8.8
+    },
+    {
+      "vertex_index": 980,
+      "x_m": 0.6563,
+      "z_m": 2.0182,
+      "chaos_max_distance_cm": 9.6
+    },
+    {
+      "vertex_index": 981,
+      "x_m": 0.0547,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 982,
+      "x_m": 0.0,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 983,
+      "x_m": 0.1094,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 984,
+      "x_m": 0.1641,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 985,
+      "x_m": 0.2188,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 986,
+      "x_m": 0.2734,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 987,
+      "x_m": 0.3281,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 988,
+      "x_m": 0.3828,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 989,
+      "x_m": 0.4375,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 990,
+      "x_m": 0.4922,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 991,
+      "x_m": 0.5469,
+      "z_m": 2.0727,
+      "chaos_max_distance_cm": 8.0
+    },
+    {
+      "vertex_index": 992,
+      "x_m": 0.0547,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 993,
+      "x_m": 0.0,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 994,
+      "x_m": 0.1094,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 995,
+      "x_m": 0.1641,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 996,
+      "x_m": 0.2188,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 997,
+      "x_m": 0.2734,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 998,
+      "x_m": 0.3281,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 999,
+      "x_m": 0.3828,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 1000,
+      "x_m": 0.4375,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 6.4
+    },
+    {
+      "vertex_index": 1001,
+      "x_m": 0.4922,
+      "z_m": 2.1273,
+      "chaos_max_distance_cm": 7.2
+    },
+    {
+      "vertex_index": 1002,
+      "x_m": 0.0547,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 1003,
+      "x_m": 0.0,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 1004,
+      "x_m": 0.1094,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 1005,
+      "x_m": 0.1641,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 1006,
+      "x_m": 0.2188,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 1007,
+      "x_m": 0.2734,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 1008,
+      "x_m": 0.3281,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 1009,
+      "x_m": 0.3828,
+      "z_m": 2.1818,
+      "chaos_max_distance_cm": 5.6
+    },
+    {
+      "vertex_index": 1010,
+      "x_m": 0.0547,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 1011,
+      "x_m": 0.0,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 1012,
+      "x_m": 0.1094,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 1013,
+      "x_m": 0.1641,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 1014,
+      "x_m": 0.2188,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 1015,
+      "x_m": 0.2734,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 4.0
+    },
+    {
+      "vertex_index": 1016,
+      "x_m": 0.3281,
+      "z_m": 2.2364,
+      "chaos_max_distance_cm": 4.8
+    },
+    {
+      "vertex_index": 1017,
+      "x_m": 0.0547,
+      "z_m": 2.2909,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 1018,
+      "x_m": 0.0,
+      "z_m": 2.2909,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 1019,
+      "x_m": 0.1094,
+      "z_m": 2.2909,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 1020,
+      "x_m": 0.1641,
+      "z_m": 2.2909,
+      "chaos_max_distance_cm": 2.4
+    },
+    {
+      "vertex_index": 1021,
+      "x_m": 0.2188,
+      "z_m": 2.2909,
+      "chaos_max_distance_cm": 3.2
+    },
+    {
+      "vertex_index": 1022,
+      "x_m": 0.0547,
+      "z_m": 2.3455,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 1023,
+      "x_m": 0.0,
+      "z_m": 2.3455,
+      "chaos_max_distance_cm": 0.0
+    },
+    {
+      "vertex_index": 1024,
+      "x_m": 0.1094,
+      "z_m": 2.3455,
+      "chaos_max_distance_cm": 1.6
+    },
+    {
+      "vertex_index": 1025,
+      "x_m": 0.0547,
+      "z_m": 2.4,
+      "chaos_max_distance_cm": 0.8
+    },
+    {
+      "vertex_index": 1026,
+      "x_m": 0.0,
+      "z_m": 2.4,
+      "chaos_max_distance_cm": 0.0
+    }
+  ]
+}

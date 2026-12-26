@@ -13,6 +13,16 @@
       "Name": "WorldGeneration",
       "Type": "Runtime",
       "LoadingPhase": "Default"
+    },
+    {
+      "Name": "EnvironmentAssets",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "LandmarkAssets",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
     }
   ],
   "Plugins": [

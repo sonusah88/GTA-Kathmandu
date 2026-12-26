@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "cockpit_convention": "RHD (+Y_driver_offset_cm > 0)",
+  "vehicles": [
+    {
+      "id": "scorpio_suv_rhd",
+      "name": "Kathmandu Utility SUV (Scorpio-class)",
+      "wheels": 4,
+      "mass_kg": 1850,
+      "wheelbase_m": 2.68,
+      "driver_seat_local_cm": {"x": 20.0, "y": 42.0, "z": 115.0},
+      "drivetrain": "RWD_4WD",
+      "top_speed_kmh": 155,
+      "specs_precision": "APPROXIMATE"
+    },
+    {
+      "id": "sajha_yatayat_ev_bus",
+      "name": "Sajha Yatayat Electric City Bus",
+      "wheels": 4,
+      "mass_kg": 12500,
+      "wheelbase_m": 6.10,
+      "driver_seat_local_cm": {"x": 420.0, "y": 78.0, "z": 165.0},
+      "drivetrain": "EV_RWD",
+      "top_speed_kmh": 75,
+      "specs_precision": "APPROXIMATE"
+    },
+    {
+      "id": "nepal_yatayat_minibus",
+      "name": "Nepal Yatayat Commuter Minibus",
+      "wheels": 4,
+      "mass_kg": 6800,
+      "wheelbase_m": 4.20,
+      "driver_seat_local_cm": {"x": 240.0, "y": 65.0, "z": 150.0},
+      "drivetrain": "Diesel_RWD",
+      "top_speed_kmh": 85,
+      "specs_precision": "APPROXIMATE"
+    },
+    {
+      "id": "safa_tempo_3w_ev",
+      "name": "Safa Tempo Electric 3-Wheeler",
+      "wheels": 3,
+      "mass_kg": 720,
+      "wheelbase_m": 2.25,
+      "driver_seat_local_cm": {"x": 95.0, "y": 0.0, "z": 105.0},
+      "note": "Center handlebar/front single steer wheel + dual rear driven wheels; passenger bench behind",
+      "drivetrain": "EV_RWD_3W",
+      "top_speed_kmh": 45,
+      "specs_precision": "APPROXIMATE"
+    }
+  ]
+}

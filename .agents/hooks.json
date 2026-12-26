@@ -1,0 +1,30 @@
+{
+  "gta-kathmandu-safety": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|call_mcp_tool|mcp_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f ./scripts/hooks/guard_tos_and_safety.py ]; then exec python3 ./scripts/hooks/guard_tos_and_safety.py; else exec python3 ../scripts/hooks/guard_tos_and_safety.py; fi",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "gta-kathmandu-lint": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f ./scripts/hooks/lint_ue_and_gis.py ]; then exec python3 ./scripts/hooks/lint_ue_and_gis.py; else exec python3 ../scripts/hooks/lint_ue_and_gis.py; fi",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

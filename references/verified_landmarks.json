@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "crs": "EPSG:32645",
+  "world_origin": {
+    "id": "new_baneshwor",
+    "name": "New Baneshwor Chowk",
+    "lat": 27.69034,
+    "lon": 85.33590,
+    "elev_amsl_m": 1308.0,
+    "utm_easting_m": 335902.95,
+    "utm_northing_m": 3064008.09
+  },
+  "landmarks": [
+    {
+      "index": 1,
+      "id": "koteshwor_chowk",
+      "name": "Koteshwor Chowk",
+      "lat": 27.67856,
+      "lon": 85.34941,
+      "utm_easting_m": 337217.9,
+      "utm_northing_m": 3062685.0,
+      "elev_amsl_m": 1320.0,
+      "offset_m": {"dE": 1315.0, "dN": -1323.1, "dZ": 12.0},
+      "ue5_cm": {"x": 131495.0, "y": 132309.0, "z": 1200.0},
+      "tolerance_m": 1.0
+    },
+    {
+      "index": 2,
+      "id": "tinkune_park",
+      "name": "Tinkune Park (OSM way 120031045)",
+      "lat": 27.68520,
+      "lon": 85.34860,
+      "utm_easting_m": 337147.9,
+      "utm_northing_m": 3063421.8,
+      "elev_amsl_m": 1300.0,
+      "offset_m": {"dE": 1244.9, "dN": -586.3, "dZ": -8.0},
+      "ue5_cm": {"x": 124495.0, "y": 58629.0, "z": -800.0},
+      "tolerance_m": 1.0
+    },
+    {
+      "index": 3,
+      "id": "new_baneshwor",
+      "name": "New Baneshwor Chowk (Origin)",
+      "lat": 27.69034,
+      "lon": 85.33590,
+      "utm_easting_m": 335902.95,
+      "utm_northing_m": 3064008.09,
+      "elev_amsl_m": 1308.0,
+      "offset_m": {"dE": 0.0, "dN": 0.0, "dZ": 0.0},
+      "ue5_cm": {"x": 0.0, "y": 0.0, "z": 0.0},
+      "tolerance_m": 0.0
+    },
+    {
+      "index": 4,
+      "id": "bicc_parliament",
+      "name": "Federal Parliament (BICC)",
+      "lat": 27.68978,
+      "lon": 85.33744,
+      "utm_easting_m": 336054.0,
+      "utm_northing_m": 3063944.0,
+      "elev_amsl_m": 1308.0,
+      "offset_m": {"dE": 151.0, "dN": -64.1, "dZ": 0.0},
+      "ue5_cm": {"x": 15105.0, "y": 6409.0, "z": 0.0},
+      "tolerance_m": 1.0,
+      "era_toggle": ["Classic Intact (Pre-Sept 2025)", "2026 Contemporary Post-Fire State"]
+    },
+    {
+      "index": 5,
+      "id": "bijulibazar_bridge",
+      "name": "Bijulibazar Twin Arch Bridge",
+      "lat": 27.69229,
+      "lon": 85.32961,
+      "utm_easting_m": 335285.5,
+      "utm_northing_m": 3064232.5,
+      "elev_amsl_m": 1298.0,
+      "offset_m": {"dE": -617.4, "dN": 224.4, "dZ": -10.0},
+      "ue5_cm": {"x": -61745.0, "y": -22441.0, "z": -1000.0},
+      "tolerance_m": 1.0
+    },
+    {
+      "index": 6,
+      "id": "babar_mahal_revisited",
+      "name": "Babar Mahal Revisited",
+      "lat": 27.69444,
+      "lon": 85.32293,
+      "utm_easting_m": 334630.0,
+      "utm_northing_m": 3064479.7,
+      "elev_amsl_m": 1295.0,
+      "offset_m": {"dE": -1273.0, "dN": 471.6, "dZ": -13.0},
+      "ue5_cm": {"x": -127295.0, "y": -47161.0, "z": -1300.0},
+      "tolerance_m": 1.0
+    },
+    {
+      "index": 7,
+      "id": "maitighar_mandala",
+      "name": "Maitighar Mandala",
+      "lat": 27.69450,
+      "lon": 85.32035,
+      "utm_easting_m": 334375.6,
+      "utm_northing_m": 3064489.8,
+      "elev_amsl_m": 1290.0,
+      "offset_m": {"dE": -1527.4, "dN": 481.7, "dZ": -18.0},
+      "ue5_cm": {"x": -152735.0, "y": -48171.0, "z": -1800.0},
+      "tolerance_m": 1.0,
+      "caan_nfz_radius_m": 1000
+    },
+    {
+      "index": 8,
+      "id": "singha_durbar",
+      "name": "Singha Durbar",
+      "lat": 27.69718,
+      "lon": 85.32479,
+      "utm_easting_m": 334817.5,
+      "utm_northing_m": 3064780.8,
+      "elev_amsl_m": 1310.0,
+      "offset_m": {"dE": -1085.4, "dN": 772.7, "dZ": 2.0},
+      "ue5_cm": {"x": -108545.0, "y": -77271.0, "z": 200.0},
+      "tolerance_m": 1.0,
+      "caan_nfz_radius_m": 1000,
+      "era_toggle": ["Classic Intact (Pre-Sept 2025)", "2026 Contemporary Post-Fire State"]
+    },
+    {
+      "index": 9,
+      "id": "ratna_park",
+      "name": "Ratna Park",
+      "lat": 27.70604,
+      "lon": 85.31523,
+      "utm_easting_m": 333888.1,
+      "utm_northing_m": 3065775.3,
+      "elev_amsl_m": 1300.0,
+      "offset_m": {"dE": -2014.8, "dN": 1767.2, "dZ": -8.0},
+      "ue5_cm": {"x": -201485.0, "y": -176721.0, "z": -800.0},
+      "tolerance_m": 1.0,
+      "sub_anchors": [
+        {
+          "id": "tundikhel",
+          "name": "Tundikhel",
+          "lat": 27.70327,
+          "lon": 85.31655,
+          "offset_m": {"dE": -1888.8, "dN": 1458.5, "dZ": -8.0},
+          "ue5_cm": {"x": -188880.0, "y": -145850.0, "z": -800.0}
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "rani_pokhari",
+      "name": "Rani Pokhari",
+      "lat": 27.70785,
+      "lon": 85.31545,
+      "utm_easting_m": 333912.6,
+      "utm_northing_m": 3065975.6,
+      "elev_amsl_m": 1302.0,
+      "offset_m": {"dE": -1990.4, "dN": 1967.5, "dZ": -6.0},
+      "ue5_cm": {"x": -199035.0, "y": -196751.0, "z": -600.0},
+      "tolerance_m": 1.0,
+      "sub_anchors": [
+        {
+          "id": "ghantaghar",
+          "name": "Ghantaghar",
+          "lat": 27.70751,
+          "lon": 85.31682,
+          "offset_m": {"dE": -1855.8, "dN": 1927.9, "dZ": -6.0},
+          "ue5_cm": {"x": -185580.0, "y": -192790.0, "z": -600.0}
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "old_baneshwor",
+      "name": "Old Baneshwor Chowk",
+      "lat": 27.70281,
+      "lon": 85.34102,
+      "utm_easting_m": 336426.5,
+      "utm_northing_m": 3065382.9,
+      "elev_amsl_m": 1318.0,
+      "offset_m": {"dE": 523.6, "dN": 1374.8, "dZ": 10.0},
+      "ue5_cm": {"x": 52355.0, "y": -137481.0, "z": 1000.0},
+      "tolerance_m": 1.0
+    },
+    {
+      "index": 12,
+      "id": "sinamangal_tia_gate",
+      "name": "Sinamangal & TIA Gate",
+      "lat": 27.69525,
+      "lon": 85.35507,
+      "utm_easting_m": 337800.9,
+      "utm_northing_m": 3064526.7,
+      "elev_amsl_m": 1320.0,
+      "offset_m": {"dE": 1897.9, "dN": 518.6, "dZ": 12.0},
+      "ue5_cm": {"x": 189795.0, "y": -51861.0, "z": 1200.0},
+      "tolerance_m": 1.0,
+      "sub_anchors": [
+        {
+          "id": "caan_hq",
+          "name": "CAAN Headquarters",
+          "lat": 27.69795,
+          "lon": 85.35455
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "tribhuvan_intl_airport",
+      "name": "Tribhuvan International Airport (VNKT)",
+      "lat": 27.69715,
+      "lon": 85.35792,
+      "utm_easting_m": 338084.7,
+      "utm_northing_m": 3064733.5,
+      "elev_amsl_m": 1339.5,
+      "offset_m": {"dE": 2181.8, "dN": 725.4, "dZ": 31.5},
+      "ue5_cm": {"x": 218175.0, "y": -72541.0, "z": 3150.0},
+      "tolerance_m": 0.5,
+      "caan_nfz_radius_m": 5000,
+      "sub_anchors": [
+        {
+          "id": "tia_intl_terminal",
+          "name": "VNKT International Terminal",
+          "lat": 27.69839,
+          "lon": 85.35679
+        },
+        {
+          "id": "tia_domestic_parking",
+          "name": "VNKT Domestic Parking (Terminal 160 m SE)",
+          "lat": 27.70295,
+          "lon": 85.35777
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "gaushala_chowk",
+      "name": "Gaushala Chowk",
+      "lat": 27.70804,
+      "lon": 85.34344,
+      "utm_easting_m": 336673.0,
+      "utm_northing_m": 3065959.2,
+      "elev_amsl_m": 1330.0,
+      "offset_m": {"dE": 770.0, "dN": 1951.1, "dZ": 22.0},
+      "ue5_cm": {"x": 77005.0, "y": -195111.0, "z": 2200.0},
+      "tolerance_m": 1.0
+    },
+    {
+      "index": 15,
+      "id": "pashupatinath_complex",
+      "name": "Pashupatinath Temple Complex",
+      "lat": 27.71070,
+      "lon": 85.34807,
+      "utm_easting_m": 337133.5,
+      "utm_northing_m": 3066247.8,
+      "elev_amsl_m": 1313.0,
+      "offset_m": {"dE": 1230.5, "dN": 2239.7, "dZ": 5.0},
+      "ue5_cm": {"x": 123055.0, "y": -223971.0, "z": 500.0},
+      "tolerance_m": 1.0,
+      "caan_nfz_radius_m": 1000
+    }
+  ],
+  "sequential_legs": [
+    {"from_id": "koteshwor_chowk", "to_id": "tinkune_park", "expected_distance_m": 740.0},
+    {"from_id": "tinkune_park", "to_id": "new_baneshwor", "expected_distance_m": 1376.0},
+    {"from_id": "new_baneshwor", "to_id": "bijulibazar_bridge", "expected_distance_m": 657.0},
+    {"from_id": "bijulibazar_bridge", "to_id": "babar_mahal_revisited", "expected_distance_m": 701.0},
+    {"from_id": "babar_mahal_revisited", "to_id": "maitighar_mandala", "expected_distance_m": 255.0},
+    {"from_id": "maitighar_mandala", "to_id": "ratna_park", "expected_distance_m": 1375.0},
+    {"from_id": "tinkune_park", "to_id": "sinamangal_tia_gate", "expected_distance_m": 1283.0},
+    {"from_id": "sinamangal_tia_gate", "to_id": "gaushala_chowk", "expected_distance_m": 1823.0},
+    {"from_id": "gaushala_chowk", "to_id": "pashupatinath_complex", "expected_distance_m": 543.0}
+  ]
+}

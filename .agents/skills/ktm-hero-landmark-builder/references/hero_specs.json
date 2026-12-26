@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "crs": "EPSG:32645",
+  "hero_landmarks": [
+    {
+      "id": "tribhuvan_intl_airport",
+      "name": "Tribhuvan International Airport (VNKT)",
+      "key_dimensions": {"runway_slope_pct": 1.2, "tolerance_m": 0.5, "domestic_terminal_offset": "160 m SE of domestic parking"},
+      "cultural_gate": "CAAN 5000 m Drone NFZ"
+    },
+    {
+      "id": "pashupatinath_complex",
+      "name": "Pashupatinath Temple & Arya Ghat",
+      "key_dimensions": {"public_access": "walkways & eastern Bagmati terraces only"},
+      "cultural_gate": "Sanctum & cremation platforms restricted; CAAN 1000 m Drone NFZ"
+    },
+    {
+      "id": "bijulibazar_bridge",
+      "name": "Bijulibazar Twin Arch Bridge",
+      "key_dimensions": {"span_m": 51.5, "waterway": "Dhobi Khola", "traffic": "LHT"}
+    },
+    {
+      "id": "tinkune_bagmati_bridge",
+      "name": "Tinkune Bagmati Bridge",
+      "key_dimensions": {"span_m": 85.0, "waterway": "Bagmati River", "traffic": "LHT"}
+    },
+    {
+      "id": "bicc_parliament",
+      "name": "Federal Parliament (BICC)",
+      "era_layers": ["DL_Era_Classic_PreSept2025", "DL_Era_2026_PostFire"],
+      "default_era": "DL_Era_Classic_PreSept2025"
+    },
+    {
+      "id": "babar_mahal_revisited",
+      "name": "Babar Mahal Revisited",
+      "style": "Restored Rana neoclassical courtyard complex"
+    },
+    {
+      "id": "singha_durbar",
+      "name": "Singha Durbar",
+      "era_layers": ["DL_Era_Classic_PreSept2025", "DL_Era_2026_PostFire"],
+      "default_era": "DL_Era_Classic_PreSept2025",
+      "cultural_gate": "CAAN 1000 m Drone NFZ"
+    },
+    {
+      "id": "maitighar_mandala",
+      "name": "Maitighar Mandala",
+      "traffic": "Clockwise LHT roundabout",
+      "cultural_gate": "CAAN 1000 m Drone NFZ"
+    },
+    {
+      "id": "rani_pokhari",
+      "name": "Rani Pokhari",
+      "key_dimensions": {"length_m": 180.0, "width_m": 140.0}
+    },
+    {
+      "id": "ghantaghar",
+      "name": "Ghantaghar Clock Tower",
+      "key_dimensions": {"base_tower_height_m": 15.0, "spire_detail": "APPROXIMATE"}
+    }
+  ]
+}

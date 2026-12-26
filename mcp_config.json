@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "unreal_epic": {
+      "url": "http://127.0.0.1:8000/mcp",
+      "timeout": 600
+    },
+    "unreal_python_bridge": {
+      "url": "http://127.0.0.1:3000",
+      "headers": {
+        "Authorization": "Bearer ${UNREAL_PROJECT_TOKEN}"
+      },
+      "timeout": 600
+    },
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender"],
+      "env": {
+        "BLENDER_MCP_SAFE_MODE": "1",
+        "DISABLE_TELEMETRY": "true"
+      },
+      "timeout": 600
+    }
+  }
+}

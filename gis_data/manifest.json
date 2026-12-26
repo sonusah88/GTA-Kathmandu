@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "crs": "EPSG:32645",
+  "world_origin": {
+    "name": "New Baneshwor Chowk",
+    "lat": 27.69034,
+    "lon": 85.33590,
+    "elev_amsl_m": 1308.0,
+    "utm_easting_m": 335902.95,
+    "utm_northing_m": 3064008.09
+  },
+  "extent": {
+    "width_km": 5.86,
+    "height_km": 4.56,
+    "area_km2": 26.76,
+    "cell_size_m": 256,
+    "grid_cols": 23,
+    "grid_rows": 18,
+    "total_cells": 414
+  },
+  "datasets": []
+}

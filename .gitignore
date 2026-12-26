@@ -1,0 +1,42 @@
+# Unreal Engine 5.8 build/cache artifacts
+UEProject/Binaries/
+UEProject/Build/
+UEProject/DerivedDataCache/
+UEProject/Intermediate/
+UEProject/Saved/
+UEProject/.vs/
+UEProject/*.sln
+UEProject/*.xcworkspace
+
+# Raw large geospatial rasters & source archives (keep manifests versioned)
+gis_data/*.tif
+gis_data/*.tiff
+gis_data/*.img
+gis_data/*.dem
+gis_data/*.hgt
+gis_data/*.osm.pbf
+gis_data/*.pbf
+gis_data/*.gpkg
+gis_data/*.shp
+gis_data/*.dbf
+gis_data/*.shx
+gis_data/*.zip
+gis_data/raw/
+gis_data/cache/
+
+# Raw reference media & large scans (keep JSON style briefs & manifests)
+reference_boards/*.png
+reference_boards/*.jpg
+reference_boards/*.jpeg
+reference_boards/*.webp
+reference_boards/*.mp4
+reference_boards/*.mov
+reference_boards/raw/
+
+# Python & Node caches
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+*.log

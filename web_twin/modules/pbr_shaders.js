@@ -1,10 +1,26 @@
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { Pass } from "three/addons/postprocessing/Pass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { GTAVColorGradeShader } from "../src/rendering/GTAVColorGradeShader.js";
+
+class SceneStatsPass extends Pass {
+  constructor(renderer) {
+    super();
+    this.needsSwap = false;
+    this.renderer = renderer;
+    this.calls = 0;
+    this.triangles = 0;
+  }
+  render() {
+    this.calls = this.renderer.info.render.calls;
+    this.triangles = this.renderer.info.render.triangles;
+  }
+}
 
 /**
  * Safely attaches CSM + a custom onBeforeCompile GLSL patch without overwriting CSM's hook.
@@ -102,10 +118,10 @@ export function createRoadAsphaltMaterial(roadTex, sharedUniforms, csm) {
         vec3 dustCol = vec3(0.31, 0.27, 0.22);
         diffuseColor.rgb = mix(diffuseColor.rgb, dustCol, dustFactor * 0.62);
 
-        // Monsoon rain porosity darkening + world-space puddle mask
+        // Monsoon rain porosity darkening (deep charcoal #1e2126-#282c33 wet asphalt) + patchy world-space puddle mask
         float puddleNoise = ktmNoise2(vWorldPos.xz * 0.085) * 0.6 + ktmNoise2(vWorldPos.xz * 0.24) * 0.4;
-        float puddleMask = smoothstep(0.54, 0.68, puddleNoise) * uWetness;
-        float dampDarken = mix(1.0, 0.56, uWetness * 0.85 + puddleMask * 0.35);
+        float puddleMask = smoothstep(0.58, 0.72, puddleNoise) * uWetness;
+        float dampDarken = mix(1.0, 0.56, uWetness * 0.90 + puddleMask * 0.14);
         diffuseColor.rgb *= dampDarken;`
       )
       .replace(
@@ -114,8 +130,11 @@ export function createRoadAsphaltMaterial(roadTex, sharedUniforms, csm) {
         float edgeR = smoothstep(0.16, 0.015, min(vRoadUv.x, 1.0 - vRoadUv.x));
         roughnessFactor = mix(roughnessFactor, 0.96, edgeR * 0.55 * (1.0 - uWetness));
         float pN = ktmNoise2(vWorldPos.xz * 0.085) * 0.6 + ktmNoise2(vWorldPos.xz * 0.24) * 0.4;
-        float pMask = smoothstep(0.54, 0.68, pN) * uWetness;
-        roughnessFactor = mix(roughnessFactor, mix(0.28, 0.07, pMask), uWetness);`
+        float pMask = smoothstep(0.58, 0.72, pN) * uWetness;
+        float fresnelGuard = smoothstep(0.06, 0.36, abs(normalize(cameraPosition - vWorldPos).y));
+        float puddleRough = mix(0.28, 0.12, fresnelGuard);
+        float targetWetRough = mix(0.42, puddleRough, smoothstep(0.58, 0.72, pN));
+        roughnessFactor = mix(roughnessFactor, targetWetRough, uWetness);`
       );
   });
 
@@ -244,45 +263,9 @@ const ScreenSpaceAOShader = {
   `,
 };
 
-const GTAColorGradeShader = {
-  uniforms: {
-    tDiffuse: { value: null },
-    uContrast: { value: 1.06 },
-    uWarmth: { value: 0.04 },
-    uVignette: { value: 0.16 },
-  },
-  vertexShader: `
-    varying vec2 vUv;
-    void main() {
-      vUv = uv;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
-  fragmentShader: `
-    uniform sampler2D tDiffuse;
-    uniform float uContrast;
-    uniform float uWarmth;
-    uniform float uVignette;
-    varying vec2 vUv;
-
-    void main() {
-      vec4 tex = texture2D(tDiffuse, vUv);
-      vec3 c = tex.rgb;
-      // Subtle split-tone: warm sunlit highlights, crisp cool shadow depth
-      float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      c += mix(vec3(-0.008, 0.0, 0.015), vec3(0.02, 0.01, -0.01), smoothstep(0.15, 0.75, luma)) * uWarmth * 4.0;
-      c = clamp((c - 0.5) * uContrast + 0.5, 0.0, 65000.0);
-
-      vec2 centered = vUv - 0.5;
-      float vig = 1.0 - dot(centered, centered) * uVignette;
-      gl_FragColor = vec4(c * vig, tex.a);
-    }
-  `,
-};
-
 /**
- * Creates the HDR Post-Processing Pipeline:
- * MSAA RenderTarget -> RenderPass -> Screen-Space Contact AO -> Selective HDR Bloom -> GTA V Color Grade -> SMAA -> OutputPass
+ * Creates the Linear-HDR -> Bloom -> OutputPass -> sRGB GTA V Color Grade Post-Processing Pipeline:
+ * MSAA RenderTarget -> RenderPass -> StatsCapture -> Contact AO -> Selective HDR Bloom -> OutputPass -> GTAVColorGradeShader -> SMAA
  */
 export function createGTAVisualComposer(renderer, scene, camera, width, height) {
   const renderTarget = new THREE.WebGLRenderTarget(width, height, {
@@ -294,6 +277,9 @@ export function createGTAVisualComposer(renderer, scene, camera, width, height) 
 
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
+
+  const statsPass = new SceneStatsPass(renderer);
+  composer.addPass(statsPass);
 
   const aoTarget = new THREE.WebGLRenderTarget(Math.max(1, Math.floor(width * 0.5)), Math.max(1, Math.floor(height * 0.5)), {
     minFilter: THREE.NearestFilter,
@@ -308,25 +294,31 @@ export function createGTAVisualComposer(renderer, scene, camera, width, height) 
   aoPass.uniforms.uResolution.value.set(Math.max(1, Math.floor(width * 0.5)), Math.max(1, Math.floor(height * 0.5)));
   composer.addPass(aoPass);
 
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.30, 0.42, 1.08);
+  // Selective HDR bloom ONLY (daytime >= 1.55, nighttime >= 1.15)
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.20, 0.35, 1.55);
   composer.addPass(bloomPass);
 
-  const gradePass = new ShaderPass(GTAColorGradeShader);
+  // Apply toneMapping (ACESFilmic / AgX) and Linear-to-sRGB conversion ONCE
+  const outputPass = new OutputPass();
+  composer.addPass(outputPass);
+
+  // GTA V Timecycle Color Correction in post-tonemapped [0, 1] sRGB space
+  const gradePass = new ShaderPass(GTAVColorGradeShader);
+  gradePass.uniforms.uResolution.value.set(width, height);
   composer.addPass(gradePass);
 
   const smaaPass = new SMAAPass();
   smaaPass.enabled = false;
   composer.addPass(smaaPass);
 
-  const outputPass = new OutputPass();
-  composer.addPass(outputPass);
-
   return {
     composer,
+    statsPass,
     aoTarget,
     aoPass,
     depthOverrideMat,
     bloomPass,
+    outputPass,
     gradePass,
     smaaPass,
     renderWithOptions(aoEnabled) {
@@ -341,6 +333,7 @@ export function createGTAVisualComposer(renderer, scene, camera, width, height) 
         scene.background = prevBg;
         renderer.setRenderTarget(null);
       }
+      renderer.info.reset();
       composer.render();
     },
     resize(w, h, pixelRatio) {
@@ -350,6 +343,7 @@ export function createGTAVisualComposer(renderer, scene, camera, width, height) 
       const ah = Math.max(1, Math.floor(h * 0.5));
       aoTarget.setSize(aw, ah);
       aoPass.uniforms.uResolution.value.set(aw, ah);
+      gradePass.uniforms.uResolution.value.set(Math.max(1, Math.floor(w * pixelRatio)), Math.max(1, Math.floor(h * pixelRatio)));
     },
   };
 }

@@ -20,14 +20,54 @@ const GRAPHICS_PRESETS = [
 ];
 
 const WEATHER_PRESETS = [
-  { name: "Clear Winter Morning", elev: 22, azim: 128, turb: 2.2, rayleigh: 1.4, mie: 0.004, fog: 0xa8c9e4, fogDensity: 0.00010, sunInt: 3.3, sunCol: 0xfff3db, ambInt: 0.82, night: false, rain: false, wet: false, exp: 1.06 },
-  { name: "Clear Afternoon", elev: 58, azim: 175, turb: 3.0, rayleigh: 1.7, mie: 0.005, fog: 0x9ec5e6, fogDensity: 0.00012, sunInt: 3.5, sunCol: 0xffffff, ambInt: 0.86, night: false, rain: false, wet: false, exp: 1.06 },
-  { name: "Cloudy Afternoon", elev: 44, azim: 160, turb: 8.5, rayleigh: 2.8, mie: 0.014, fog: 0x8d9aa8, fogDensity: 0.00028, sunInt: 1.5, sunCol: 0xdce4ed, ambInt: 0.95, night: false, rain: false, wet: false, exp: 0.98 },
-  { name: "Kathmandu Valley Haze", elev: 26, azim: 135, turb: 9.8, rayleigh: 3.4, mie: 0.032, fog: 0xc8b89a, fogDensity: 0.00046, sunInt: 2.3, sunCol: 0xffd79e, ambInt: 0.80, night: false, rain: false, wet: false, exp: 1.02 },
-  { name: "Monsoon Rainstorm", elev: 32, azim: 155, turb: 10.0, rayleigh: 3.5, mie: 0.04, fog: 0x455362, fogDensity: 0.00060, sunInt: 1.0, sunCol: 0xb6c7d8, ambInt: 0.76, night: false, rain: true, wet: true, exp: 0.94 },
-  { name: "Wet-Road Post-Rain", elev: 36, azim: 215, turb: 3.6, rayleigh: 1.9, mie: 0.008, fog: 0x8cb3d4, fogDensity: 0.00016, sunInt: 3.0, sunCol: 0xfff0d4, ambInt: 0.80, night: false, rain: false, wet: true, exp: 1.06 },
-  { name: "Golden-Hour Sunset", elev: 7, azim: 258, turb: 6.5, rayleigh: 3.2, mie: 0.018, fog: 0xd17e54, fogDensity: 0.00025, sunInt: 2.9, sunCol: 0xff944d, ambInt: 0.62, night: false, rain: false, wet: false, exp: 1.02 },
-  { name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002, fog: 0x0b1220, fogDensity: 0.00030, sunInt: 0.42, sunCol: 0x7da0d6, ambInt: 0.40, night: true, rain: false, wet: false, exp: 0.95 },
+  {
+    name: "Clear Winter Morning", elev: 22, azim: 128, turb: 2.2, rayleigh: 1.4, mie: 0.004,
+    fog: 0x9ab6d2, fogDensity: 0.00058, sunInt: 2.45, sunCol: 0xfff1d6, ambInt: 0.62, envInt: 0.62,
+    night: false, rain: false, wet: false, exp: 0.96, bloomThresh: 1.55, bloomStr: 0.20,
+    grade: { expTrim: 1.0, black: 0.018, contrast: 1.12, sat: 1.08, vib: 0.22, temp: 0.04, tint: -0.01, sh: [0.86, 0.93, 1.04], hi: [1.06, 1.01, 0.93], vig: 0.22 },
+  },
+  {
+    name: "Clear Afternoon", elev: 58, azim: 175, turb: 2.8, rayleigh: 1.6, mie: 0.005,
+    fog: 0x9db8d4, fogDensity: 0.00062, sunInt: 2.55, sunCol: 0xfff8ed, ambInt: 0.64, envInt: 0.65,
+    night: false, rain: false, wet: false, exp: 0.94, bloomThresh: 1.60, bloomStr: 0.18,
+    grade: { expTrim: 0.98, black: 0.020, contrast: 1.14, sat: 1.06, vib: 0.20, temp: 0.02, tint: -0.01, sh: [0.85, 0.92, 1.04], hi: [1.05, 1.01, 0.94], vig: 0.22 },
+  },
+  {
+    name: "Cloudy Afternoon", elev: 44, azim: 160, turb: 7.5, rayleigh: 2.4, mie: 0.012,
+    fog: 0x7d8a98, fogDensity: 0.00090, sunInt: 1.35, sunCol: 0xd4dde8, ambInt: 0.72, envInt: 0.48,
+    night: false, rain: false, wet: false, exp: 0.92, bloomThresh: 1.55, bloomStr: 0.16,
+    grade: { expTrim: 0.98, black: 0.022, contrast: 1.14, sat: 1.04, vib: 0.24, temp: -0.05, tint: 0.0, sh: [0.84, 0.91, 1.03], hi: [1.00, 1.00, 0.99], vig: 0.24 },
+  },
+  {
+    name: "Kathmandu Valley Haze", elev: 26, azim: 135, turb: 8.8, rayleigh: 3.0, mie: 0.022,
+    fog: 0xb29e84, fogDensity: 0.00105, sunInt: 1.85, sunCol: 0xffd094, ambInt: 0.62, envInt: 0.50,
+    night: false, rain: false, wet: false, exp: 0.94, bloomThresh: 1.55, bloomStr: 0.20,
+    grade: { expTrim: 0.98, black: 0.022, contrast: 1.12, sat: 1.05, vib: 0.22, temp: 0.12, tint: 0.01, sh: [0.88, 0.91, 1.00], hi: [1.08, 1.00, 0.90], vig: 0.24 },
+  },
+  {
+    name: "Monsoon Rainstorm", elev: 32, azim: 155, turb: 9.2, rayleigh: 3.0, mie: 0.026,
+    fog: 0x5c6b7a, fogDensity: 0.00125, sunInt: 0.90, sunCol: 0xaabccc, ambInt: 0.56, envInt: 0.42,
+    night: false, rain: true, wet: true, exp: 0.88, bloomThresh: 1.50, bloomStr: 0.22,
+    grade: { expTrim: 0.96, black: 0.024, contrast: 1.16, sat: 1.02, vib: 0.24, temp: -0.10, tint: -0.02, sh: [0.82, 0.91, 1.05], hi: [0.98, 1.01, 1.03], vig: 0.28 },
+  },
+  {
+    name: "Wet-Road Post-Rain", elev: 36, azim: 215, turb: 4.0, rayleigh: 2.0, mie: 0.009,
+    fog: 0x6b7e91, fogDensity: 0.00080, sunInt: 1.35, sunCol: 0xffeacc, ambInt: 0.54, envInt: 0.46,
+    night: false, rain: false, wet: true, exp: 0.90, bloomThresh: 1.62, bloomStr: 0.18,
+    grade: { expTrim: 0.95, black: 0.026, contrast: 1.16, sat: 1.08, vib: 0.24, temp: 0.01, tint: -0.01, sh: [0.84, 0.92, 1.05], hi: [1.05, 1.01, 0.94], vig: 0.25 },
+  },
+  {
+    name: "Golden-Hour Sunset", elev: 7, azim: 258, turb: 6.2, rayleigh: 3.1, mie: 0.016,
+    fog: 0xc27a52, fogDensity: 0.00078, sunInt: 2.35, sunCol: 0xff9248, ambInt: 0.52, envInt: 0.58,
+    night: false, rain: false, wet: false, exp: 0.96, bloomThresh: 1.48, bloomStr: 0.25,
+    grade: { expTrim: 1.0, black: 0.020, contrast: 1.14, sat: 1.10, vib: 0.24, temp: 0.22, tint: 0.03, sh: [0.86, 0.90, 1.04], hi: [1.12, 0.98, 0.84], vig: 0.25 },
+  },
+  {
+    name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002,
+    fog: 0x0b1220, fogDensity: 0.00075, sunInt: 0.38, sunCol: 0x7da0d6, ambInt: 0.38, envInt: 0.24,
+    night: true, rain: false, wet: false, exp: 0.94, bloomThresh: 1.15, bloomStr: 0.42,
+    grade: { expTrim: 1.02, black: 0.014, contrast: 1.14, sat: 1.08, vib: 0.20, temp: -0.06, tint: 0.0, sh: [0.86, 0.93, 1.06], hi: [1.06, 1.00, 0.92], vig: 0.28 },
+  },
 ];
 
 function sendDiag(stage, extra = {}) {
@@ -60,7 +100,8 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 0.96;
+renderer.info.autoReset = false;
 setTextureMaxAnisotropy(renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 16);
 renderer.domElement.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
@@ -279,9 +320,9 @@ function applyWeather(sky, idx) {
 
   // Bake live atmospheric sky cubemap for realistic paint, glass & wet-road reflections
   if (activeEnvRT) activeEnvRT.dispose();
-  activeEnvRT = pmrem.fromScene(envScene, 0.015);
+  activeEnvRT = pmrem.fromScene(envScene, 0.02);
   scene.environment = activeEnvRT.texture;
-  scene.environmentIntensity = p.night ? 0.25 : 0.72;
+  scene.environmentIntensity = p.envInt;
 
   scene.fog = new THREE.FogExp2(p.fog, p.fogDensity);
   csm.lightDirection.set(-sunDirVec.x, Math.min(-0.18, -sunDirVec.y), -sunDirVec.z).normalize();
@@ -294,6 +335,22 @@ function applyWeather(sky, idx) {
   sharedUniforms.uWetness.value = p.wet ? 1.0 : 0.0;
   sharedUniforms.uNightMix.value = p.night ? 1.0 : 0.0;
 
+  // Tame HDR Bloom & drive GTA V Timecycle Color Grade uniforms per preset
+  visualComposer.bloomPass.threshold = p.bloomThresh;
+  visualComposer.bloomPass.strength = p.bloomStr;
+  visualComposer.bloomPass.radius = 0.35;
+  const gU = visualComposer.gradePass.uniforms;
+  gU.uExposureTrim.value = p.grade.expTrim;
+  gU.uBlackPoint.value = p.grade.black;
+  gU.uContrast.value = p.grade.contrast;
+  gU.uSaturation.value = p.grade.sat;
+  gU.uVibrance.value = p.grade.vib;
+  gU.uTemperature.value = p.grade.temp;
+  gU.uTint.value = p.grade.tint;
+  gU.uShadowTint.value.setRGB(p.grade.sh[0], p.grade.sh[1], p.grade.sh[2]);
+  gU.uHighlightTint.value.setRGB(p.grade.hi[0], p.grade.hi[1], p.grade.hi[2]);
+  gU.uVignetteStrength.value = p.grade.vig;
+
   if (vehicleRig) {
     vehicleRig.headLight.intensity = p.night ? 110 : 0;
     vehicleRig.headGlowMat.emissiveIntensity = p.night ? 3.2 : 0.6;
@@ -305,9 +362,9 @@ function applyWeather(sky, idx) {
     worldRefs.bldgMat.emissive.setHex(p.night ? 0xffdca8 : 0x000000);
     worldRefs.bldgMat.emissiveIntensity = p.night ? 1.25 : 0.0;
     for (const rm of worldRefs.roadMats) {
-      rm.roughness = p.wet ? 0.22 : 0.88;
-      rm.metalness = p.wet ? 0.22 : 0.04;
-      rm.envMapIntensity = p.wet ? 1.7 : 1.05;
+      rm.roughness = p.wet ? 0.40 : 0.88;
+      rm.metalness = p.wet ? 0.08 : 0.04;
+      rm.envMapIntensity = p.wet ? 0.62 : 0.85;
     }
   }
   if (rainSystem) rainSystem.visible = p.rain;
@@ -465,6 +522,12 @@ async function init() {
   });
   bindBtn("btn-era", toggleEra);
   bindBtn("btn-perf", () => setGraphicsPreset((presetIdx + 1) % GRAPHICS_PRESETS.length));
+  const toggleToneMapping = () => {
+    const isAgx = renderer.toneMapping === THREE.AgXToneMapping;
+    renderer.toneMapping = isAgx ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping;
+    document.getElementById("btn-tonemap").textContent = isAgx ? "Tone: ACES (L)" : "Tone: AgX (L)";
+  };
+  bindBtn("btn-tonemap", toggleToneMapping);
   bindBtn("btn-mute", () => {
     audio.unlock();
     const m = audio.toggleMute();
@@ -503,6 +566,7 @@ async function init() {
     if (e.code === "KeyV") document.getElementById("btn-veh").click();
     if (e.code === "KeyB") toggleEra();
     if (e.code === "KeyP") setGraphicsPreset((presetIdx + 1) % GRAPHICS_PRESETS.length);
+    if (e.code === "KeyL") toggleToneMapping();
     if (e.code === "KeyM") document.getElementById("btn-mute").click();
     if (e.code === "KeyR") {
       phys.recoverVehicle();
@@ -529,19 +593,27 @@ async function init() {
   });
 
   let lastT = performance.now(), fpsAcc = 0, fpsCount = 0, frameTimes = [], totalFrames = 0;
-  window.__ktmTelemetry = () => ({
-    fps: fpsCount ? Math.round(fpsAcc / fpsCount) : 0,
-    calls: renderer.info.render.calls,
-    triangles: renderer.info.render.triangles,
-    camMode,
-    preset: GRAPHICS_PRESETS[presetIdx].id,
-    pos: { x: Number(phys.x.toFixed(2)), y: Number(phys.y.toFixed(2)), z: Number(phys.z.toFixed(2)) },
-    kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
-  });
+  const getSceneStats = () => (GRAPHICS_PRESETS[presetIdx].composer
+    ? { calls: visualComposer.statsPass.calls, tris: visualComposer.statsPass.triangles }
+    : { calls: renderer.info.render.calls, tris: renderer.info.render.triangles });
+  window.__ktmTelemetry = () => {
+    const st = getSceneStats();
+    return {
+      fps: fpsCount ? Math.round(fpsAcc / fpsCount) : 0,
+      calls: st.calls,
+      triangles: st.tris,
+      camMode,
+      preset: GRAPHICS_PRESETS[presetIdx].id,
+      toneMapping: renderer.toneMapping === THREE.AgXToneMapping ? "AgX" : "ACESFilmic",
+      pos: { x: Number(phys.x.toFixed(2)), y: Number(phys.y.toFixed(2)), z: Number(phys.z.toFixed(2)) },
+      kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
+    };
+  };
   window.__ktmControls = {
     setWeather: (i) => applyWeather(sky, i),
     setPreset: (i) => setGraphicsPreset(i),
     toggleHud,
+    toggleToneMapping,
   };
 
   function animate(now) {
@@ -675,12 +747,22 @@ async function init() {
     document.getElementById("coords-readout").textContent = `UTM E: ${utmE} | N: ${utmN} | Elev: ${elev} m`;
     drawMinimap();
 
+    camera.updateMatrixWorld();
+    csm.update();
+    if (gPreset.composer) {
+      visualComposer.renderWithOptions(gPreset.ao);
+    } else {
+      renderer.info.reset();
+      renderer.render(scene, camera);
+    }
+
+    const stNow = getSceneStats();
     frameTimes.push(dt * 1000);
     fpsAcc += 1 / Math.max(0.001, dt);
     fpsCount++;
     if (fpsCount >= 20) {
       const avgFps = Math.round(fpsAcc / fpsCount);
-      document.getElementById("fps-label").textContent = `FPS: ${avgFps} (${gPreset.id.toUpperCase()}) | Calls: ${renderer.info.render.calls} | Tris: ${(renderer.info.render.triangles / 1000).toFixed(0)}k`;
+      document.getElementById("fps-label").textContent = `FPS: ${avgFps} (${gPreset.id.toUpperCase()}) | Calls: ${stNow.calls} | Tris: ${(stNow.tris / 1000).toFixed(0)}k`;
       if (avgFps < 28 && presetIdx < 3 && totalFrames > 90) {
         lowFpsStreak++;
         if (lowFpsStreak >= 3) {
@@ -694,20 +776,12 @@ async function init() {
       if (frameTimes.length > 300) frameTimes.length = 0;
     }
 
-    camera.updateMatrixWorld();
-    csm.update();
-    if (gPreset.composer) {
-      visualComposer.renderWithOptions(gPreset.ao);
-    } else {
-      renderer.render(scene, camera);
-    }
-
     totalFrames++;
     if (totalFrames === 1 || totalFrames === 60) {
       sendDiag(`frame_${totalFrames}`, {
         fps: totalFrames === 1 ? 0 : Math.round(1000 / Math.max(1, frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length)),
-        calls: renderer.info.render.calls,
-        tris: renderer.info.render.triangles,
+        calls: stNow.calls,
+        tris: stNow.tris,
         preset: gPreset.id,
         kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
       });

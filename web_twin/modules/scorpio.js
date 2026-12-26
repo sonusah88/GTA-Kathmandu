@@ -20,7 +20,7 @@ export const VEHICLE_SPECS = [
     track: 1.56,
     wheelRadius: 0.37,
     clearance: 0.21,
-    bodyColor: 0xd8dce2, // Pearl White Scorpio Classic (distinct from black box)
+    bodyColor: 0xdcdede, // Capped off-white Pearl Scorpio Classic (preserves panel contours under sun)
     seatX: -0.42, // In local +Z forward, -X is RIGHT-hand side when facing +Z! Wait: check Three.js cross(up(0,1,0), fwd(0,0,1)) = (+1, 0, 0) = LEFT! So RIGHT is -X!
     wheels: 4,
     peakTorqueNm: 300,
@@ -192,11 +192,11 @@ export function buildVehicleRig(spec) {
 
   const paintMat = new THREE.MeshPhysicalMaterial({
     color: spec.bodyColor,
-    roughness: 0.22,
-    metalness: 0.25,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 1.45,
+    roughness: 0.24,
+    metalness: 0.22,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.0,
   });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1a1e24, roughness: 0.78, metalness: 0.14 });
   const wheelWellMat = new THREE.MeshStandardMaterial({ color: 0x0b0d10, roughness: 0.95 });
@@ -549,14 +549,14 @@ export function buildTrafficVehicleMesh(idx) {
   const kind = idx % 5; // 0=Sajha Bus, 1=White Taxi, 2=Safa Tempo, 3=Nepal Yatayat, 4=Motorcycle/Scooter
   const specs = [
     { w: 2.38, h: 2.75, l: 8.6, col: 0x1b7a43 },
-    { w: 1.56, h: 1.44, l: 3.65, col: 0xf1f5f9 },
+    { w: 1.56, h: 1.44, l: 3.65, col: 0xdcdede },
     { w: 1.42, h: 1.72, l: 2.95, col: 0x2e8b57 },
     { w: 2.18, h: 2.55, l: 7.4, col: 0x1e40af },
     { w: 0.65, h: 1.05, l: 1.95, col: 0xb91c1c },
   ];
   const s = specs[kind];
 
-  const paintMat = new THREE.MeshPhysicalMaterial({ color: s.col, roughness: 0.25, metalness: 0.25, clearcoat: 0.9, envMapIntensity: 1.3 });
+  const paintMat = new THREE.MeshPhysicalMaterial({ color: s.col, roughness: 0.26, metalness: 0.22, clearcoat: 0.85, envMapIntensity: 0.95 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x122230, roughness: 0.06, metalness: 0.15, clearcoat: 1.0, envMapIntensity: 1.6 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x181b20, roughness: 0.85 });
   const tailMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0xff1e1e, emissiveIntensity: 1.3 });

@@ -3,12 +3,14 @@ import { Sky } from "three/addons/objects/Sky.js";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import {
-  createAsphaltTextures,
   createKathmanduFacadeTextures,
   createTerrainDetailTexture,
   createRiverNormalTexture,
+  createLeafClusterTexture,
 } from "./textures.js";
 import { buildNewBaneshworShowcase } from "./baneshwor_showcase.js";
+import { buildRoadAndCurbSystem } from "./roads_and_curbs.js";
+import { createParallaxFacadeMaterial, registerMaterialWithCSMAndShader } from "./pbr_shaders.js";
 
 export function buildSkyAndValleyRim(scene) {
   const sky = new Sky();
@@ -60,7 +62,7 @@ export function buildSkyAndValleyRim(scene) {
   return sky;
 }
 
-export function buildDetailedTerrain(scene, t) {
+export function buildDetailedTerrain(scene, t, csm = null) {
   const geo = new THREE.PlaneGeometry(t.width_m, t.depth_m, t.cols - 1, t.rows - 1);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
@@ -81,17 +83,16 @@ export function buildDetailedTerrain(scene, t) {
   geo.translate(t.west_x_m + t.width_m / 2, 0, t.north_z_m + t.depth_m / 2);
 
   const detail = createTerrainDetailTexture();
-  const mesh = new THREE.Mesh(
-    geo,
-    new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      map: detail.map,
-      normalMap: detail.normalMap,
-      normalScale: new THREE.Vector2(0.55, 0.55),
-      roughness: 0.94,
-      metalness: 0.02,
-    })
-  );
+  const terrainMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    map: detail.map,
+    normalMap: detail.normalMap,
+    normalScale: new THREE.Vector2(0.55, 0.55),
+    roughness: 0.94,
+    metalness: 0.02,
+  });
+  registerMaterialWithCSMAndShader(terrainMat, csm, "ktm_terrain");
+  const mesh = new THREE.Mesh(geo, terrainMat);
   mesh.receiveShadow = true;
   scene.add(mesh);
 
@@ -109,57 +110,8 @@ export function buildDetailedTerrain(scene, t) {
   };
 }
 
-function buildTexturedRoads(scene, roads, roadTex) {
-  const groups = [
-    { match: (r) => r.br, width: 15.0, lift: 1.15, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.65, 0.65), roughness: 0.82 }) },
-    { match: (r) => !r.br && (r.hw.includes("trunk") || r.hw.includes("primary")), width: 15.0, lift: 0.52, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.65, 0.65), roughness: 0.85 }) },
-    { match: (r) => !r.br && (r.hw.includes("secondary") || r.hw.includes("tertiary")), width: 9.5, lift: 0.44, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.55, 0.55), roughness: 0.88 }) },
-    { match: (r) => !r.br && !r.hw.includes("trunk") && !r.hw.includes("primary") && !r.hw.includes("secondary") && !r.hw.includes("tertiary"), width: 5.8, lift: 0.36, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.45, 0.45), roughness: 0.90 }) },
-  ];
-
-  const roadMeshes = [];
-  for (const g of groups) {
-    const pos = [];
-    const uvs = [];
-    for (const r of roads) {
-      if (!g.match(r)) continue;
-      const pts = r.pts;
-      let distAcc = 0;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const [x0, y0, z0] = pts[i];
-        const [x1, y1, z1] = pts[i + 1];
-        const dx = x1 - x0, dz = z1 - z0;
-        const len = Math.hypot(dx, dz) || 1;
-        const nx = (-dz / len) * (g.width * 0.5);
-        const nz = (dx / len) * (g.width * 0.5);
-        const ay = y0 + g.lift, by = y1 + g.lift;
-        const v0 = distAcc / 14.0;
-        distAcc += len;
-        const v1 = distAcc / 14.0;
-
-        pos.push(
-          x0 - nx, ay, z0 - nz, x0 + nx, ay, z0 + nz, x1 + nx, by, z1 + nz,
-          x0 - nx, ay, z0 - nz, x1 + nx, by, z1 + nz, x1 - nx, by, z1 - nz
-        );
-        uvs.push(0, v0, 1, v0, 1, v1, 0, v0, 1, v1, 0, v1);
-      }
-    }
-    if (!pos.length) continue;
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, g.mat);
-    mesh.receiveShadow = true;
-    scene.add(mesh);
-    roadMeshes.push(mesh);
-  }
-  return roadMeshes;
-}
-
-export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler) {
-  const roadTex = createAsphaltTextures();
-  const roadMats = buildTexturedRoads(scene, worldData.roads, roadTex).map((m) => m.material);
+export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null) {
+  const { roadMats, curbInst } = buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm);
 
   // Rivers & Waterbodies (natural silty Himalayan tone + animated ripples)
   const riverNormal = createRiverNormalTexture();
@@ -244,30 +196,24 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
 
   // 300 m New Baneshwor Street Architectural Showcase + Remaining Instanced City Fabric
   const facTex = createKathmanduFacadeTextures();
-  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex);
-  const bldgMat = new THREE.MeshStandardMaterial({
-    map: facTex.map,
-    roughnessMap: facTex.roughnessMap,
-    normalMap: facTex.normalMap,
-    normalScale: new THREE.Vector2(0.75, 0.75),
-    emissiveMap: facTex.emissiveMap,
-    emissive: new THREE.Color(0x000000),
-    emissiveIntensity: 0.0,
-    roughness: 0.85,
-  });
+  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm);
+  const bldgMat = createParallaxFacadeMaterial(facTex, sharedUniforms, csm);
   const bldgGeo = new THREE.BoxGeometry(1, 1, 1);
   const bldgInst = new THREE.InstancedMesh(bldgGeo, bldgMat, buildings.length);
-  bldgInst.castShadow = false; // Performance Recovery default (toggled in High mode)
+  bldgInst.castShadow = true;
   bldgInst.receiveShadow = true;
 
-  // Lightweight 4-sided rooftop water tanks (every 3rd non-showcase building)
+  // Lightweight cylindrical Hilltake rooftop water tanks (every 3rd non-showcase building)
   const tankCount = Math.floor(buildings.length / 3);
-  const tankGeo = new THREE.BoxGeometry(1.15, 1.3, 1.15);
-  const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05 });
+  const tankGeo = new THREE.CylinderGeometry(0.62, 0.62, 1.3, 8);
+  const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 });
+  registerMaterialWithCSMAndShader(tankMat, csm, "ktm_tanks");
   const tankInst = new THREE.InstancedMesh(tankGeo, tankMat, tankCount);
-  tankInst.visible = false; // Hidden in Performance Recovery mode; enabled in High mode
+  tankInst.visible = true;
 
   const palette = [0xebd8be, 0xd8a888, 0xc9d7e3, 0xe8e2d5, 0xc47760, 0xbbc4cf];
+  const ranaPalette = [0xf4efe4, 0xebe3d3, 0xf7f3ea];
+  const brickPalette = [0xb65c42, 0xc97b58, 0xe3d5c0, 0x9f4b36];
   const tankCols = [0x141619, 0x1e4d8c];
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
@@ -288,7 +234,14 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     dummy.scale.set(w, h, d);
     dummy.updateMatrix();
     bldgInst.setMatrixAt(i, dummy.matrix);
-    col.setHex(palette[pIdx]);
+
+    if (x < -850 && x > -1500 && z < -200 && z > -980) {
+      col.setHex(ranaPalette[i % ranaPalette.length]);
+    } else if (x > 250 && z < -1100) {
+      col.setHex(brickPalette[i % brickPalette.length]);
+    } else {
+      col.setHex(palette[pIdx]);
+    }
     bldgInst.setColorAt(i, col);
 
     if (i % 3 === 0 && tIdx < tankCount) {
@@ -329,10 +282,31 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     }
   }
   const treeCount = treePositions.length;
-  const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.30, 3.6, 5), new THREE.MeshStandardMaterial({ color: 0x5c4433, roughness: 0.95 }), treeCount);
-  const crownInst = new THREE.InstancedMesh(new THREE.OctahedronGeometry(2.6, 0), new THREE.MeshStandardMaterial({ roughness: 0.85 }), treeCount);
-  crownInst.castShadow = false;
-  const treePalette = [0x356936, 0x417a3d, 0x2c5930, 0x7656a8];
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4f3b2c, roughness: 0.95 });
+  registerMaterialWithCSMAndShader(trunkMat, csm, "ktm_trunk");
+  const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.30, 3.6, 6), trunkMat, treeCount);
+  trunkInst.castShadow = true;
+
+  // Crossed botanical leaf cards (3 intersecting planes merged into 1 instanced geometry)
+  const leafClusterTex = createLeafClusterTexture();
+  const cardGeos = [];
+  for (let a = 0; a < 3; a++) {
+    const g = new THREE.PlaneGeometry(5.0, 4.4);
+    g.rotateY((a * Math.PI) / 3);
+    cardGeos.push(g);
+  }
+  const crownGeo = mergeGeometries(cardGeos, false);
+  const crownMat = new THREE.MeshStandardMaterial({
+    map: leafClusterTex,
+    alphaTest: 0.42,
+    side: THREE.DoubleSide,
+    roughness: 0.85,
+  });
+  registerMaterialWithCSMAndShader(crownMat, csm, "ktm_crown");
+  const crownInst = new THREE.InstancedMesh(crownGeo, crownMat, treeCount);
+  crownInst.castShadow = true;
+  crownInst.receiveShadow = true;
+  const treePalette = [0x4c8248, 0x568d4e, 0x3b6e3e, 0x9b74c7];
   for (let i = 0; i < treeCount; i++) {
     const [tx, ty, tz] = treePositions[i];
     dummy.position.set(tx, ty + 1.8, tz);
@@ -341,9 +315,9 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     dummy.updateMatrix();
     trunkInst.setMatrixAt(i, dummy.matrix);
 
-    const sc = 0.8 + (i % 5) * 0.14;
-    dummy.position.set(tx, ty + 4.4, tz);
-    dummy.scale.set(sc, sc * 0.9, sc);
+    const sc = 0.85 + (i % 5) * 0.14;
+    dummy.position.set(tx, ty + 4.3, tz);
+    dummy.scale.set(sc, sc, sc);
     dummy.updateMatrix();
     crownInst.setMatrixAt(i, dummy.matrix);
     col.setHex(i % 14 === 0 ? treePalette[3] : treePalette[i % 3]);
@@ -367,7 +341,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     }
   }
   const poleInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.10, 0.14, 7.5, 6), new THREE.MeshStandardMaterial({ color: 0x6b7280, metalness: 0.7, roughness: 0.4 }), lightPositions.length);
-  const lampMat = new THREE.MeshBasicMaterial({ color: 0x333842 });
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0x333842, emissive: 0xffd278, emissiveIntensity: 0.0 });
   const lampInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 6, 6), lampMat, lightPositions.length);
   for (let i = 0; i < lightPositions.length; i++) {
     const [lx, ly, lz] = lightPositions[i];
@@ -482,7 +456,10 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   const nightLightsGroup = new THREE.Group();
   for (let i = 0; i <= 24; i++) {
     const lp = p0.clone().lerp(p1, i / 24);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(1.5, 6, 6), new THREE.MeshBasicMaterial({ color: i < 4 ? 0xff4444 : 0xfff2b2 }));
+    const bulb = new THREE.Mesh(
+      new THREE.SphereGeometry(1.5, 6, 6),
+      new THREE.MeshStandardMaterial({ color: i < 4 ? 0xff4444 : 0xfff2b2, emissive: i < 4 ? 0xff3333 : 0xffe699, emissiveIntensity: 3.2 })
+    );
     bulb.position.set(lp.x, lp.y + 1.1, lp.z);
     nightLightsGroup.add(bulb);
   }
@@ -507,6 +484,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     bldgInst,
     tankInst,
     crownInst,
+    curbInst,
     roadMats,
     lampMat,
     nightLightsGroup,

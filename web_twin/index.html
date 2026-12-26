@@ -22,7 +22,10 @@
       border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 1.45;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
-    #top-left { top: 14px; left: 14px; width: 335px; }
+    #top-left { top: 14px; left: 14px; width: 345px; transition: width 0.2s ease; }
+    #top-left.hud-collapsed { width: auto; padding: 6px 10px; }
+    #top-left.hud-collapsed #top-left-body { display: none; }
+    #top-right.hud-collapsed { display: none; }
     #top-left h1 { font-size: 14px; font-weight: 700; color: #ffd166; letter-spacing: 0.4px; }
     #top-left .sub { font-size: 11px; color: #a7b4c6; margin-bottom: 6px; }
     .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
@@ -53,31 +56,36 @@
   <div id="canvas-wrap"></div>
 
   <div id="top-left" class="hud-panel">
-    <h1>GTA KATHMANDU • काठमाडौँ १:१</h1>
-    <div class="sub">26.76 km² Twin • Origin: Baneshwor (1308 m) • <span class="tag">LHT / RHD</span> <span class="tag">120Hz Physics</span></div>
-    <div style="font-size:11px;"><b>Drive/Walk:</b> <code>WASD</code> | <b>Brake:</b> <code>Space</code> | <b>Enter/Exit:</b> <code>E</code> | <b>Reset:</b> <code>R</code> | <b>Horn:</b> <code>H</code></div>
-    <div class="pill-row">
-      <button id="btn-cam">Cam: 3P Chase (C)</button>
-      <button id="btn-veh">Vehicle (V)</button>
-      <button id="btn-era">Era: Pre-2025 (B)</button>
-      <button id="btn-perf" class="active">Perf: Recovery (P)</button>
-      <button id="btn-mute">Audio: On (M)</button>
-      <button id="btn-showcase">Showcase: Baneshwor</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <h1>GTA KATHMANDU • काठमाडौँ १:१</h1>
+      <button id="btn-hud" title="Toggle HUD Panels (G)">HUD (G)</button>
     </div>
-    <div style="margin-top:8px;">
-      <label style="font-size:11px;color:#a7b4c6;">1,340m Kathmandu Atmosphere (T):</label>
-      <select id="sel-weather" style="width:100%;margin-top:3px;">
-        <option value="0">1. Clear Winter Morning (Himalayas)</option>
-        <option value="1">2. Clear Kathmandu Afternoon</option>
-        <option value="2">3. Cloudy Afternoon</option>
-        <option value="3">4. Kathmandu Valley Haze</option>
-        <option value="4">5. Monsoon Rainstorm</option>
-        <option value="5">6. Wet-Road Post-Rain</option>
-        <option value="6">7. Golden-Hour Sunset</option>
-        <option value="7">8. Nighttime Urban + TIA PAPI Lights</option>
-      </select>
+    <div id="top-left-body">
+      <div class="sub">26.76 km² Twin • Origin: Baneshwor (1308 m) • <span class="tag">LHT / RHD</span> <span class="tag">CSM + PBR</span></div>
+      <div style="font-size:11px;"><b>Drive/Walk:</b> <code>WASD</code> | <b>Brake:</b> <code>Space</code> | <b>Enter/Exit:</b> <code>E</code> | <b>Reset:</b> <code>R</code> | <b>Horn:</b> <code>H</code></div>
+      <div class="pill-row">
+        <button id="btn-cam">Cam: 3P Chase (C)</button>
+        <button id="btn-veh">Vehicle (V)</button>
+        <button id="btn-era">Era: Pre-2025 (B)</button>
+        <button id="btn-perf" class="active">Graphics: High (P)</button>
+        <button id="btn-mute">Audio: On (M)</button>
+        <button id="btn-showcase">Showcase: Baneshwor</button>
+      </div>
+      <div style="margin-top:8px;">
+        <label style="font-size:11px;color:#a7b4c6;">1,340m Kathmandu Atmosphere (T):</label>
+        <select id="sel-weather" style="width:100%;margin-top:3px;">
+          <option value="0">1. Clear Winter Morning (Himalayas)</option>
+          <option value="1">2. Clear Kathmandu Afternoon</option>
+          <option value="2">3. Cloudy Afternoon</option>
+          <option value="3">4. Kathmandu Valley Haze</option>
+          <option value="4">5. Monsoon Rainstorm</option>
+          <option value="5">6. Wet-Road Post-Rain</option>
+          <option value="6">7. Golden-Hour Sunset</option>
+          <option value="7">8. Nighttime Urban + TIA PAPI Lights</option>
+        </select>
+      </div>
+      <div id="coords-readout" style="margin-top:7px;font-size:10px;color:#9fb1c7;font-variant-numeric:tabular-nums;">UTM E: -- | N: -- | Elev: -- m</div>
     </div>
-    <div id="coords-readout" style="margin-top:7px;font-size:10px;color:#9fb1c7;font-variant-numeric:tabular-nums;">UTM E: -- | N: -- | Elev: -- m</div>
   </div>
 
   <div id="top-right" class="hud-panel">
@@ -97,6 +105,6 @@
     <div id="fps-label" style="font-size:10px;color:#7dd3fc;margin-top:2px;">FPS: --</div>
   </div>
 
-  <script type="module" src="./main.js?v=7"></script>
+  <script type="module" src="./main.js?v=8"></script>
 </body>
 </html>

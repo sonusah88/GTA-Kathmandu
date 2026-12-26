@@ -1,23 +1,33 @@
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { VEHICLE_SPECS, buildVehicleRig, buildCharacterMesh } from "./modules/scorpio.js";
+import { Sky } from "three/addons/objects/Sky.js";
+import { CSM } from "three/addons/csm/CSM.js";
+import { VEHICLE_SPECS, buildVehicleRig, buildTrafficVehicleMesh, buildCharacterMesh } from "./modules/scorpio.js";
 import { BuildingColliderGrid, VehiclePhysicsController } from "./modules/physics.js";
 import { KathmanduAudioEngine } from "./modules/audio.js";
+import { setTextureMaxAnisotropy } from "./modules/textures.js";
+import { createGTAVisualComposer, registerMaterialWithCSMAndShader } from "./modules/pbr_shaders.js";
 import { buildSkyAndValleyRim, buildDetailedTerrain, buildKathmanduWorld } from "./modules/world.js";
 
 const ORIGIN_E = 335902.95;
 const ORIGIN_N = 3064008.09;
 const ORIGIN_Z = 1308.0;
 
+const GRAPHICS_PRESETS = [
+  { id: "ultra", label: "Graphics: Ultra (P)", pixelCap: 2.0, composer: true, ao: true, bloom: true, smaa: false, bldgShadow: true, tanks: true, maxTraffic: 44, expBias: 0.0 },
+  { id: "high", label: "Graphics: High (P)", pixelCap: 1.5, composer: true, ao: true, bloom: true, smaa: false, bldgShadow: true, tanks: true, maxTraffic: 36, expBias: 0.0 },
+  { id: "medium", label: "Graphics: Medium (P)", pixelCap: 1.25, composer: true, ao: false, bloom: true, smaa: false, bldgShadow: false, tanks: true, maxTraffic: 24, expBias: 0.0 },
+  { id: "recovery", label: "Perf: Recovery (P)", pixelCap: 1.0, composer: false, ao: false, bloom: false, smaa: false, bldgShadow: false, tanks: false, maxTraffic: 16, expBias: 0.0 },
+];
+
 const WEATHER_PRESETS = [
-  { name: "Clear Winter Morning", elev: 22, azim: 128, turb: 2.2, rayleigh: 1.4, mie: 0.004, fog: 0xa6c8e4, fogDensity: 0.00010, sunInt: 3.1, sunCol: 0xfff5e0, ambInt: 0.75, night: false, rain: false, wet: false, exp: 0.95 },
-  { name: "Clear Afternoon", elev: 58, azim: 175, turb: 3.2, rayleigh: 1.8, mie: 0.005, fog: 0x9ec5e6, fogDensity: 0.00013, sunInt: 3.3, sunCol: 0xffffff, ambInt: 0.80, night: false, rain: false, wet: false, exp: 0.95 },
-  { name: "Cloudy Afternoon", elev: 44, azim: 160, turb: 8.5, rayleigh: 2.8, mie: 0.014, fog: 0x8d9aa8, fogDensity: 0.00028, sunInt: 1.4, sunCol: 0xdce4ed, ambInt: 0.92, night: false, rain: false, wet: false, exp: 0.90 },
-  { name: "Kathmandu Valley Haze", elev: 26, azim: 135, turb: 9.8, rayleigh: 3.4, mie: 0.032, fog: 0xc8b89a, fogDensity: 0.00048, sunInt: 2.1, sunCol: 0xffd79e, ambInt: 0.76, night: false, rain: false, wet: false, exp: 0.92 },
-  { name: "Monsoon Rainstorm", elev: 32, azim: 155, turb: 10.0, rayleigh: 3.5, mie: 0.04, fog: 0x455362, fogDensity: 0.00062, sunInt: 0.9, sunCol: 0xb6c7d8, ambInt: 0.72, night: false, rain: true, wet: true, exp: 0.85 },
-  { name: "Wet-Road Post-Rain", elev: 36, azim: 215, turb: 3.6, rayleigh: 1.9, mie: 0.008, fog: 0x8cb3d4, fogDensity: 0.00016, sunInt: 2.8, sunCol: 0xfff0d4, ambInt: 0.76, night: false, rain: false, wet: true, exp: 0.96 },
-  { name: "Golden-Hour Sunset", elev: 7, azim: 258, turb: 6.5, rayleigh: 3.2, mie: 0.018, fog: 0xd17e54, fogDensity: 0.00026, sunInt: 2.6, sunCol: 0xff944d, ambInt: 0.55, night: false, rain: false, wet: false, exp: 0.92 },
-  { name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002, fog: 0x0b1220, fogDensity: 0.00032, sunInt: 0.35, sunCol: 0x7da0d6, ambInt: 0.34, night: true, rain: false, wet: false, exp: 1.05 },
+  { name: "Clear Winter Morning", elev: 22, azim: 128, turb: 2.2, rayleigh: 1.4, mie: 0.004, fog: 0xa8c9e4, fogDensity: 0.00010, sunInt: 3.3, sunCol: 0xfff3db, ambInt: 0.82, night: false, rain: false, wet: false, exp: 1.06 },
+  { name: "Clear Afternoon", elev: 58, azim: 175, turb: 3.0, rayleigh: 1.7, mie: 0.005, fog: 0x9ec5e6, fogDensity: 0.00012, sunInt: 3.5, sunCol: 0xffffff, ambInt: 0.86, night: false, rain: false, wet: false, exp: 1.06 },
+  { name: "Cloudy Afternoon", elev: 44, azim: 160, turb: 8.5, rayleigh: 2.8, mie: 0.014, fog: 0x8d9aa8, fogDensity: 0.00028, sunInt: 1.5, sunCol: 0xdce4ed, ambInt: 0.95, night: false, rain: false, wet: false, exp: 0.98 },
+  { name: "Kathmandu Valley Haze", elev: 26, azim: 135, turb: 9.8, rayleigh: 3.4, mie: 0.032, fog: 0xc8b89a, fogDensity: 0.00046, sunInt: 2.3, sunCol: 0xffd79e, ambInt: 0.80, night: false, rain: false, wet: false, exp: 1.02 },
+  { name: "Monsoon Rainstorm", elev: 32, azim: 155, turb: 10.0, rayleigh: 3.5, mie: 0.04, fog: 0x455362, fogDensity: 0.00060, sunInt: 1.0, sunCol: 0xb6c7d8, ambInt: 0.76, night: false, rain: true, wet: true, exp: 0.94 },
+  { name: "Wet-Road Post-Rain", elev: 36, azim: 215, turb: 3.6, rayleigh: 1.9, mie: 0.008, fog: 0x8cb3d4, fogDensity: 0.00016, sunInt: 3.0, sunCol: 0xfff0d4, ambInt: 0.80, night: false, rain: false, wet: true, exp: 1.06 },
+  { name: "Golden-Hour Sunset", elev: 7, azim: 258, turb: 6.5, rayleigh: 3.2, mie: 0.018, fog: 0xd17e54, fogDensity: 0.00025, sunInt: 2.9, sunCol: 0xff944d, ambInt: 0.62, night: false, rain: false, wet: false, exp: 1.02 },
+  { name: "Nighttime Urban + TIA", elev: -8, azim: 290, turb: 1.0, rayleigh: 0.4, mie: 0.002, fog: 0x0b1220, fogDensity: 0.00030, sunInt: 0.42, sunCol: 0x7da0d6, ambInt: 0.40, night: true, rain: false, wet: false, exp: 0.95 },
 ];
 
 function sendDiag(stage, extra = {}) {
@@ -44,12 +54,14 @@ window.addEventListener("error", (e) => showFatalError(e.message || e.error));
 window.addEventListener("unhandledrejection", (e) => showFatalError(e.reason));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25)); // Recovery default
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // High (GTA V Balanced) default
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.95;
+renderer.toneMappingExposure = 1.06;
+setTextureMaxAnisotropy(renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 16);
 renderer.domElement.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
   showFatalError("WebGL context lost — GPU driver reset or VRAM limit hit.");
@@ -58,26 +70,39 @@ document.getElementById("canvas-wrap").appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.40;
+const envScene = new THREE.Scene();
+const envSky = new Sky();
+envSky.scale.setScalar(1000);
+envScene.add(envSky);
+let activeEnvRT = null;
 
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.3, 28000);
 
-const sun = new THREE.DirectionalLight(0xfff5e0, 3.1);
-sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
-sun.shadow.camera.near = 10;
-sun.shadow.camera.far = 450;
-sun.shadow.camera.left = -85;
-sun.shadow.camera.right = 85;
-sun.shadow.camera.top = 85;
-sun.shadow.camera.bottom = -85;
-sun.shadow.bias = -0.0006;
-scene.add(sun);
-scene.add(sun.target);
+// 3-Cascade Shadow Maps (0-45m crisp near player, 45-165m street, 165-460m broad city)
+const csm = new CSM({
+  maxFar: 460,
+  cascades: 3,
+  mode: "practical",
+  parent: scene,
+  shadowMapSize: 2048,
+  shadowBias: -0.00035,
+  lightNear: 1,
+  lightFar: 1800,
+  lightMargin: 160,
+  lightDirection: new THREE.Vector3(-0.4, -0.6, 0.5).normalize(),
+  camera,
+});
 
-const amb = new THREE.HemisphereLight(0xb8d7f5, 0x3b352c, 0.75);
+const amb = new THREE.HemisphereLight(0xb8d7f5, 0x3b352c, 0.82);
 scene.add(amb);
+
+const sharedUniforms = {
+  uWetness: { value: 0.0 },
+  uNightMix: { value: 0.0 },
+  uTime: { value: 0.0 },
+};
+
+const visualComposer = createGTAVisualComposer(renderer, scene, camera, window.innerWidth, window.innerHeight);
 
 const audio = new KathmanduAudioEngine();
 const keys = {};
@@ -91,11 +116,13 @@ let vehicleRig = null;
 let charRig = null;
 let camMode = 0; // 0=3P Chase (rear 3/4), 1=Rear Driving, 2=1P RHD Cockpit
 let era2026 = false;
-let perfRecovery = true;
+let presetIdx = 1; // 1 = High (GTA V Balanced) default
+let hudCollapsed = false;
 let currentWeather = 0;
 let rainSystem = null;
 let aiTraffic = [];
 let minimapBg = null;
+let lowFpsStreak = 0;
 
 // Pre-allocated scratch vectors (zero GC allocations inside animate loop)
 const sunDirVec = new THREE.Vector3(0.4, 0.6, -0.5).normalize();
@@ -177,13 +204,18 @@ function rebuildVehicle(idx) {
   vehIdx = idx;
   const spec = VEHICLE_SPECS[vehIdx];
   vehicleRig = buildVehicleRig(spec);
+  vehicleRig.root.traverse((o) => {
+    if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.isMeshStandardMaterial) {
+      registerMaterialWithCSMAndShader(o.material, csm, `ktm_veh_${spec.id}_${o.id}`);
+    }
+  });
   scene.add(vehicleRig.root);
   document.getElementById("veh-label").textContent = spec.name;
   document.getElementById("plate-label").textContent = `Plate: ${spec.plate}`;
 }
 
 function buildRain() {
-  const count = 2000;
+  const count = 2200;
   const arr = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     arr[i * 3] = (Math.random() - 0.5) * 120;
@@ -199,31 +231,34 @@ function buildRain() {
 
 function spawnLHTTraffic(roads) {
   const arterial = roads.filter((r) => (r.hw.includes("trunk") || r.hw.includes("primary")) && r.pts.length >= 4);
-  const colors = [0x1b7a43, 0x2e8b57, 0xf2f4f7, 0xc62828, 0x264653, 0xe9c46a];
-  for (let i = 0; i < Math.min(36, arterial.length); i++) {
+  for (let i = 0; i < Math.min(44, arterial.length); i++) {
     const r = arterial[(i * 7) % arterial.length];
-    const isBus = i % 5 === 0;
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(isBus ? 2.4 : 1.65, isBus ? 2.9 : 1.45, isBus ? 8.5 : 3.9),
-      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.45, metalness: 0.15 })
-    );
-    mesh.castShadow = false;
+    const isBus = i % 5 === 0 || i % 5 === 3;
+    const mesh = buildTrafficVehicleMesh(i);
     scene.add(mesh);
     aiTraffic.push({ mesh, pts: r.pts, t: (i * 0.13) % 1, speed: isBus ? 0.024 : 0.042, dir: i % 2 === 0 ? 1 : -1 });
   }
 }
 
-function setPerfMode(recovery) {
-  perfRecovery = recovery;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, recovery ? 1.25 : 2.0));
+function setGraphicsPreset(idx) {
+  presetIdx = idx % GRAPHICS_PRESETS.length;
+  const g = GRAPHICS_PRESETS[presetIdx];
+  const dpr = Math.min(window.devicePixelRatio || 1, g.pixelCap);
+  renderer.setPixelRatio(dpr);
+  visualComposer.resize(window.innerWidth, window.innerHeight, dpr);
+  visualComposer.aoPass.enabled = g.ao;
+  visualComposer.bloomPass.enabled = g.bloom;
+  visualComposer.smaaPass.enabled = g.smaa;
+
   if (worldRefs) {
-    worldRefs.bldgInst.castShadow = !recovery;
-    worldRefs.tankInst.visible = !recovery;
-    worldRefs.crownInst.castShadow = !recovery;
+    worldRefs.bldgInst.castShadow = g.bldgShadow;
+    worldRefs.tankInst.visible = g.tanks;
+    worldRefs.crownInst.castShadow = g.id !== "recovery";
+    if (worldRefs.curbInst) worldRefs.curbInst.visible = g.id !== "recovery";
   }
   const btn = document.getElementById("btn-perf");
-  btn.textContent = recovery ? "Perf: Recovery (P)" : "Perf: High (P)";
-  btn.classList.toggle("active", recovery);
+  btn.textContent = g.label;
+  btn.classList.toggle("active", g.id === "recovery" || g.id === "ultra");
 }
 
 function applyWeather(sky, idx) {
@@ -233,32 +268,46 @@ function applyWeather(sky, idx) {
   const theta = THREE.MathUtils.degToRad(p.azim);
   sunDirVec.setFromSphericalCoords(1, phi, theta);
 
-  const uniforms = sky.material.uniforms;
-  uniforms.turbidity.value = p.turb;
-  uniforms.rayleigh.value = p.rayleigh;
-  uniforms.mieCoefficient.value = p.mie;
-  uniforms.mieDirectionalG.value = 0.82;
-  uniforms.sunPosition.value.copy(sunDirVec);
+  for (const skyObj of [sky, envSky]) {
+    const uniforms = skyObj.material.uniforms;
+    if (uniforms.turbidity) uniforms.turbidity.value = p.turb;
+    uniforms.rayleigh.value = p.rayleigh;
+    uniforms.mieCoefficient.value = p.mie;
+    uniforms.mieDirectionalG.value = 0.82;
+    uniforms.sunPosition.value.copy(sunDirVec);
+  }
+
+  // Bake live atmospheric sky cubemap for realistic paint, glass & wet-road reflections
+  if (activeEnvRT) activeEnvRT.dispose();
+  activeEnvRT = pmrem.fromScene(envScene, 0.015);
+  scene.environment = activeEnvRT.texture;
+  scene.environmentIntensity = p.night ? 0.25 : 0.72;
 
   scene.fog = new THREE.FogExp2(p.fog, p.fogDensity);
-  sun.intensity = p.sunInt;
-  sun.color.setHex(p.sunCol);
+  csm.lightDirection.set(-sunDirVec.x, Math.min(-0.18, -sunDirVec.y), -sunDirVec.z).normalize();
+  for (const l of csm.lights) {
+    l.intensity = p.sunInt;
+    l.color.setHex(p.sunCol);
+  }
   amb.intensity = p.ambInt;
   renderer.toneMappingExposure = p.exp;
-  scene.environmentIntensity = p.night ? 0.18 : 0.40;
+  sharedUniforms.uWetness.value = p.wet ? 1.0 : 0.0;
+  sharedUniforms.uNightMix.value = p.night ? 1.0 : 0.0;
 
   if (vehicleRig) {
-    vehicleRig.headLight.intensity = p.night ? 95 : 0;
-    vehicleRig.headGlowMat.emissiveIntensity = p.night ? 2.5 : 0.35;
+    vehicleRig.headLight.intensity = p.night ? 110 : 0;
+    vehicleRig.headGlowMat.emissiveIntensity = p.night ? 3.2 : 0.6;
   }
   if (worldRefs) {
     worldRefs.nightLightsGroup.visible = p.night;
     worldRefs.lampMat.color.setHex(p.night ? 0xffdf8e : 0x333842);
+    worldRefs.lampMat.emissiveIntensity = p.night ? 3.5 : 0.0;
     worldRefs.bldgMat.emissive.setHex(p.night ? 0xffdca8 : 0x000000);
-    worldRefs.bldgMat.emissiveIntensity = p.night ? 1.15 : 0.0;
+    worldRefs.bldgMat.emissiveIntensity = p.night ? 1.25 : 0.0;
     for (const rm of worldRefs.roadMats) {
-      rm.roughness = p.wet ? 0.24 : 0.84;
-      rm.metalness = p.wet ? 0.18 : 0.02;
+      rm.roughness = p.wet ? 0.22 : 0.88;
+      rm.metalness = p.wet ? 0.22 : 0.04;
+      rm.envMapIntensity = p.wet ? 1.7 : 1.05;
     }
   }
   if (rainSystem) rainSystem.visible = p.rain;
@@ -366,8 +415,8 @@ async function init() {
   sendDiag("json_loaded", { roads: worldData.roads.length, buildings: buildings.length });
 
   const sky = buildSkyAndValleyRim(scene);
-  terrainSampler = buildDetailedTerrain(scene, worldData.terrain);
-  worldRefs = buildKathmanduWorld(scene, worldData, buildings, terrainSampler);
+  terrainSampler = buildDetailedTerrain(scene, worldData.terrain, csm);
+  worldRefs = buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm);
   colliderGrid = new BuildingColliderGrid(buildings, 32);
   phys = new VehiclePhysicsController(terrainSampler, colliderGrid);
 
@@ -380,9 +429,16 @@ async function init() {
   buildRain();
   buildStaticMinimapCache();
   populateLandmarks(worldData.landmarks);
-  setPerfMode(true);
+  setGraphicsPreset(1); // High (GTA V Balanced) default
   applyWeather(sky, 0);
   snapCameraBehindPlayer();
+
+  const toggleHud = (forceState) => {
+    hudCollapsed = typeof forceState === "boolean" ? forceState : !hudCollapsed;
+    document.getElementById("top-left").classList.toggle("hud-collapsed", hudCollapsed);
+    document.getElementById("top-right").classList.toggle("hud-collapsed", hudCollapsed);
+  };
+  toggleHud(true); // Clean GTA V viewport by default; press G or click HUD to expand controls & teleports
 
   document.getElementById("loading").style.display = "none";
   sendDiag("scene_ready", {
@@ -397,6 +453,7 @@ async function init() {
       fn();
     });
   };
+  bindBtn("btn-hud", () => toggleHud());
   bindBtn("btn-cam", () => {
     camMode = (camMode + 1) % 3;
     document.getElementById("btn-cam").textContent = ["Cam: 3P Chase (C)", "Cam: Rear Drive (C)", "Cam: RHD Cockpit (C)"][camMode];
@@ -407,7 +464,7 @@ async function init() {
     applyWeather(sky, currentWeather);
   });
   bindBtn("btn-era", toggleEra);
-  bindBtn("btn-perf", () => setPerfMode(!perfRecovery));
+  bindBtn("btn-perf", () => setGraphicsPreset((presetIdx + 1) % GRAPHICS_PRESETS.length));
   bindBtn("btn-mute", () => {
     audio.unlock();
     const m = audio.toggleMute();
@@ -441,10 +498,11 @@ async function init() {
     }
     audio.unlock();
     keys[e.code] = true;
+    if (e.code === "KeyG") toggleHud();
     if (e.code === "KeyC") document.getElementById("btn-cam").click();
     if (e.code === "KeyV") document.getElementById("btn-veh").click();
     if (e.code === "KeyB") toggleEra();
-    if (e.code === "KeyP") setPerfMode(!perfRecovery);
+    if (e.code === "KeyP") setGraphicsPreset((presetIdx + 1) % GRAPHICS_PRESETS.length);
     if (e.code === "KeyM") document.getElementById("btn-mute").click();
     if (e.code === "KeyR") {
       phys.recoverVehicle();
@@ -462,7 +520,12 @@ async function init() {
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    const g = GRAPHICS_PRESETS[presetIdx];
+    const dpr = Math.min(window.devicePixelRatio || 1, g.pixelCap);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
+    visualComposer.resize(window.innerWidth, window.innerHeight, dpr);
+    csm.updateFrustums();
   });
 
   let lastT = performance.now(), fpsAcc = 0, fpsCount = 0, frameTimes = [], totalFrames = 0;
@@ -471,10 +534,15 @@ async function init() {
     calls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     camMode,
-    perfRecovery,
+    preset: GRAPHICS_PRESETS[presetIdx].id,
     pos: { x: Number(phys.x.toFixed(2)), y: Number(phys.y.toFixed(2)), z: Number(phys.z.toFixed(2)) },
     kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
   });
+  window.__ktmControls = {
+    setWeather: (i) => applyWeather(sky, i),
+    setPreset: (i) => setGraphicsPreset(i),
+    toggleHud,
+  };
 
   function animate(now) {
     requestAnimationFrame(animate);
@@ -482,6 +550,7 @@ async function init() {
     lastT = now;
 
     const spec = VEHICLE_SPECS[vehIdx];
+    const gPreset = GRAPHICS_PRESETS[presetIdx];
     const wPreset = WEATHER_PRESETS[currentWeather];
     const throttle = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
     const steer = (keys.KeyA || keys.ArrowLeft ? 1 : 0) - (keys.KeyD || keys.ArrowRight ? 1 : 0);
@@ -498,8 +567,8 @@ async function init() {
     if (vehicleRig.driverDoor) vehicleRig.driverDoor.rotation.y = phys.doorOpen * 0.95;
 
     const fwdSpeed = phys.vx * Math.sin(phys.heading) + phys.vz * Math.cos(phys.heading);
-    vehicleRig.brakeMat.emissiveIntensity = (handbrake || (throttle < 0 && fwdSpeed > 0.3)) ? 2.4 : 0.35;
-    vehicleRig.reverseMat.emissiveIntensity = (throttle < 0 && fwdSpeed < -0.2) ? 2.0 : 0.0;
+    vehicleRig.brakeMat.emissiveIntensity = (handbrake || (throttle < 0 && fwdSpeed > 0.3)) ? 4.6 : 1.45;
+    vehicleRig.reverseMat.emissiveIntensity = (throttle < 0 && fwdSpeed < -0.2) ? 3.2 : 0.0;
 
     for (let i = 0; i < vehicleRig.wheels.length; i++) {
       const w = vehicleRig.wheels[i];
@@ -518,8 +587,6 @@ async function init() {
     const focusX = phys.onFoot ? phys.charX : phys.x;
     const focusY = phys.onFoot ? phys.charY : phys.y;
     const focusZ = phys.onFoot ? phys.charZ : phys.z;
-    sun.position.set(focusX + sunDirVec.x * 180, focusY + Math.max(40, sunDirVec.y * 180), focusZ + sunDirVec.z * 180);
-    sun.target.position.set(focusX, focusY, focusZ);
 
     // Smooth camera follow (or rigid snap in 1P cockpit)
     computeCameraTarget(desiredCamPos, desiredLookAt);
@@ -534,6 +601,7 @@ async function init() {
     }
 
     const tSec = now * 0.001;
+    sharedUniforms.uTime.value = tSec;
     const { flagMesh, flagBasePos } = worldRefs.getFlag();
     if (flagMesh && flagBasePos) {
       const pos = flagMesh.geometry.attributes.position;
@@ -557,8 +625,8 @@ async function init() {
       if (!firstJetPos) firstJetPos = ac.mesh.position;
     }
 
-    // Distance-culled LHT traffic update (skip distant matrix work when > 1800 m)
-    const maxTraff = perfRecovery ? 20 : aiTraffic.length;
+    // Distance-culled LHT traffic update
+    const maxTraff = Math.min(aiTraffic.length, gPreset.maxTraffic);
     for (let i = 0; i < aiTraffic.length; i++) {
       const tr = aiTraffic[i];
       tr.mesh.visible = i < maxTraff;
@@ -610,19 +678,37 @@ async function init() {
     frameTimes.push(dt * 1000);
     fpsAcc += 1 / Math.max(0.001, dt);
     fpsCount++;
-    if (fpsCount >= 15) {
+    if (fpsCount >= 20) {
       const avgFps = Math.round(fpsAcc / fpsCount);
-      document.getElementById("fps-label").textContent = `FPS: ${avgFps} | Calls: ${renderer.info.render.calls} | Tris: ${(renderer.info.render.triangles / 1000).toFixed(0)}k`;
+      document.getElementById("fps-label").textContent = `FPS: ${avgFps} (${gPreset.id.toUpperCase()}) | Calls: ${renderer.info.render.calls} | Tris: ${(renderer.info.render.triangles / 1000).toFixed(0)}k`;
+      if (avgFps < 28 && presetIdx < 3 && totalFrames > 90) {
+        lowFpsStreak++;
+        if (lowFpsStreak >= 3) {
+          setGraphicsPreset(presetIdx + 1);
+          lowFpsStreak = 0;
+        }
+      } else {
+        lowFpsStreak = 0;
+      }
       fpsAcc = 0; fpsCount = 0;
       if (frameTimes.length > 300) frameTimes.length = 0;
     }
-    renderer.render(scene, camera);
+
+    camera.updateMatrixWorld();
+    csm.update();
+    if (gPreset.composer) {
+      visualComposer.renderWithOptions(gPreset.ao);
+    } else {
+      renderer.render(scene, camera);
+    }
+
     totalFrames++;
     if (totalFrames === 1 || totalFrames === 60) {
       sendDiag(`frame_${totalFrames}`, {
         fps: totalFrames === 1 ? 0 : Math.round(1000 / Math.max(1, frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length)),
         calls: renderer.info.render.calls,
         tris: renderer.info.render.triangles,
+        preset: gPreset.id,
         kmh: Number((Math.hypot(phys.vx, phys.vz) * 3.6).toFixed(1)),
       });
     }

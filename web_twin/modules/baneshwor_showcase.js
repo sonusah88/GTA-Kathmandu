@@ -1,20 +1,21 @@
 import * as THREE from "three";
-import { createSignboardTexture } from "./textures.js";
+import { createSignboardTexture, createLeafClusterTexture } from "./textures.js";
+import { registerMaterialWithCSMAndShader } from "./pbr_shaders.js";
 
 const SHOWCASE_SIGNS = [
-  ["नयाँ बानेश्वर प्लाजा", "NEW BANESHWOR PLAZA", "#1e3a8a"],
-  ["एभरेष्ट मेडिकल हल", "EVEREST MEDICAL HALL", "#b91c1c"],
+  ["न्यू बानेश्वर प्लाजा", "NEW BANESHWOR PLAZA", "#1e3a8a"],
+  ["एभरेष्ट फार्मेसी", "EVEREST PHARMACY", "#b91c1c"],
   ["हिमालयन बेकरी एण्ड क्याफे", "HIMALAYAN BAKERY & CAFE", "#b45309"],
-  ["काठमाडौँ मोबाइल सेन्टर", "KATHMANDU MOBILE CENTER", "#0f766e"],
-  ["बानेश्वर बुक हाउस", "BANESHWOR BOOK HOUSE", "#4c1d95"],
-  ["सगरमाथा टेलर्स", "SAGARMATHA TAILORS", "#14532d"],
+  ["बानेश्वर किराना स्टोर", "BANESHWOR KIRANA STORE", "#0f766e"],
+  ["सगरमाथा कफी शप", "SAGARMATHA COFFEE SHOP", "#4c1d95"],
+  ["काठमाडौँ बैंक लि.", "KATHMANDU BANK LTD.", "#14532d"],
 ];
 
 export function isInsideBaneshworShowcase(x, z) {
   return Math.abs(x) <= 155 && Math.abs(z) <= 88;
 }
 
-export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex) {
+export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm = null) {
   const grp = new THREE.Group();
   const pedestrians = [];
   const handledIndices = new Set();
@@ -22,10 +23,22 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
   const concreteMat = new THREE.MeshStandardMaterial({ color: 0xb7b1a6, roughness: 0.9, normalMap: facTex.normalMap });
   const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x2c333d, roughness: 0.45, metalness: 0.72 });
   const blueSteelMat = new THREE.MeshStandardMaterial({ color: 0x1d4e89, roughness: 0.42, metalness: 0.55 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: 0x203547, roughness: 0.1, metalness: 0.45 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x182b3a, roughness: 0.06, metalness: 0.15, clearcoat: 1.0, envMapIntensity: 1.75 });
+  const warmShopMat = new THREE.MeshStandardMaterial({ color: 0x3b2c1d, emissive: 0xffc978, emissiveIntensity: 0.85, roughness: 0.4 });
   const shutterMat = new THREE.MeshStandardMaterial({ color: 0x5c6672, roughness: 0.55, metalness: 0.5 });
   const tankBlackMat = new THREE.MeshStandardMaterial({ color: 0x16181c, roughness: 0.45 });
   const tankBlueMat = new THREE.MeshStandardMaterial({ color: 0x1b4f94, roughness: 0.42 });
+  const foliageTex = createLeafClusterTexture();
+  const leafMat = new THREE.MeshStandardMaterial({
+    map: foliageTex,
+    alphaTest: 0.42,
+    side: THREE.DoubleSide,
+    roughness: 0.82,
+    color: 0x4b7f48,
+  });
+  for (const m of [concreteMat, darkMetalMat, blueSteelMat, glassMat, shutterMat, leafMat]) {
+    registerMaterialWithCSMAndShader(m, csm, "ktm_showcase");
+  }
 
   const wallPalettes = [0xe8d5b5, 0xd49d7a, 0xc4d4e0, 0xe2dcd0, 0xc26e58, 0xb8c0c9];
   const signTexs = SHOWCASE_SIGNS.map(([ne, en, bg]) => createSignboardTexture(ne, en, bg));
@@ -49,6 +62,7 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
       roughness: 0.86,
       normalMap: facTex.normalMap,
     });
+    registerMaterialWithCSMAndShader(wallMat, csm, `ktm_swall_${pIdx}`);
     const floors = Math.max(2, Math.min(6, Math.round(h / 3.2)));
     const actualH = floors * 3.2;
 
@@ -66,14 +80,15 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
       bGrp.add(colMesh);
     }
 
-    // Rolling shutter bays & Devanagari shop signboard on street-facing side
+    // Rolling shutter bays (mix of closed shutters & warm lit interiors) + Devanagari shop signboard
     const frontZ = z >= 0 ? -d * 0.47 : d * 0.47;
     const bayCount = Math.max(1, Math.min(3, Math.floor(w / 3.4)));
     for (let b = 0; b < bayCount; b++) {
       const bx = -w * 0.32 + (b + 0.5) * ((w * 0.64) / bayCount);
-      const shutter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.3, 0.12), shutterMat);
-      shutter.position.set(bx, 1.15, frontZ);
-      bGrp.add(shutter);
+      const isOpen = (detailCount + b) % 3 === 1;
+      const bay = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.3, 0.12), isOpen ? warmShopMat : shutterMat);
+      bay.position.set(bx, 1.15, frontZ);
+      bGrp.add(bay);
     }
     const signBoard = new THREE.Mesh(
       new THREE.BoxGeometry(Math.min(w * 0.85, 6.2), 0.95, 0.14),
@@ -136,6 +151,13 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     tank.castShadow = true;
     bGrp.add(tank);
 
+    if (detailCount % 2 === 0) {
+      const solar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 1.1), darkMetalMat);
+      solar.position.set(0, actualH + 0.85, -d * 0.18);
+      solar.rotation.x = 0.42;
+      bGrp.add(solar);
+    }
+
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, actualH, 6), concreteMat);
     pipe.position.set(w * 0.48, actualH * 0.5, frontZ);
     bGrp.add(pipe);
@@ -143,23 +165,22 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     grp.add(bGrp);
   }
 
-  // 2. New Baneshwor 300m Showcase Road Detail: Zebra Crossings, Central Median & Planters
-  const y0 = terrainSampler(0, 0) + 0.54;
-  const zebraMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.7 });
-  for (const armOffset of [[-24, 0, true], [24, 0, true], [0, -24, false], [0, 24, false]]) {
-    const [ax, az, nsStripes] = armOffset;
-    for (let s = -5; s <= 5; s++) {
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(nsStripes ? 3.2 : 0.65, 0.04, nsStripes ? 0.65 : 3.2), zebraMat);
-      strip.position.set(ax + (nsStripes ? 0 : s * 1.4), terrainSampler(ax, az) + 0.54, az + (nsStripes ? s * 1.4 : 0));
-      grp.add(strip);
-    }
-  }
-  // Central concrete median dividers along Madan Bhandari Path
-  for (const mx of [-120, -68, 68, 120]) {
-    const med = new THREE.Mesh(new THREE.BoxGeometry(38, 0.42, 1.1), concreteMat);
-    med.position.set(mx, terrainSampler(mx, 0) + 0.70, 0);
+  // 2. Central Concrete Median Planters with Shrubs (Crosswalks unified in roads_and_curbs.js)
+  const dirtMat = new THREE.MeshStandardMaterial({ color: 0x3b3126, roughness: 0.96 });
+  for (const mx of [-110, -68, 68, 110]) {
+    const my = terrainSampler(mx, 0) + 0.56;
+    const med = new THREE.Mesh(new THREE.BoxGeometry(34, 0.38, 1.1), concreteMat);
+    med.position.set(mx, my + 0.19, 0);
     med.castShadow = true;
-    grp.add(med);
+    med.receiveShadow = true;
+    const planter = new THREE.Mesh(new THREE.BoxGeometry(32, 0.12, 0.72), dirtMat);
+    planter.position.set(mx, my + 0.36, 0);
+    grp.add(med, planter);
+    for (let sx = -12; sx <= 12; sx += 6) {
+      const shrub = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.1), leafMat);
+      shrub.position.set(mx + sx, my + 0.82, 0);
+      grp.add(shrub);
+    }
   }
 
   // 3. New Baneshwor Steel Pedestrian Overhead Bridge (28m span just west of chowk at x = -46)
@@ -233,20 +254,20 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     }
   }
 
-  // 6. Articulated Kathmandu Showcase Trees + Animated Nepali Sidewalk Pedestrians
+  // 6. Multi-Branch Leafy Kathmandu Showcase Trees + Animated Nepali Sidewalk Pedestrians
   const barkMat = new THREE.MeshStandardMaterial({ color: 0x4f3a2b, roughness: 0.95 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b6e3c, roughness: 0.82 });
   for (const [tx, tz] of [[-110, -13], [-75, 13], [-18, -14], [18, 14], [75, -13], [115, 13]]) {
     const ty = terrainSampler(tx, tz);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 3.8, 7), barkMat);
-    trunk.position.set(tx, ty + 1.9, tz);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.34, 4.0, 7), barkMat);
+    trunk.position.set(tx, ty + 2.0, tz);
     trunk.castShadow = true;
     grp.add(trunk);
-    for (const [cx, cy, cz, cr] of [[0, 4.6, 0, 2.2], [1.1, 4.1, 0.7, 1.5], [-1.0, 4.2, -0.6, 1.6]]) {
-      const cMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(cr, 1), leafMat);
-      cMesh.position.set(tx + cx, ty + cy, tz + cz);
-      cMesh.castShadow = true;
-      grp.add(cMesh);
+    for (let ang = 0; ang < 3; ang++) {
+      const card = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.6), leafMat);
+      card.position.set(tx, ty + 4.9, tz);
+      card.rotation.y = (ang * Math.PI) / 3;
+      card.castShadow = true;
+      grp.add(card);
     }
   }
 

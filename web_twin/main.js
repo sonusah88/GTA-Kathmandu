@@ -462,7 +462,7 @@ async function init() {
 
   function animate(now) {
     requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastT) / 1000);
+    const dt = Math.max(0.0, Math.min(0.05, (now - lastT) / 1000));
     lastT = now;
 
     const spec = VEHICLE_SPECS[vehIdx];

@@ -418,8 +418,10 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
 
   // TIA Runway 02/20 + PAPI lights + AI Aircraft
   const rwy = worldData.m4_audit.tribhuvan_intl_airport.runway_02_20;
-  const p0 = new THREE.Vector3(rwy.rwy02_thr_ue5_cm.x / 100, rwy.rwy02_thr_ue5_cm.z / 100 + 0.6, rwy.rwy02_thr_ue5_cm.y / 100);
-  const p1 = new THREE.Vector3(rwy.rwy20_thr_ue5_cm.x / 100, rwy.rwy20_thr_ue5_cm.z / 100 + 0.6, rwy.rwy20_thr_ue5_cm.y / 100);
+  const r02 = rwy.rwy02_thr_ue5_cm;
+  const r20 = rwy.rwy20_thr_ue5_cm;
+  const p0 = new THREE.Vector3((r02.x_cm ?? r02.x) / 100, (r02.z_cm ?? r02.z) / 100 + 0.6, (r02.y_cm ?? r02.y) / 100);
+  const p1 = new THREE.Vector3((r20.x_cm ?? r20.x) / 100, (r20.z_cm ?? r20.z) / 100 + 0.6, (r20.y_cm ?? r20.y) / 100);
   const rwyMesh = new THREE.Mesh(new THREE.BoxGeometry(46, 0.8, p0.distanceTo(p1)), new THREE.MeshStandardMaterial({ color: 0x262b33, roughness: 0.82 }));
   rwyMesh.position.copy(p0.clone().add(p1).multiplyScalar(0.5));
   rwyMesh.lookAt(p1);

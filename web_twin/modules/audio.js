@@ -176,41 +176,47 @@ export class KathmanduAudioEngine {
     o.stop(now + 1.85);
   }
 
+  _safeSet(param, val, now, tc) {
+    if (param && Number.isFinite(val) && Number.isFinite(now)) {
+      param.setTargetAtTime(val, now, tc);
+    }
+  }
+
   update(camera, phys, throttle, isRaining, wetRoad, isCockpit, jetPos) {
     if (!this.ctx || !this.started) return;
     const now = this.ctx.currentTime;
 
-    // Sync AudioListener to camera pose
+    // Sync AudioListener to camera pose safely
     const L = this.ctx.listener;
     if (L.positionX) {
-      L.positionX.setTargetAtTime(camera.position.x, now, 0.03);
-      L.positionY.setTargetAtTime(camera.position.y, now, 0.03);
-      L.positionZ.setTargetAtTime(camera.position.z, now, 0.03);
+      this._safeSet(L.positionX, camera.position.x, now, 0.03);
+      this._safeSet(L.positionY, camera.position.y, now, 0.03);
+      this._safeSet(L.positionZ, camera.position.z, now, 0.03);
     }
 
     // Engine synth driven by real physics RPM & on-foot state
     const speedMs = Math.hypot(phys.vx, phys.vz);
     if (phys.onFoot) {
-      this.engGain.gain.setTargetAtTime(0.012, now, 0.1);
-      this.tireGain.gain.setTargetAtTime(0, now, 0.1);
+      this._safeSet(this.engGain.gain, 0.012, now, 0.1);
+      this._safeSet(this.tireGain.gain, 0, now, 0.1);
     } else {
       const baseFreq = 24 + (phys.rpm / 4000) * 82;
-      this.engOsc1.frequency.setTargetAtTime(baseFreq, now, 0.05);
-      this.engOsc2.frequency.setTargetAtTime(baseFreq * 2.02, now, 0.05);
-      this.engFilter.frequency.setTargetAtTime(isCockpit ? 240 + (phys.rpm / 4000) * 260 : 420 + (phys.rpm / 4000) * 650, now, 0.05);
-      this.engGain.gain.setTargetAtTime(0.055 + Math.abs(throttle) * 0.055, now, 0.06);
+      this._safeSet(this.engOsc1.frequency, baseFreq, now, 0.05);
+      this._safeSet(this.engOsc2.frequency, baseFreq * 2.02, now, 0.05);
+      this._safeSet(this.engFilter.frequency, isCockpit ? 240 + (phys.rpm / 4000) * 260 : 420 + (phys.rpm / 4000) * 650, now, 0.05);
+      this._safeSet(this.engGain.gain, 0.055 + Math.abs(throttle) * 0.055, now, 0.06);
 
       const tireVol = Math.min(0.14, (speedMs / 35) * (wetRoad ? 0.14 : 0.08));
-      this.tireGain.gain.setTargetAtTime(tireVol, now, 0.08);
-      this.tireFilter.frequency.setTargetAtTime(wetRoad ? 780 : 380 + speedMs * 12, now, 0.08);
+      this._safeSet(this.tireGain.gain, tireVol, now, 0.08);
+      this._safeSet(this.tireFilter.frequency, wetRoad ? 780 : 380 + speedMs * 12, now, 0.08);
     }
 
-    this.rainGain.gain.setTargetAtTime(isRaining ? 0.12 : 0.0, now, 0.2);
+    this._safeSet(this.rainGain.gain, isRaining ? 0.12 : 0.0, now, 0.2);
 
     if (jetPos && this.jetPanner.positionX) {
-      this.jetPanner.positionX.setTargetAtTime(jetPos.x, now, 0.05);
-      this.jetPanner.positionY.setTargetAtTime(jetPos.y, now, 0.05);
-      this.jetPanner.positionZ.setTargetAtTime(jetPos.z, now, 0.05);
+      this._safeSet(this.jetPanner.positionX, jetPos.x, now, 0.05);
+      this._safeSet(this.jetPanner.positionY, jetPos.y, now, 0.05);
+      this._safeSet(this.jetPanner.positionZ, jetPos.z, now, 0.05);
     }
 
     // Periodic spatial Pashupatinath bell when near temple

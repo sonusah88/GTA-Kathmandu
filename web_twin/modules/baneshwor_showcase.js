@@ -15,7 +15,7 @@ export function isInsideBaneshworShowcase(x, z) {
   return Math.abs(x) <= 155 && Math.abs(z) <= 88;
 }
 
-export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm = null) {
+export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm = null, assetLib = null) {
   const grp = new THREE.Group();
   const pedestrians = [];
   const handledIndices = new Set();
@@ -57,10 +57,16 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     bGrp.position.set(x, y, z);
     bGrp.rotation.y = rot;
 
+    const useBrick = detailCount % 3 === 1 && assetLib?.pbr?.brick_4;
+    const usePlaster = !useBrick && assetLib?.pbr?.damaged_plaster;
+    const pbrSet = useBrick ? assetLib.pbr.brick_4 : (usePlaster ? assetLib.pbr.damaged_plaster : null);
     const wallMat = new THREE.MeshStandardMaterial({
       color: wallPalettes[pIdx],
+      map: pbrSet ? pbrSet.map : null,
+      normalMap: pbrSet ? pbrSet.normalMap : facTex.normalMap,
+      roughnessMap: pbrSet ? pbrSet.roughnessMap : null,
+      aoMap: pbrSet ? pbrSet.aoMap : null,
       roughness: 0.86,
-      normalMap: facTex.normalMap,
     });
     registerMaterialWithCSMAndShader(wallMat, csm, `ktm_swall_${pIdx}`);
     const floors = Math.max(2, Math.min(6, Math.round(h / 3.2)));
@@ -254,20 +260,59 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     }
   }
 
-  // 6. Multi-Branch Leafy Kathmandu Showcase Trees + Animated Nepali Sidewalk Pedestrians
+  // 6. Multi-Branch Leafy Kathmandu Showcase Trees + Roadside Kiosks & CC0 Props + Pedestrians
+  const cc0Tree = assetLib?.models?.island_tree_01;
   const barkMat = new THREE.MeshStandardMaterial({ color: 0x4f3a2b, roughness: 0.95 });
   for (const [tx, tz] of [[-110, -13], [-75, 13], [-18, -14], [18, 14], [75, -13], [115, 13]]) {
     const ty = terrainSampler(tx, tz);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.34, 4.0, 7), barkMat);
-    trunk.position.set(tx, ty + 2.0, tz);
-    trunk.castShadow = true;
-    grp.add(trunk);
-    for (let ang = 0; ang < 3; ang++) {
-      const card = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.6), leafMat);
-      card.position.set(tx, ty + 4.9, tz);
-      card.rotation.y = (ang * Math.PI) / 3;
-      card.castShadow = true;
-      grp.add(card);
+    if (cc0Tree) {
+      const tClone = cc0Tree.clone();
+      tClone.position.set(tx, ty + 0.1, tz);
+      tClone.scale.setScalar(0.85);
+      grp.add(tClone);
+    } else {
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.34, 4.0, 7), barkMat);
+      trunk.position.set(tx, ty + 2.0, tz);
+      trunk.castShadow = true;
+      grp.add(trunk);
+      for (let ang = 0; ang < 3; ang++) {
+        const card = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.6), leafMat);
+        card.position.set(tx, ty + 4.9, tz);
+        card.rotation.y = (ang * Math.PI) / 3;
+        card.castShadow = true;
+        grp.add(card);
+      }
+    }
+  }
+
+  // Authentic Nepali Roadside Shops / Stalls + CC0 Crates, Trash Bins & Benches
+  const stallSrc = assetLib?.models?.ktm_roadside_stall;
+  const crateSrc = assetLib?.models?.plastic_crate_01;
+  const binSrc = assetLib?.models?.metal_trash_can;
+  const benchSrc = assetLib?.models?.painted_wooden_bench;
+  for (const [sx, sz, yaw] of [[-95, -12.6, 0], [-62, 12.6, Math.PI], [34, -12.6, 0], [82, 12.6, Math.PI]]) {
+    const sy = terrainSampler(sx, sz) + 0.56;
+    if (stallSrc) {
+      const st = stallSrc.clone();
+      st.position.set(sx, sy, sz);
+      st.rotation.y = yaw;
+      grp.add(st);
+    }
+    if (crateSrc) {
+      const cr = crateSrc.clone();
+      cr.position.set(sx + 2.4, sy, sz);
+      grp.add(cr);
+    }
+    if (binSrc) {
+      const bn = binSrc.clone();
+      bn.position.set(sx - 2.4, sy, sz);
+      grp.add(bn);
+    }
+    if (benchSrc) {
+      const bc = benchSrc.clone();
+      bc.position.set(sx + 5.2, sy, sz);
+      bc.rotation.y = yaw;
+      grp.add(bc);
     }
   }
 

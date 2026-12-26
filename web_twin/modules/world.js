@@ -110,8 +110,8 @@ export function buildDetailedTerrain(scene, t, csm = null) {
   };
 }
 
-export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null) {
-  const { roadMats, curbInst } = buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm);
+export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null, assetLib = null) {
+  const { roadMats, curbInst } = buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm, assetLib);
 
   // Rivers & Waterbodies (natural silty Himalayan tone + animated ripples)
   const riverNormal = createRiverNormalTexture();
@@ -196,7 +196,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
 
   // 300 m New Baneshwor Street Architectural Showcase + Remaining Instanced City Fabric
   const facTex = createKathmanduFacadeTextures();
-  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm);
+  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm, assetLib);
   const bldgMat = createParallaxFacadeMaterial(facTex, sharedUniforms, csm);
   const bldgGeo = new THREE.BoxGeometry(1, 1, 1);
   const bldgInst = new THREE.InstancedMesh(bldgGeo, bldgMat, buildings.length);
@@ -407,14 +407,21 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   biccFireRoof.visible = false;
   scene.add(biccFireRoof);
 
-  // Bijulibazar 51.5m Twin Network Arch Bridge
+  // Bijulibazar 51.5m Twin Network Arch Bridge (Lofted GLB when available)
   const bjPos = [-617.45, terrainSampler(-617.45, -224.41), -224.41];
-  for (const offZ of [-7, 7]) {
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(25.75, 0.52, 8, 28, Math.PI), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.55, roughness: 0.3 }));
-    arch.position.set(bjPos[0], bjPos[1] + 1.5, bjPos[2] + offZ);
-    arch.rotation.y = 0.34;
-    arch.castShadow = true;
-    scene.add(arch);
+  if (assetLib?.models?.bijulibazar_arch) {
+    const bridgeClone = assetLib.models.bijulibazar_arch.clone();
+    bridgeClone.position.set(bjPos[0], bjPos[1] + 0.3, bjPos[2]);
+    bridgeClone.rotation.y = 0.34;
+    scene.add(bridgeClone);
+  } else {
+    for (const offZ of [-7, 7]) {
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(25.75, 0.52, 8, 28, Math.PI), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.55, roughness: 0.3 }));
+      arch.position.set(bjPos[0], bjPos[1] + 1.5, bjPos[2] + offZ);
+      arch.rotation.y = 0.34;
+      arch.castShadow = true;
+      scene.add(arch);
+    }
   }
 
   // Rani Pokhari & Ghantaghar
@@ -429,17 +436,23 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   ghTower.castShadow = true;
   scene.add(ghTower);
 
-  // Pashupatinath 23.7m 2-Tier Gilded Pagoda
+  // Pashupatinath 23.7m 2-Tier Gilded Pagoda (Lofted GLB when available)
   const pPos = [1230.55, terrainSampler(1230.55, -2239.71), -2239.71];
-  const pBase = new THREE.Mesh(new THREE.BoxGeometry(16, 12, 16), new THREE.MeshStandardMaterial({ color: 0x9c4632, roughness: 0.78 }));
-  pBase.position.set(pPos[0], pPos[1] + 6, pPos[2]);
-  pBase.castShadow = true;
-  scene.add(pBase);
-  const pRoof = new THREE.Mesh(new THREE.ConeGeometry(12, 11.7, 4), new THREE.MeshStandardMaterial({ color: 0xd9a738, metalness: 0.8, roughness: 0.25 }));
-  pRoof.position.set(pPos[0], pPos[1] + 17.8, pPos[2]);
-  pRoof.rotation.y = Math.PI / 4;
-  pRoof.castShadow = true;
-  scene.add(pRoof);
+  if (assetLib?.models?.pashupatinath_pagoda) {
+    const pagClone = assetLib.models.pashupatinath_pagoda.clone();
+    pagClone.position.set(pPos[0], pPos[1], pPos[2]);
+    scene.add(pagClone);
+  } else {
+    const pBase = new THREE.Mesh(new THREE.BoxGeometry(16, 12, 16), new THREE.MeshStandardMaterial({ color: 0x9c4632, roughness: 0.78 }));
+    pBase.position.set(pPos[0], pPos[1] + 6, pPos[2]);
+    pBase.castShadow = true;
+    scene.add(pBase);
+    const pRoof = new THREE.Mesh(new THREE.ConeGeometry(12, 11.7, 4), new THREE.MeshStandardMaterial({ color: 0xd9a738, metalness: 0.8, roughness: 0.25 }));
+    pRoof.position.set(pPos[0], pPos[1] + 17.8, pPos[2]);
+    pRoof.rotation.y = Math.PI / 4;
+    pRoof.castShadow = true;
+    scene.add(pRoof);
+  }
 
   // TIA Runway 02/20 + PAPI lights + AI Aircraft
   const rwy = worldData.m4_audit.tribhuvan_intl_airport.runway_02_20;

@@ -6,6 +6,7 @@ import { BuildingColliderGrid, VehiclePhysicsController } from "./modules/physic
 import { KathmanduAudioEngine } from "./modules/audio.js";
 import { setTextureMaxAnisotropy } from "./modules/textures.js";
 import { createGTAVisualComposer, registerMaterialWithCSMAndShader } from "./modules/pbr_shaders.js";
+import { loadKathmanduAssetLibrary } from "./modules/asset_library.js";
 import { buildSkyAndValleyRim, buildDetailedTerrain, buildKathmanduWorld } from "./modules/world.js";
 
 const ORIGIN_E = 335902.95;
@@ -164,6 +165,7 @@ let rainSystem = null;
 let aiTraffic = [];
 let minimapBg = null;
 let lowFpsStreak = 0;
+let assetLib = null;
 
 // Pre-allocated scratch vectors (zero GC allocations inside animate loop)
 const sunDirVec = new THREE.Vector3(0.4, 0.6, -0.5).normalize();
@@ -244,7 +246,7 @@ function rebuildVehicle(idx) {
   if (vehicleRig) scene.remove(vehicleRig.root);
   vehIdx = idx;
   const spec = VEHICLE_SPECS[vehIdx];
-  vehicleRig = buildVehicleRig(spec);
+  vehicleRig = buildVehicleRig(spec, assetLib);
   vehicleRig.root.traverse((o) => {
     if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.isMeshStandardMaterial) {
       registerMaterialWithCSMAndShader(o.material, csm, `ktm_veh_${spec.id}_${o.id}`);
@@ -275,7 +277,7 @@ function spawnLHTTraffic(roads) {
   for (let i = 0; i < Math.min(44, arterial.length); i++) {
     const r = arterial[(i * 7) % arterial.length];
     const isBus = i % 5 === 0 || i % 5 === 3;
-    const mesh = buildTrafficVehicleMesh(i);
+    const mesh = buildTrafficVehicleMesh(i, assetLib);
     scene.add(mesh);
     aiTraffic.push({ mesh, pts: r.pts, t: (i * 0.13) % 1, speed: isBus ? 0.024 : 0.042, dir: i % 2 === 0 ? 1 : -1 });
   }
@@ -466,14 +468,25 @@ function drawMinimap() {
 
 async function init() {
   sendDiag("init_start");
-  const [worldRes, bldgRes] = await Promise.all([fetch("./data/ktm_world.json"), fetch("./data/ktm_buildings.json")]);
+  const maxAniso = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 16;
+  const [worldRes, bldgRes, loadedLib] = await Promise.all([
+    fetch("./data/ktm_world.json"),
+    fetch("./data/ktm_buildings.json"),
+    loadKathmanduAssetLibrary(csm, maxAniso),
+  ]);
   worldData = await worldRes.json();
   const buildings = await bldgRes.json();
-  sendDiag("json_loaded", { roads: worldData.roads.length, buildings: buildings.length });
+  assetLib = loadedLib;
+  sendDiag("json_loaded", {
+    roads: worldData.roads.length,
+    buildings: buildings.length,
+    cc0Pbr: Object.keys(assetLib.pbr),
+    glbModels: Object.keys(assetLib.models),
+  });
 
   const sky = buildSkyAndValleyRim(scene);
   terrainSampler = buildDetailedTerrain(scene, worldData.terrain, csm);
-  worldRefs = buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm);
+  worldRefs = buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm, assetLib);
   colliderGrid = new BuildingColliderGrid(buildings, 32);
   phys = new VehiclePhysicsController(terrainSampler, colliderGrid);
 

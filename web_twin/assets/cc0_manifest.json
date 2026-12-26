@@ -1,0 +1,64 @@
+{
+  "license": "CC0 1.0 Public Domain",
+  "source": "Poly Haven (polyhaven.com)",
+  "textures": {
+    "asphalt_02": {
+      "note": "Kathmandu main arterial asphalt PBR grain/tar/roughness/AO",
+      "files": {
+        "Diffuse": "assets/pbr/asphalt_02/diffuse_1k.jpg",
+        "nor_gl": "assets/pbr/asphalt_02/nor_gl_1k.jpg",
+        "Rough": "assets/pbr/asphalt_02/rough_1k.jpg",
+        "AO": "assets/pbr/asphalt_02/ao_1k.jpg"
+      }
+    },
+    "brick_pavement_02": {
+      "note": "Kathmandu interlocking sidewalk paver bricks",
+      "files": {
+        "Diffuse": "assets/pbr/brick_pavement_02/diffuse_1k.jpg",
+        "nor_gl": "assets/pbr/brick_pavement_02/nor_gl_1k.jpg",
+        "Rough": "assets/pbr/brick_pavement_02/rough_1k.jpg",
+        "AO": "assets/pbr/brick_pavement_02/ao_1k.jpg"
+      }
+    },
+    "brick_4": {
+      "note": "Newari terracotta red brick for Pashupatinath, Battisputali & compound walls",
+      "files": {
+        "Diffuse": "assets/pbr/brick_4/diffuse_1k.jpg",
+        "nor_gl": "assets/pbr/brick_4/nor_gl_1k.jpg",
+        "Rough": "assets/pbr/brick_4/rough_1k.jpg",
+        "AO": "assets/pbr/brick_4/ao_1k.jpg"
+      }
+    },
+    "damaged_plaster": {
+      "note": "Weathered Kathmandu commercial RCC wall stucco & plaster",
+      "files": {
+        "Diffuse": "assets/pbr/damaged_plaster/diffuse_1k.jpg",
+        "nor_gl": "assets/pbr/damaged_plaster/nor_gl_1k.jpg",
+        "Rough": "assets/pbr/damaged_plaster/rough_1k.jpg",
+        "AO": "assets/pbr/damaged_plaster/ao_1k.jpg"
+      }
+    }
+  },
+  "models": {
+    "concrete_road_barrier": {
+      "note": "Kathmandu road/chowk concrete Jersey barriers",
+      "gltf": "assets/cc0_models/concrete_road_barrier/concrete_road_barrier.gltf"
+    },
+    "metal_trash_can": {
+      "note": "Sidewalk municipal metal rubbish bins",
+      "gltf": "assets/cc0_models/metal_trash_can/metal_trash_can.gltf"
+    },
+    "plastic_crate_01": {
+      "note": "Roadside shop/vendor vegetable & beverage crates",
+      "gltf": "assets/cc0_models/plastic_crate_01/plastic_crate_01.gltf"
+    },
+    "painted_wooden_bench": {
+      "note": "Park & waiting-shelter benches",
+      "gltf": "assets/cc0_models/painted_wooden_bench/painted_wooden_bench.gltf"
+    },
+    "island_tree_01": {
+      "note": "Organic 3D leafy Kathmandu avenue & park tree",
+      "gltf": "assets/cc0_models/island_tree_01/island_tree_01.gltf"
+    }
+  }
+}

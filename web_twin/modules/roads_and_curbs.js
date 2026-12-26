@@ -30,11 +30,25 @@ function makeBeveledCurbGeometry() {
  * Builds the zero-Z-fighting Kathmandu Road, Filleted Intersection Apron,
  * Weathered Thermoplastic Markings, 3D Beveled Curbs & Sidewalk Paver System.
  */
-export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm) {
-  const roadTex = createAsphaltTextures();
+export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm, assetLib = null) {
+  const procAsphalt = createAsphaltTextures();
+  const cc0Asphalt = assetLib?.pbr?.asphalt_02;
+  const roadTex = cc0Asphalt ? {
+    map: cc0Asphalt.map,
+    normalMap: cc0Asphalt.normalMap || procAsphalt.normalMap,
+    roughnessMap: cc0Asphalt.roughnessMap || procAsphalt.roughnessMap,
+    aoMap: cc0Asphalt.aoMap || procAsphalt.aoMap,
+  } : procAsphalt;
   const markTex = createThermoplasticMarkingsTexture();
   const zebraTex = createZebraMarkingTexture();
-  const walkTex = createSidewalkCurbTexture();
+  const procWalk = createSidewalkCurbTexture();
+  const cc0Paver = assetLib?.pbr?.brick_pavement_02;
+  const walkTex = cc0Paver ? {
+    map: cc0Paver.map,
+    normalMap: cc0Paver.normalMap || procWalk.normalMap,
+    roughnessMap: cc0Paver.roughnessMap || null,
+    aoMap: cc0Paver.aoMap || null,
+  } : procWalk;
 
   // 1. Detect intersection nodes (degree >= 3 endpoints) + major landmark chowks
   const nodeCounts = new Map();
@@ -335,7 +349,9 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
     const swMat = new THREE.MeshStandardMaterial({
       map: walkTex.map,
       normalMap: walkTex.normalMap,
-      normalScale: new THREE.Vector2(0.7, 0.7),
+      roughnessMap: walkTex.roughnessMap || null,
+      aoMap: walkTex.aoMap || null,
+      normalScale: new THREE.Vector2(0.75, 0.75),
       roughness: 0.9,
       polygonOffset: true,
       polygonOffsetFactor: -1,
@@ -423,6 +439,17 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
     if (medInst.instanceColor) medInst.instanceColor.needsUpdate = true;
     medInst.computeBoundingSphere();
     scene.add(medInst);
+  }
+
+  // Poly Haven CC0 concrete road barriers at key corridor chowks
+  if (assetLib?.models?.concrete_road_barrier) {
+    const barrierSrc = assetLib.models.concrete_road_barrier;
+    for (const [bx, bz, yaw] of [[-18, 0.8, 0], [18, -0.8, 0], [1245, 586, 0.6], [1315, 1323, 0.2], [-1527, -481, 0]]) {
+      const bClone = barrierSrc.clone();
+      bClone.position.set(bx, terrainSampler(bx, bz) + 0.52, bz);
+      bClone.rotation.y = yaw;
+      scene.add(bClone);
+    }
   }
 
   return { roadMats, curbInst };

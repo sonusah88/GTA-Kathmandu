@@ -1,9 +1,9 @@
 # Project State — GTA Kathmandu
 
 - **Governance Standard:** Master Control & Corrective Addendum v3.0
-- **Active Part / Gate:** Corrective Baseline Audit (Retroactive governance initialization over Parts 1–8A offline scaffolding + live `web_twin/` prototype)
-- **Current Milestone:** M0–M5 Offline Code/GIS Complete; Live Engine Gates (`Part 3B`–`Part 8B`) **BLOCKED**
-- **Git Branch & Commit:** `master` @ `b9af9e03facf9580648a9508d311be81a2acfdda` (plus uncommitted `web_twin/`, `scripts/gis/export_web_twin_data.py`, and Addendum governance files)
+- **Active Part / Gate:** AAA WebGL Overhaul Complete (`web_twin/` live on `http://127.0.0.1:4173/`); Native UE 5.8 Gates (`Part 3B`–`Part 8B`) **BLOCKED**
+- **Current Milestone:** Overhaul Reports & Live Three.js WebGL Build Verified (`120 Hz` Physics + `HTTP 200`); UE 5.8 / Blender / Chrome DevTools Pending Host Setup
+- **Git Branch & Commit:** `master` (updating past `11c680b`)
 - **Engine & Runtime Status:**
   - `UnrealEditor` (UE 5.8): **NOT INSTALLED / NOT FOUND** (`127.0.0.1:8000/mcp` and `127.0.0.1:3000` OFFLINE)
   - `Blender` / `uvx`: **NOT INSTALLED / NOT FOUND**

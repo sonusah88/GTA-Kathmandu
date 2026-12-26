@@ -1,0 +1,11 @@
+# Asset Quality Report — GTA Kathmandu
+
+## 1. Completed Asset Overhaul (`web_twin/` + Shared Repo Assets)
+- **Hero Player Vehicle (`web_twin/modules/scorpio.js`):** Replaced placeholder black box with multi-part **RHD Mahindra Scorpio Classic W110** (Pearl White clearcoat SUV bodywork, sculpted hood + scoop, 7-slat chrome grille, dual headlights/fog lamps, vertical Scorpio taillights/reverse lamps, front/rear bumpers & skid plate, flared arches, side steps, roof rails, tinted glass, ORVM mirrors, hinged driver door, dual exhaust, front/rear embossed `BAGMATI BAA 2952` plates, full RHD cockpit with animated steering wheel & RPM/KMH gauge panel, and 4 independent 5-spoke spinning/steering wheel assemblies). Plus selectable `Scorpio-N Z101`, `Sajha Yatayat 9m EV Bus`, and `Safa Tempo 3-Wheeler`.
+- **Kathmandu City Architecture (`web_twin/modules/world.js` & `textures.js`):** Upgraded `68,674` instanced OSM buildings with procedural Nepali RCC shopfront/rolling shutter/flex-board/window/chajja albedo, glass roughness, and varied nighttime window illumination maps, plus `34,337` instanced black/blue rooftop polyethylene water tanks.
+- **Road & Environment Detail:** Upgraded `3,496` OSM roads with UV-mapped patched asphalt, yellow shoulder lines, dashed white centerlines, black-white painted curbs, and sidewalks; added `2,400` instanced Kathmandu trees (including purple Jacaranda accents) and `900` arterial streetlights.
+- **Flag & Plate Assets (Verified):** `nepal_schedule1_albedo_4k.png`, `nepal_schedule1_emblem_sdf_4k.png`, uniform Chaos Cloth `.obj` (`1.2190103378:1` Schedule 1 ratio) waving at Maitighar Mandala, and `nepal_plates_hybrid_2026_atlas.png` (`64` unique Bagmati plates).
+
+## 2. Asset Provenance & Remaining Blender/UE5 Work
+- **Provenance:** Zero Rockstar/GTA V assets; all WebGL textures are procedurally generated via Canvas APIs (`CC0` original code), terrain from Copernicus GLO-30, footprints/roads from OSM (`ODbL 1.0`).
+- **Blocked Blender/UE5 Assets (`OI-002`):** High-poly Nanite FBX exports via Blender MCP (`build_vertical_slice_assets.py`, `build_vehicles_m2b.py`, `build_corridor_landmarks_m3.py`, `build_megastructures_m4.py`) remain `BLOCKED` pending Blender + `uvx` + UE 5.8 installation.

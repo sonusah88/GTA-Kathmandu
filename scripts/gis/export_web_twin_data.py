@@ -149,7 +149,7 @@ def export_buildings() -> List[List[float]]:
 
 def main() -> int:
     WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    terrain = export_terrain(GIS_DIR / "ktm_phase1_dem_utm45n.tif", step_m=32)
+    terrain = export_terrain(GIS_DIR / "ktm_phase1_dem_utm45n.tif", step_m=16)
     roads = export_roads()
     rp = export_rivers_parks()
     buildings = export_buildings()

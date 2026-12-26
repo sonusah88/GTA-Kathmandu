@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased] — 2026-12-26 (Governance & Conflict Audit)
+## [Unreleased] — 2026-12-26 (AAA WebGL Overhaul & Reports)
+- Overhauled `web_twin/` (`textures.js`, `scorpio.js`, `physics.js`, `audio.js`, `world.js`, `main.js`, `index.html`) + `16 m` (`368×288`) DEM export: multi-part RHD Scorpio Classic W110, 120 Hz 4-wheel suspension & 68,674-building spatial-hash collision, `E` on-foot walk/enter, `Sky.js` + `26 km` Mahabharat/Himalayan rim eliminating black horizon edge, `PCFSoftShadowMap` + `PMREMGenerator` IBL, UV-mapped asphalt/curb/sidewalk roads, Kathmandu facade/shutter/tank/tree/streetlight instancing, and Web Audio API RPM/spatial soundscape.
+- Added `OVERHAUL_BASELINE_AUDIT.md`, `RENDERING_PIPELINE.md`, `VEHICLE_PHYSICS_REPORT.md`, `ASSET_QUALITY_REPORT.md`, `AUDIO_IMPLEMENTATION.md`, and `OVERHAUL_QA_REPORT.md`.
+
+## `11c680b` — 2026-12-26 (Governance & Conflict Audit)
 - Added Master Control Addendum v3.0 governance files (`PROJECT_STATE.md`, `REQUIREMENTS_TRACEABILITY.csv`, `DECISION_LOG.md`, `OPEN_ISSUES.md`, `CHANGELOG.md`, `HANDOFF_FOR_NEXT_PART.md`, `BUILD_MANIFEST.json`).
 - Added `Documentation/SPECIFICATION_CONFLICT_AUDIT.md` and `gis_data/metadata/phase1_extent.json` resolving/logging all 12 specification conflicts and `pyproj` UTM discrepancies.
 - Built local playable Three.js 3D Kathmandu Digital Twin (`web_twin/`, `scripts/gis/export_web_twin_data.py`), serving on `http://127.0.0.1:4173/` (pending Chrome verification).

@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "non_overlapping_cells_verified": true,
+  "default_first_playable_spawn": {
+    "id": "koteshwor_chowk",
+    "ue5_cm": {
+      "x": 131495.0,
+      "y": 132309.0,
+      "z": 1200.0
+    }
+  },
+  "caan_hq_verified": {
+    "lat": 27.69795,
+    "lon": 85.35455,
+    "utm_easting_m": 337753.58,
+    "utm_northing_m": 3064826.56,
+    "ue5_cm": {
+      "x": 185063.0,
+      "y": -81847.0,
+      "z": 1600.0
+    }
+  },
+  "tinkune_osm_120031045_present": true,
+  "tracks": {
+    "Koteshwor_Tinkune": {
+      "cell_count": 63,
+      "road_splines": 887,
+      "bridges": 11
+    },
+    "Ratnapark_RaniPokhari": {
+      "cell_count": 42,
+      "road_splines": 725,
+      "bridges": 17
+    },
+    "Sinamangal_Gaushala": {
+      "cell_count": 64,
+      "road_splines": 710,
+      "bridges": 12
+    }
+  },
+  "connectivity": {
+    "graph_nodes": 26765,
+    "graph_edges": 28359,
+    "route_1_koteshwor_to_ratnapark": {
+      "connected": true,
+      "total_road_m": 5504.4,
+      "hops": [
+        {
+          "from": "koteshwor_chowk",
+          "to": "tinkune_park",
+          "connected": true,
+          "road_length_m": 725.0
+        },
+        {
+          "from": "tinkune_park",
+          "to": "new_baneshwor",
+          "connected": true,
+          "road_length_m": 1548.1
+        },
+        {
+          "from": "new_baneshwor",
+          "to": "bijulibazar_bridge",
+          "connected": true,
+          "road_length_m": 660.0
+        },
+        {
+          "from": "bijulibazar_bridge",
+          "to": "babar_mahal_revisited",
+          "connected": true,
+          "road_length_m": 679.6
+        },
+        {
+          "from": "babar_mahal_revisited",
+          "to": "maitighar_mandala",
+          "connected": true,
+          "road_length_m": 336.1
+        },
+        {
+          "from": "maitighar_mandala",
+          "to": "ratna_park",
+          "connected": true,
+          "road_length_m": 1555.6
+        }
+      ]
+    },
+    "route_2_koteshwor_to_gaushala": {
+      "connected": true,
+      "total_road_m": 4446.3,
+      "hops": [
+        {
+          "from": "koteshwor_chowk",
+          "to": "tinkune_park",
+          "connected": true,
+          "road_length_m": 725.0
+        },
+        {
+          "from": "tinkune_park",
+          "to": "sinamangal_tia_gate",
+          "connected": true,
+          "road_length_m": 1535.1
+        },
+        {
+          "from": "sinamangal_tia_gate",
+          "to": "gaushala_chowk",
+          "connected": true,
+          "road_length_m": 2186.1
+        }
+      ]
+    }
+  }
+}

@@ -413,6 +413,22 @@ async function init() {
     const m = audio.toggleMute();
     document.getElementById("btn-mute").textContent = m ? "Audio: Off (M)" : "Audio: On (M)";
   });
+  bindBtn("btn-showcase", () => {
+    phys.x = -24.0;
+    phys.z = -3.2;
+    phys.heading = Math.PI * 0.5;
+    const col = colliderGrid.resolveCircle(phys.x, phys.z, 2.0);
+    phys.x = col.x;
+    phys.z = col.z;
+    phys.y = terrainSampler(phys.x, phys.z);
+    phys.vx = 0;
+    phys.vz = 0;
+    phys.vy = 0;
+    phys.onFoot = false;
+    charRig.grp.visible = false;
+    snapCameraBehindPlayer();
+    document.getElementById("zone-name").textContent = "New Baneshwor 300m Showcase • नयाँ बानेश्वर";
+  });
   document.getElementById("sel-weather").addEventListener("change", (e) => {
     e.currentTarget.blur();
     applyWeather(sky, Number(e.target.value));
@@ -561,6 +577,22 @@ async function init() {
 
     if (rainSystem && rainSystem.visible) {
       rainSystem.position.set(focusX, focusY, focusZ);
+    }
+
+    if (worldRefs.riverNormal) {
+      worldRefs.riverNormal.offset.y -= 0.08 * dt;
+    }
+    if (worldRefs.showcase && worldRefs.showcase.pedestrians) {
+      for (const ped of worldRefs.showcase.pedestrians) {
+        ped.x += ped.dir * ped.speed * dt;
+        if (ped.x > 120) ped.dir = -1;
+        if (ped.x < -120) ped.dir = 1;
+        ped.grp.position.set(ped.x, terrainSampler(ped.x, ped.z) + 0.45, ped.z);
+        ped.grp.rotation.y = ped.dir > 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+        const swing = Math.sin(tSec * ped.speed * 5.0) * 0.42;
+        ped.legL.rotation.x = swing;
+        ped.legR.rotation.x = -swing;
+      }
     }
 
     audio.update(camera, phys, throttle, wPreset.rain, wPreset.wet, camMode === 2, firstJetPos);

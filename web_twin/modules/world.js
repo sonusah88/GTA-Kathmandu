@@ -1,11 +1,14 @@
 import * as THREE from "three";
 import { Sky } from "three/addons/objects/Sky.js";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import {
   createAsphaltTextures,
   createKathmanduFacadeTextures,
   createTerrainDetailTexture,
+  createRiverNormalTexture,
 } from "./textures.js";
+import { buildNewBaneshworShowcase } from "./baneshwor_showcase.js";
 
 export function buildSkyAndValleyRim(scene) {
   const sky = new Sky();
@@ -77,12 +80,14 @@ export function buildDetailedTerrain(scene, t) {
   geo.computeVertexNormals();
   geo.translate(t.west_x_m + t.width_m / 2, 0, t.north_z_m + t.depth_m / 2);
 
-  const detailMap = createTerrainDetailTexture();
+  const detail = createTerrainDetailTexture();
   const mesh = new THREE.Mesh(
     geo,
     new THREE.MeshStandardMaterial({
       vertexColors: true,
-      map: detailMap,
+      map: detail.map,
+      normalMap: detail.normalMap,
+      normalScale: new THREE.Vector2(0.55, 0.55),
       roughness: 0.94,
       metalness: 0.02,
     })
@@ -106,10 +111,10 @@ export function buildDetailedTerrain(scene, t) {
 
 function buildTexturedRoads(scene, roads, roadTex) {
   const groups = [
-    { match: (r) => r.br, width: 15.0, lift: 1.15, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, roughness: 0.82 }) },
-    { match: (r) => !r.br && (r.hw.includes("trunk") || r.hw.includes("primary")), width: 15.0, lift: 0.52, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, roughness: 0.85 }) },
-    { match: (r) => !r.br && (r.hw.includes("secondary") || r.hw.includes("tertiary")), width: 9.5, lift: 0.44, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, roughness: 0.88 }) },
-    { match: (r) => !r.br && !r.hw.includes("trunk") && !r.hw.includes("primary") && !r.hw.includes("secondary") && !r.hw.includes("tertiary"), width: 5.8, lift: 0.36, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, roughness: 0.90 }) },
+    { match: (r) => r.br, width: 15.0, lift: 1.15, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.65, 0.65), roughness: 0.82 }) },
+    { match: (r) => !r.br && (r.hw.includes("trunk") || r.hw.includes("primary")), width: 15.0, lift: 0.52, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.65, 0.65), roughness: 0.85 }) },
+    { match: (r) => !r.br && (r.hw.includes("secondary") || r.hw.includes("tertiary")), width: 9.5, lift: 0.44, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.55, 0.55), roughness: 0.88 }) },
+    { match: (r) => !r.br && !r.hw.includes("trunk") && !r.hw.includes("primary") && !r.hw.includes("secondary") && !r.hw.includes("tertiary"), width: 5.8, lift: 0.36, mat: new THREE.MeshStandardMaterial({ map: roadTex.map, roughnessMap: roadTex.roughnessMap, normalMap: roadTex.normalMap, normalScale: new THREE.Vector2(0.45, 0.45), roughness: 0.90 }) },
   ];
 
   const roadMeshes = [];
@@ -156,20 +161,36 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   const roadTex = createAsphaltTextures();
   const roadMats = buildTexturedRoads(scene, worldData.roads, roadTex).map((m) => m.material);
 
-  // Rivers & Waterbodies
+  // Rivers & Waterbodies (natural silty Himalayan tone + animated ripples)
+  const riverNormal = createRiverNormalTexture();
+  const riverMat = new THREE.MeshPhysicalMaterial({
+    color: 0x3d4d42,
+    roughness: 0.24,
+    metalness: 0.18,
+    normalMap: riverNormal,
+    normalScale: new THREE.Vector2(0.45, 0.45),
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.25,
+    side: THREE.DoubleSide,
+  });
+  const waterPolyGeos = [];
   for (const wp of worldData.water_polys) {
     if (wp.pts.length < 3) continue;
     const shape = new THREE.Shape();
     shape.moveTo(wp.pts[0][0], wp.pts[0][2]);
     for (let i = 1; i < wp.pts.length; i++) shape.lineTo(wp.pts[i][0], wp.pts[i][2]);
-    const geo = new THREE.ShapeGeometry(shape);
+    const geo = new THREE.ShapeGeometry(shape).toNonIndexed();
     geo.rotateX(Math.PI / 2);
     const avgY = wp.pts.reduce((s, v) => s + v[1], 0) / wp.pts.length;
-    const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x1a689c, roughness: 0.12, metalness: 0.25, clearcoat: 0.8, side: THREE.DoubleSide }));
-    mesh.position.y = avgY + 0.35;
-    scene.add(mesh);
+    geo.translate(0, avgY + 0.35, 0);
+    waterPolyGeos.push(geo);
+  }
+  if (waterPolyGeos.length) {
+    const mergedWater = mergeGeometries(waterPolyGeos, false);
+    if (mergedWater) scene.add(new THREE.Mesh(mergedWater, riverMat));
   }
   const rivPos = [];
+  const rivUvs = [];
   for (const rv of worldData.rivers) {
     for (let i = 0; i < rv.pts.length - 1; i++) {
       const [x0, y0, z0] = rv.pts[i];
@@ -178,35 +199,57 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
       const len = Math.hypot(dx, dz) || 1;
       const nx = (-dz / len) * 9.0, nz = (dx / len) * 9.0;
       rivPos.push(x0 - nx, y0 + 0.28, z0 - nz, x0 + nx, y0 + 0.28, z0 + nz, x1 + nx, y1 + 0.28, z1 + nz, x0 - nx, y0 + 0.28, z0 - nz, x1 + nx, y1 + 0.28, z1 + nz, x1 - nx, y1 + 0.28, z1 - nz);
+      rivUvs.push(0, 0, 1, 0, 1, len * 0.08, 0, 0, 1, len * 0.08, 0, len * 0.08);
     }
   }
   if (rivPos.length) {
     const rGeo = new THREE.BufferGeometry();
     rGeo.setAttribute("position", new THREE.Float32BufferAttribute(rivPos, 3));
+    rGeo.setAttribute("uv", new THREE.Float32BufferAttribute(rivUvs, 2));
     rGeo.computeVertexNormals();
-    scene.add(new THREE.Mesh(rGeo, new THREE.MeshPhysicalMaterial({ color: 0x2277ad, roughness: 0.14, metalness: 0.2, clearcoat: 0.7, side: THREE.DoubleSide })));
+    scene.add(new THREE.Mesh(rGeo, riverMat));
   }
 
-  // Parks & Airport Apron
+  // Parks & Airport Apron (merged into 2 draw calls instead of 419!)
+  const parkGeos = [];
+  const aeroGeos = [];
   for (const p of worldData.parks) {
     if (p.pts.length < 3) continue;
     const shape = new THREE.Shape();
     shape.moveTo(p.pts[0][0], p.pts[0][2]);
     for (let i = 1; i < p.pts.length; i++) shape.lineTo(p.pts[i][0], p.pts[i][2]);
-    const geo = new THREE.ShapeGeometry(shape);
+    const geo = new THREE.ShapeGeometry(shape).toNonIndexed();
     geo.rotateX(Math.PI / 2);
     const avgY = p.pts.reduce((s, v) => s + v[1], 0) / p.pts.length;
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: p.aero ? 0x3b404c : 0x336f41, roughness: 0.9, side: THREE.DoubleSide }));
-    m.position.y = avgY + (p.aero ? 0.22 : 0.16);
-    m.receiveShadow = true;
-    scene.add(m);
+    geo.translate(0, avgY + (p.aero ? 0.22 : 0.16), 0);
+    if (p.aero) aeroGeos.push(geo);
+    else parkGeos.push(geo);
+  }
+  if (parkGeos.length) {
+    const mergedParks = mergeGeometries(parkGeos, false);
+    if (mergedParks) {
+      const m = new THREE.Mesh(mergedParks, new THREE.MeshStandardMaterial({ color: 0x366d42, roughness: 0.94, side: THREE.DoubleSide }));
+      m.receiveShadow = true;
+      scene.add(m);
+    }
+  }
+  if (aeroGeos.length) {
+    const mergedAero = mergeGeometries(aeroGeos, false);
+    if (mergedAero) {
+      const m = new THREE.Mesh(mergedAero, new THREE.MeshStandardMaterial({ color: 0x3b404c, roughness: 0.9, side: THREE.DoubleSide }));
+      m.receiveShadow = true;
+      scene.add(m);
+    }
   }
 
-  // 68,674 Architectural Kathmandu Buildings + Lightweight Rooftop Water Tanks
+  // 300 m New Baneshwor Street Architectural Showcase + Remaining Instanced City Fabric
   const facTex = createKathmanduFacadeTextures();
+  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex);
   const bldgMat = new THREE.MeshStandardMaterial({
     map: facTex.map,
     roughnessMap: facTex.roughnessMap,
+    normalMap: facTex.normalMap,
+    normalScale: new THREE.Vector2(0.75, 0.75),
     emissiveMap: facTex.emissiveMap,
     emissive: new THREE.Color(0x000000),
     emissiveIntensity: 0.0,
@@ -217,7 +260,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
   bldgInst.castShadow = false; // Performance Recovery default (toggled in High mode)
   bldgInst.receiveShadow = true;
 
-  // Lightweight 4-sided rooftop water tanks (every 3rd building)
+  // Lightweight 4-sided rooftop water tanks (every 3rd non-showcase building)
   const tankCount = Math.floor(buildings.length / 3);
   const tankGeo = new THREE.BoxGeometry(1.15, 1.3, 1.15);
   const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05 });
@@ -232,6 +275,14 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
 
   for (let i = 0; i < buildings.length; i++) {
     const [x, y, z, w, h, d, rot, pIdx] = buildings[i];
+    if (showcase.handledIndices.has(i)) {
+      dummy.position.set(0, -500, 0);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(0, 0, 0);
+      dummy.updateMatrix();
+      bldgInst.setMatrixAt(i, dummy.matrix);
+      continue;
+    }
     dummy.position.set(x, y + h * 0.5, z);
     dummy.rotation.set(0, rot, 0);
     dummy.scale.set(w, h, d);
@@ -462,6 +513,8 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler)
     biccClassicRoof,
     biccFireRoof,
     aiAircraft,
+    riverNormal,
+    showcase,
     getFlag: () => ({ flagMesh, flagBasePos }),
   };
 }

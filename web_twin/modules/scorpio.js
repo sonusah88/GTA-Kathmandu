@@ -136,18 +136,26 @@ function buildWheelMesh(radius) {
   const rimMat = new THREE.MeshStandardMaterial({ color: 0xcbd2da, roughness: 0.25, metalness: 0.85 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, roughness: 0.4, metalness: 0.7 });
 
-  const tire = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.23, 24), tireMat);
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.24, 24), tireMat);
   tire.rotation.z = Math.PI / 2;
   tire.castShadow = true;
   grp.add(tire);
 
-  const rim = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.62, radius * 0.62, 0.24, 16), rimMat);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.62, radius * 0.62, 0.25, 16), rimMat);
   rim.rotation.z = Math.PI / 2;
   grp.add(rim);
 
+  // Brake disc & red caliper inside wheel
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.44, radius * 0.44, 0.06, 16), darkMat);
+  disc.rotation.z = Math.PI / 2;
+  grp.add(disc);
+  const caliper = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.11, 0.08), new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 }));
+  caliper.position.set(0, 0.08, -radius * 0.34);
+  grp.add(caliper);
+
   // 5-spoke star geometry so wheel rotation is clearly visible!
   for (let i = 0; i < 5; i++) {
-    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.25, radius * 0.56, 0.055), darkMat);
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.255, radius * 0.56, 0.055), darkMat);
     spoke.rotation.x = (i * Math.PI * 2) / 5;
     grp.add(spoke);
   }
@@ -259,6 +267,32 @@ export function buildVehicleRig(spec) {
       mirror.position.set(sx * 1.44, 1.28, 0.62);
       chassis.add(mirror);
     }
+
+    // Subtle valley road-dust weathering rocker skirt along lower body
+    const dustSkirt = new THREE.Mesh(
+      new THREE.BoxGeometry(1.80, 0.16, isN ? 4.56 : 4.36),
+      new THREE.MeshStandardMaterial({ color: 0x7d7262, roughness: 0.95, metalness: 0.0 })
+    );
+    dustSkirt.position.set(0, 0.44, 0);
+    chassis.add(dustSkirt);
+
+    // Flared wheel arches + windshield wipers + rear chrome Scorpio bar
+    for (const sx of [-0.90, 0.90]) {
+      for (const wz of [1.34, -1.34]) {
+        const arch = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.14, 0.86), trimMat);
+        arch.position.set(sx, 0.72, wz);
+        chassis.add(arch);
+      }
+    }
+    for (const wx of [-0.25, 0.35]) {
+      const wiper = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.025, 0.025), trimMat);
+      wiper.position.set(wx, 1.24, 1.04);
+      wiper.rotation.z = 0.15;
+      chassis.add(wiper);
+    }
+    const rearChromeBar = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.08, 0.06), chromeMat);
+    rearChromeBar.position.set(0, 1.02, -2.19);
+    chassis.add(rearChromeBar);
 
     // Dual exhaust pipe
     const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.25, 10), chromeMat);

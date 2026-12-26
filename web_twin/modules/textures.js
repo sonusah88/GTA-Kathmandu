@@ -18,168 +18,238 @@ function toTex(canvas, repeatX = 1, repeatY = 1, srgb = true) {
   return tex;
 }
 
+function normalMapFromHeight(heightCanvas, strength = 2.4, repeatX = 1, repeatY = 1) {
+  const w = heightCanvas.width;
+  const h = heightCanvas.height;
+  const src = heightCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+  const outC = makeCanvas(w, h);
+  const outCtx = outC.getContext("2d");
+  const outImg = outCtx.createImageData(w, h);
+  const dst = outImg.data;
+
+  const sample = (x, y) => src[((y + h) % h) * w * 4 + ((x + w) % w) * 4] / 255.0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = (sample(x + 1, y) - sample(x - 1, y)) * strength;
+      const dy = (sample(x, y + 1) - sample(x, y - 1)) * strength;
+      const nx = -dx;
+      const ny = -dy;
+      const nz = 1.0;
+      const inv = 1.0 / Math.hypot(nx, ny, nz);
+      const idx = (y * w + x) * 4;
+      dst[idx] = Math.round((nx * inv * 0.5 + 0.5) * 255);
+      dst[idx + 1] = Math.round((ny * inv * 0.5 + 0.5) * 255);
+      dst[idx + 2] = Math.round((nz * inv * 0.5 + 0.5) * 255);
+      dst[idx + 3] = 255;
+    }
+  }
+  outCtx.putImageData(outImg, 0, 0);
+  return toTex(outC, repeatX, repeatY, false);
+}
+
 export function createAsphaltTextures() {
-  // 512x512 Kathmandu LHT 2-lane road texture (shoulders/curbs + yellow edge + dashed white centerline + patched asphalt)
-  const w = 512, h = 512;
+  const w = 1024, h = 1024;
   const col = makeCanvas(w, h);
   const ctx = col.getContext("2d");
   const rgh = makeCanvas(w, h);
   const rctx = rgh.getContext("2d");
+  const hgt = makeCanvas(w, h);
+  const hctx = hgt.getContext("2d");
 
-  // Sidewalk outer strips (0..48 & 464..512)
-  ctx.fillStyle = "#7a7770";
+  // Sidewalk tile strips (0..96 & 928..1024)
+  ctx.fillStyle = "#8a857c";
   ctx.fillRect(0, 0, w, h);
-  rctx.fillStyle = "#dcdcdc";
+  rctx.fillStyle = "#d8d8d8";
   rctx.fillRect(0, 0, w, h);
+  hctx.fillStyle = "#c8c8c8";
+  hctx.fillRect(0, 0, w, h);
 
-  // Painted black-white Kathmandu curbstone strips
+  ctx.strokeStyle = "rgba(40,38,34,0.28)";
+  ctx.lineWidth = 2;
+  hctx.strokeStyle = "#777777";
+  hctx.lineWidth = 2;
   for (let y = 0; y < h; y += 64) {
-    ctx.fillStyle = (y / 64) % 2 === 0 ? "#d9dde2" : "#22262b";
-    ctx.fillRect(46, y, 12, 64);
-    ctx.fillRect(w - 58, y, 12, 64);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(92, y); ctx.moveTo(w - 92, y); ctx.lineTo(w, y); ctx.stroke();
+    hctx.beginPath(); hctx.moveTo(0, y); hctx.lineTo(92, y); hctx.moveTo(w - 92, y); hctx.lineTo(w, y); hctx.stroke();
   }
 
-  // Asphalt carriageway
-  ctx.fillStyle = "#2b2f36";
-  ctx.fillRect(58, 0, w - 116, h);
-  rctx.fillStyle = "#b8b8b8";
-  rctx.fillRect(58, 0, w - 116, h);
+  // Painted black-white Kathmandu curbstone blocks
+  for (let y = 0; y < h; y += 128) {
+    ctx.fillStyle = (y / 128) % 2 === 0 ? "#dde1e6" : "#22252a";
+    ctx.fillRect(92, y, 22, 128);
+    ctx.fillRect(w - 114, y, 22, 128);
+    hctx.fillStyle = "#f0f0f0";
+    hctx.fillRect(92, y, 22, 124);
+    hctx.fillRect(w - 114, y, 22, 124);
+  }
 
-  // Fine aggregate grain + patched bituminous repairs + curb dust
+  // Bituminous asphalt carriageway
+  ctx.fillStyle = "#2b2f36";
+  ctx.fillRect(114, 0, w - 228, h);
+  rctx.fillStyle = "#bebebe";
+  rctx.fillRect(114, 0, w - 228, h);
+  hctx.fillStyle = "#808080";
+  hctx.fillRect(114, 0, w - 228, h);
+
+  // Fine mineral aggregate + tire polish tracks + road patches
   let seed = 1337;
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-  for (let i = 0; i < 6500; i++) {
-    const x = 58 + rnd() * (w - 116);
+  for (let i = 0; i < 24000; i++) {
+    const x = 114 + rnd() * (w - 228);
     const y = rnd() * h;
-    const v = 34 + Math.floor(rnd() * 34);
-    ctx.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
+    const v = 32 + Math.floor(rnd() * 38);
+    ctx.fillStyle = `rgb(${v},${v + 2},${v + 4})`;
     ctx.fillRect(x, y, 2, 2);
-    const rv = 155 + Math.floor(rnd() * 75);
-    rctx.fillStyle = `rgb(${rv},${rv},${rv})`;
-    rctx.fillRect(x, y, 2, 2);
+    const hv = 100 + Math.floor(rnd() * 58);
+    hctx.fillStyle = `rgb(${hv},${hv},${hv})`;
+    hctx.fillRect(x, y, 2, 2);
   }
-  // Darker fresh asphalt repair patches
-  for (let i = 0; i < 7; i++) {
-    const px = 80 + rnd() * 300;
-    const py = rnd() * 440;
-    const pw = 35 + rnd() * 65;
-    const ph = 28 + rnd() * 55;
-    ctx.fillStyle = "rgba(22, 25, 30, 0.55)";
+
+  // Subtle smoother tire-wear wheel paths in LHT left & right lanes
+  for (const laneX of [250, 380, 644, 774]) {
+    const g = rctx.createLinearGradient(laneX - 36, 0, laneX + 36, 0);
+    g.addColorStop(0, "rgba(180,180,180,0)");
+    g.addColorStop(0.5, "rgba(115,115,115,0.65)");
+    g.addColorStop(1, "rgba(180,180,180,0)");
+    rctx.fillStyle = g;
+    rctx.fillRect(laneX - 36, 0, 72, h);
+  }
+
+  // Patched repair slabs
+  for (let i = 0; i < 8; i++) {
+    const px = 150 + rnd() * 640;
+    const py = rnd() * 900;
+    const pw = 55 + rnd() * 90;
+    const ph = 48 + rnd() * 95;
+    ctx.fillStyle = "rgba(21, 24, 29, 0.55)";
     ctx.fillRect(px, py, pw, ph);
-    rctx.fillStyle = "#888888";
+    rctx.fillStyle = "#8a8a8a";
     rctx.fillRect(px, py, pw, ph);
+    hctx.fillStyle = "#8f8f8f";
+    hctx.fillRect(px, py, pw, ph);
   }
 
-  // Valley dust along curbs
-  const gL = ctx.createLinearGradient(58, 0, 96, 0);
-  gL.addColorStop(0, "rgba(148, 134, 112, 0.52)");
-  gL.addColorStop(1, "rgba(148, 134, 112, 0.0)");
+  // Valley dust drift along both gutters
+  const gL = ctx.createLinearGradient(114, 0, 185, 0);
+  gL.addColorStop(0, "rgba(154, 138, 114, 0.58)");
+  gL.addColorStop(1, "rgba(154, 138, 114, 0)");
   ctx.fillStyle = gL;
-  ctx.fillRect(58, 0, 38, h);
-  const gR = ctx.createLinearGradient(w - 96, 0, w - 58, 0);
-  gR.addColorStop(0, "rgba(148, 134, 112, 0.0)");
-  gR.addColorStop(1, "rgba(148, 134, 112, 0.52)");
+  ctx.fillRect(114, 0, 71, h);
+  const gR = ctx.createLinearGradient(w - 185, 0, w - 114, 0);
+  gR.addColorStop(0, "rgba(154, 138, 114, 0)");
+  gR.addColorStop(1, "rgba(154, 138, 114, 0.58)");
   ctx.fillStyle = gR;
-  ctx.fillRect(w - 96, 0, 38, h);
+  ctx.fillRect(w - 185, 0, 71, h);
 
-  // Yellow shoulder lines + dashed white centerline
+  // Yellow shoulder lines & dashed white centerline
   ctx.fillStyle = "#eab308";
-  ctx.fillRect(68, 0, 6, h);
-  ctx.fillRect(w - 74, 0, 6, h);
+  ctx.fillRect(132, 0, 10, h);
+  ctx.fillRect(w - 142, 0, 10, h);
   ctx.fillStyle = "#e5e7eb";
-  for (let y = 16; y < h; y += 96) {
-    ctx.fillRect(w / 2 - 4, y, 8, 52);
+  for (let y = 24; y < h; y += 170) {
+    ctx.fillRect(w / 2 - 7, y, 14, 96);
   }
 
   return {
     map: toTex(col, 1, 1, true),
     roughnessMap: toTex(rgh, 1, 1, false),
+    normalMap: normalMapFromHeight(hgt, 2.2, 1, 1),
   };
 }
 
 export function createKathmanduFacadeTextures() {
-  // 512x512 Nepali commercial & residential facade atlas (2x2 districts: RCC cream/terracotta, pastel blue, Newari brick, Rana plaster)
-  // Plus matching emissive nighttime window atlas
-  const w = 512, h = 512;
+  const w = 1024, h = 1024;
   const col = makeCanvas(w, h);
   const ctx = col.getContext("2d");
   const em = makeCanvas(w, h);
   const ectx = em.getContext("2d");
   const rgh = makeCanvas(w, h);
   const rctx = rgh.getContext("2d");
+  const hgt = makeCanvas(w, h);
+  const hctx = hgt.getContext("2d");
 
-  ctx.fillStyle = "#d2be9e";
+  ctx.fillStyle = "#d5c2a4";
   ctx.fillRect(0, 0, w, h);
   ectx.fillStyle = "#000000";
   ectx.fillRect(0, 0, w, h);
-  rctx.fillStyle = "#cfcfcf";
+  rctx.fillStyle = "#d2d2d2";
   rctx.fillRect(0, 0, w, h);
+  hctx.fillStyle = "#989898";
+  hctx.fillRect(0, 0, w, h);
 
-  // Draw 4 floors + ground-floor corrugated rolling shutters
-  const floorH = h / 5;
-  // Ground floor shutters (bottom strip)
-  for (let bx = 0; bx < 4; bx++) {
-    const x0 = bx * 128 + 10;
-    const y0 = h - floorH + 12;
-    ctx.fillStyle = bx % 2 === 0 ? "#4a5568" : "#2f5d80";
-    ctx.fillRect(x0, y0, 108, floorH - 12);
-    // Horizontal rolling shutter slats
-    ctx.fillStyle = "rgba(0,0,0,0.32)";
-    for (let sy = y0 + 6; sy < h; sy += 7) {
-      ctx.fillRect(x0, sy, 108, 2);
-    }
-    rctx.fillStyle = "#7a7a7a";
-    rctx.fillRect(x0, y0, 108, floorH - 12);
-
-    // Colorful Nepali bilingual shop flex signboard above shutter
-    const signCols = ["#b91c1c", "#1d4ed8", "#15803d", "#b45309"];
-    ctx.fillStyle = signCols[bx];
-    ctx.fillRect(x0 - 2, y0 - 18, 112, 16);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(x0 + 8, y0 - 13, 66, 6);
-    ectx.fillStyle = bx % 2 === 0 ? "#ffd89b" : "#bce3ff";
-    ectx.fillRect(x0 - 2, y0 - 18, 112, 16);
-  }
-
-  // Upper 4 stories: recessed windows, mullions, concrete chajja sunshades & balconies
-  const warmLights = ["#ffd480", "#ffbe55", "#d8ecff", "#000000", "#000000"];
+  // Subtle brick/plaster micro-grain
   let s = 42;
   const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 16000; i++) {
+    const gx = rnd() * w, gy = rnd() * h;
+    const v = 138 + Math.floor(rnd() * 34);
+    hctx.fillStyle = `rgb(${v},${v},${v})`;
+    hctx.fillRect(gx, gy, 3, 2);
+  }
 
+  const floorH = h / 5;
+  // Ground floor shutters + shop signs
+  for (let bx = 0; bx < 4; bx++) {
+    const x0 = bx * 256 + 18;
+    const y0 = h - floorH + 24;
+    ctx.fillStyle = bx % 2 === 0 ? "#4a5568" : "#2f5d80";
+    ctx.fillRect(x0, y0, 220, floorH - 24);
+    hctx.fillStyle = "#5a5a5a";
+    hctx.fillRect(x0, y0, 220, floorH - 24);
+    for (let sy = y0 + 10; sy < h; sy += 12) {
+      ctx.fillStyle = "rgba(0,0,0,0.34)";
+      ctx.fillRect(x0, sy, 220, 4);
+      hctx.fillStyle = "#7a7a7a";
+      hctx.fillRect(x0, sy, 220, 4);
+    }
+    rctx.fillStyle = "#6e6e6e";
+    rctx.fillRect(x0, y0, 220, floorH - 24);
+
+    const signCols = ["#b91c1c", "#1d4ed8", "#15803d", "#b45309"];
+    ctx.fillStyle = signCols[bx];
+    ctx.fillRect(x0 - 4, y0 - 34, 228, 30);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x0 + 14, y0 - 24, 130, 10);
+    ectx.fillStyle = bx % 2 === 0 ? "#ffd89b" : "#bce3ff";
+    ectx.fillRect(x0 - 4, y0 - 34, 228, 30);
+  }
+
+  const warmLights = ["#ffd480", "#ffbe55", "#d8ecff", "#000000", "#000000"];
   for (let fl = 0; fl < 4; fl++) {
     const fy = fl * floorH;
-    // Floor slab / concrete band
-    ctx.fillStyle = "rgba(70, 62, 54, 0.25)";
-    ctx.fillRect(0, fy + floorH - 8, w, 8);
+    ctx.fillStyle = "rgba(65, 58, 50, 0.28)";
+    ctx.fillRect(0, fy + floorH - 14, w, 14);
+    hctx.fillStyle = "#d0d0d0";
+    hctx.fillRect(0, fy + floorH - 14, w, 14);
 
     for (let bx = 0; bx < 4; bx++) {
-      const wx = bx * 128 + 20;
-      const wy = fy + 16;
-      const ww = 88;
-      const wh = floorH - 34;
+      const wx = bx * 256 + 38;
+      const wy = fy + 30;
+      const ww = 180;
+      const wh = floorH - 66;
 
-      // Chajja ledge shadow
+      hctx.fillStyle = "#e6e6e6"; // Projecting chajja sunshade
+      hctx.fillRect(wx - 10, wy - 12, ww + 20, 12);
       ctx.fillStyle = "rgba(35, 30, 26, 0.45)";
-      ctx.fillRect(wx - 6, wy - 6, ww + 12, 6);
+      ctx.fillRect(wx - 10, wy - 12, ww + 20, 12);
 
-      // Glass + frame
+      hctx.fillStyle = "#353535"; // Recessed window depth
+      hctx.fillRect(wx, wy, ww, wh);
       ctx.fillStyle = "#223447";
       ctx.fillRect(wx, wy, ww, wh);
       ctx.strokeStyle = "#f1ece1";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 7;
       ctx.strokeRect(wx, wy, ww, wh);
       ctx.fillStyle = "#e6dfd3";
-      ctx.fillRect(wx + ww / 2 - 2, wy, 4, wh);
+      ctx.fillRect(wx + ww / 2 - 4, wy, 8, wh);
 
-      // Specular glass roughness
-      rctx.fillStyle = "#242424";
+      rctx.fillStyle = "#222222";
       rctx.fillRect(wx, wy, ww, wh);
 
-      // Varied nighttime window illumination
       const emCol = warmLights[Math.floor(rnd() * warmLights.length)];
       if (emCol !== "#000000") {
         ectx.fillStyle = emCol;
-        ectx.fillRect(wx + 3, wy + 3, ww - 6, wh - 6);
+        ectx.fillRect(wx + 6, wy + 6, ww - 12, wh - 12);
       }
     }
   }
@@ -188,22 +258,77 @@ export function createKathmanduFacadeTextures() {
     map: toTex(col, 1, 1, true),
     roughnessMap: toTex(rgh, 1, 1, false),
     emissiveMap: toTex(em, 1, 1, true),
+    normalMap: normalMapFromHeight(hgt, 2.0, 1, 1),
   };
 }
 
 export function createTerrainDetailTexture() {
-  const w = 256, h = 256;
+  const w = 512, h = 512;
   const col = makeCanvas(w, h);
   const ctx = col.getContext("2d");
-  ctx.fillStyle = "#b5b2a8";
+  const hgt = makeCanvas(w, h);
+  const hctx = hgt.getContext("2d");
+  ctx.fillStyle = "#a9a699";
   ctx.fillRect(0, 0, w, h);
+  hctx.fillStyle = "#808080";
+  hctx.fillRect(0, 0, w, h);
 
   let s = 9001;
   const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-  for (let i = 0; i < 9000; i++) {
-    const v = 148 + Math.floor(rnd() * 68);
-    ctx.fillStyle = `rgb(${v},${v - 3},${v - 8})`;
-    ctx.fillRect(rnd() * w, rnd() * h, 2, 2);
+  for (let i = 0; i < 24000; i++) {
+    const x = rnd() * w, y = rnd() * h;
+    const v = 138 + Math.floor(rnd() * 76);
+    ctx.fillStyle = `rgb(${v},${v - 4},${v - 10})`;
+    ctx.fillRect(x, y, 3, 3);
+    const hv = 95 + Math.floor(rnd() * 75);
+    hctx.fillStyle = `rgb(${hv},${hv},${hv})`;
+    hctx.fillRect(x, y, 3, 3);
   }
-  return toTex(col, 120, 120, true);
+  return {
+    map: toTex(col, 140, 140, true),
+    normalMap: normalMapFromHeight(hgt, 1.8, 140, 140),
+  };
+}
+
+export function createRiverNormalTexture() {
+  const w = 256, h = 256;
+  const hgt = makeCanvas(w, h);
+  const hctx = hgt.getContext("2d");
+  const img = hctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const wave =
+        Math.sin((x / w) * Math.PI * 8 + (y / h) * Math.PI * 4) * 0.4 +
+        Math.cos((y / h) * Math.PI * 12 - (x / w) * Math.PI * 6) * 0.35 +
+        Math.sin((x / w + y / h) * Math.PI * 16) * 0.25;
+      const v = Math.round((wave * 0.5 + 0.5) * 255);
+      const idx = (y * w + x) * 4;
+      img.data[idx] = v;
+      img.data[idx + 1] = v;
+      img.data[idx + 2] = v;
+      img.data[idx + 3] = 255;
+    }
+  }
+  hctx.putImageData(img, 0, 0);
+  return normalMapFromHeight(hgt, 1.6, 18, 18);
+}
+
+export function createSignboardTexture(textNe, textEn, bgHex, fgHex = "#ffffff") {
+  const c = makeCanvas(512, 128);
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = bgHex;
+  ctx.fillRect(0, 0, 512, 128);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, 504, 120);
+  ctx.fillStyle = fgHex;
+  ctx.textAlign = "center";
+  ctx.font = "bold 32px 'Noto Sans Devanagari', sans-serif";
+  ctx.fillText(textNe, 256, 56);
+  ctx.font = "bold 20px sans-serif";
+  ctx.fillText(textEn, 256, 98);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
 }

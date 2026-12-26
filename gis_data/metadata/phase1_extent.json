@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ktm_phase1_extent_v1",
+  "horizontal_crs": "EPSG:32645",
+  "geographic_crs": "EPSG:4326",
+  "vertical_datum_dem": "EGM2008 (Copernicus GLO-30 native 30m)",
+  "origin": {
+    "id": "new_baneshwor_origin_v1",
+    "name": "New Baneshwor Chowk",
+    "lat_deg": 27.69034,
+    "lon_deg": 85.33590,
+    "elev_amsl_m": 1308.0,
+    "utm_easting_m": 335902.95,
+    "utm_northing_m": 3064008.09,
+    "confidence": "APPROXIMATE_CLASS_D"
+  },
+  "supplied_bbox_wgs84_swne": [27.674, 85.310, 27.716, 85.370],
+  "projected_bbox_utm45n_m": {
+    "west": 333323.71,
+    "south": 3062232.41,
+    "east": 339303.69,
+    "north": 3066806.18,
+    "width_m": 5980.0,
+    "height_m": 4573.8,
+    "area_km2": 27.35
+  },
+  "selected_wp_grid_utm45n_m": {
+    "west": 333300.0,
+    "south": 3062200.0,
+    "east": 339188.0,
+    "north": 3066808.0,
+    "cell_size_m": 256,
+    "grid_cols": 23,
+    "grid_rows": 18,
+    "total_cells": 414,
+    "width_m": 5888.0,
+    "height_m": 4608.0,
+    "area_km2": 27.13,
+    "clipping_note": "Eastern edge intentionally clipped at E=339188.0 (115.69 m inside raw bbox east buffer; all 15 landmark groups lie inside [333888..338085])."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "project": "GTA Kathmandu: Phase 1 Real-World Digital Twin",
+  "git_commit": "b9af9e03facf9580648a9508d311be81a2acfdda",
+  "working_tree_dirty": true,
+  "uncommitted_additions": ["web_twin/", "scripts/gis/export_web_twin_data.py", "governance_v3_docs"],
+  "target_engine": {
+    "name": "Unreal Engine",
+    "target_version": "5.8",
+    "installed_on_host": false,
+    "mcp_endpoints_reachable": false
+  },
+  "target_platform": {
+    "os": "Linux x86_64 (Dev)",
+    "cpu": "AMD Ryzen 7 7435HS (8C/16T)",
+    "ram_gib": 22,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB VRAM)",
+    "recommended_dev_tier": "Low/Medium (6 GB VRAM cap)"
+  },
+  "plugins_configured": [
+    "CesiumForUnreal", "PCG", "ZoneGraph", "MassTraffic", "MassCrowd",
+    "ChaosVehiclesPlugin", "Metasound", "PythonScriptPlugin",
+    "EditorScriptingUtilities", "ModelContextProtocol"
+  ],
+  "data_manifests": {
+    "gis_manifest": "gis_data/manifest.json",
+    "phase1_extent": "gis_data/metadata/phase1_extent.json",
+    "flag_manifest": "UEProject/Content/Street_Props/Flag_Nepal/nepal_schedule1_manifest.json"
+  },
+  "build_result": "NOT_BUILT_UE5_MISSING",
+  "webgl_companion_prototype": {
+    "path": "web_twin/",
+    "runtime": "Node v26.14.0 + Three.js (npm local) + Python http.server",
+    "url": "http://127.0.0.1:4173/",
+    "status": "SERVING_UNVERIFIED_IN_CHROME"
+  }
+}

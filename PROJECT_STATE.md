@@ -1,0 +1,21 @@
+# Project State — GTA Kathmandu
+
+- **Governance Standard:** Master Control & Corrective Addendum v3.0
+- **Active Part / Gate:** Corrective Baseline Audit (Retroactive governance initialization over Parts 1–8A offline scaffolding + live `web_twin/` prototype)
+- **Current Milestone:** M0–M5 Offline Code/GIS Complete; Live Engine Gates (`Part 3B`–`Part 8B`) **BLOCKED**
+- **Git Branch & Commit:** `master` @ `b9af9e03facf9580648a9508d311be81a2acfdda` (plus uncommitted `web_twin/`, `scripts/gis/export_web_twin_data.py`, and Addendum governance files)
+- **Engine & Runtime Status:**
+  - `UnrealEditor` (UE 5.8): **NOT INSTALLED / NOT FOUND** (`127.0.0.1:8000/mcp` and `127.0.0.1:3000` OFFLINE)
+  - `Blender` / `uvx`: **NOT INSTALLED / NOT FOUND**
+  - `chrome_devtools` MCP: **NOT AVAILABLE** in session toolset
+  - `git-lfs`: **NOT INSTALLED**
+  - `gdal-bin` / `libgdal-dev` system CLI: **NOT INSTALLED** (`rasterio 1.5.2` bundled `GDAL 3.12.2` active in `.venv`)
+  - Python `.venv` (`Python 3.14.4`): `pyproj 3.8.0`, `shapely 2.2.0`, `geopandas 1.2.1`, `osmnx 2.2.0`, `rasterio 1.5.2`, `numpy 2.5.5`, `pillow 13.0.0` **INSTALLED**
+  - Node.js `v26.14.0` + `three` (`web_twin/`): **INSTALLED & SERVING** on `http://127.0.0.1:4173/`
+- **Completed Offline Work:**
+  - Studio OS (`AGENTS.md`, `.agents/rules/*.md`, `.agents/hooks.json`, `11` skills, `5` agents).
+  - Real Copernicus GLO-30 DEM & OSM `[27.674, 85.310, 27.716, 85.370]` ingested to `EPSG:32645` (`gis_data/`).
+  - `UEProject/` (`14` C++20 modules scaffolded, uncompiled without UE 5.8).
+  - Schedule 1 Flag 4K SDF + Chaos Cloth `.obj`, 64-plate hybrid Bagmati atlas, Devanagari signage SVG/JSON, and playable Three.js `web_twin/`.
+- **Active Blockers:** See [OPEN_ISSUES.md](file:///mnt/F22E7F652E7F21B1/gta2/OPEN_ISSUES.md) (`OI-001`..`OI-010`).
+- **Next Permitted Action:** User review of `Documentation/SPECIFICATION_CONFLICT_AUDIT.md`, `OPEN_ISSUES.md`, and approval of either: (A) resolving Antigravity config/schema + GIS conflicts first, or (B) supplying UE 5.8 / Blender / Chrome DevTools paths to unblock live gates.

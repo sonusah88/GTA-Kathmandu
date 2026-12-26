@@ -36,10 +36,12 @@ reference_boards/*.mp4
 reference_boards/*.mov
 reference_boards/raw/
 
-# Python & Node caches
+# Python, Node & WebGL generated assets
 __pycache__/
 *.py[cod]
 .venv/
 node_modules/
+web_twin/node_modules/
+web_twin/data/*.json
 .DS_Store
 *.log

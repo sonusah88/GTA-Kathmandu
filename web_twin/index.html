@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA Kathmandu — 1:1 Real-World Digital Twin (26.76 km²)</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0c1017; font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif; color: #eef2f7; }
+    #canvas-wrap { position: fixed; inset: 0; }
+    .hud-panel {
+      position: fixed; z-index: 10; background: rgba(12, 16, 24, 0.78);
+      backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 1.45;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    #top-left { top: 14px; left: 14px; width: 320px; }
+    #top-left h1 { font-size: 14px; font-weight: 700; color: #ffd166; letter-spacing: 0.4px; }
+    #top-left .sub { font-size: 11px; color: #a7b4c6; margin-bottom: 8px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    button, select {
+      background: #1c2434; color: #eef2f7; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;
+    }
+    button:hover, select:hover { background: #29354d; border-color: #ffd166; }
+    button.active { background: #c62828; border-color: #ff8a80; font-weight: 600; }
+    #minimap-box { bottom: 14px; left: 14px; width: 256px; padding: 8px; }
+    #minimap { width: 240px; height: 188px; border-radius: 6px; background: #0f151f; display: block; border: 1px solid rgba(255,255,255,0.16); }
+    #speedo { bottom: 14px; right: 14px; min-width: 240px; text-align: right; }
+    #speed-num { font-size: 34px; font-weight: 800; color: #4ef0b8; font-variant-numeric: tabular-nums; }
+    #top-right { top: 14px; right: 14px; width: 270px; max-height: 55vh; overflow-y: auto; }
+    .lm-btn { display: block; width: 100%; text-align: left; margin-top: 4px; padding: 4px 7px; font-size: 11px; }
+    #loading {
+      position: fixed; inset: 0; z-index: 50; background: #0b0f17; display: flex;
+      flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .tag { display: inline-block; background: rgba(78, 240, 184, 0.14); color: #4ef0b8; padding: 1px 6px; border-radius: 4px; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div style="font-size:20px;font-weight:700;color:#ffd166;">GTA Kathmandu — 1:1 Digital Twin (EPSG:32645)</div>
+    <div id="load-status" style="color:#a7b4c6;font-size:13px;">Loading Copernicus GLO-30 DEM, 3,496 OSM Roads &amp; 68,674 Buildings...</div>
+  </div>
+  <div id="canvas-wrap"></div>
+
+  <div id="top-left" class="hud-panel">
+    <h1>GTA KATHMANDU • काठमाडौँ १:१</h1>
+    <div class="sub">26.76 km² Real Twin • Origin: New Baneshwor (1308 m) • <span class="tag">LHT / RHD</span></div>
+    <div><b>Drive:</b> <code>W A S D</code> / Arrows &nbsp;|&nbsp; <b>Brake:</b> <code>Space</code></div>
+    <div class="pill-row">
+      <button id="btn-cam">Cam: Chase (C)</button>
+      <button id="btn-veh">Vehicle (V)</button>
+      <button id="btn-era">Era: Pre-Sept 2025 (E)</button>
+    </div>
+    <div style="margin-top:8px;">
+      <label style="font-size:11px;color:#a7b4c6;">1,340m Weather / Time (T):</label>
+      <select id="sel-weather" style="width:100%;margin-top:3px;">
+        <option value="0">1. Crisp Winter Morning (Himalayas Clear)</option>
+        <option value="1">2. Clear Kathmandu Afternoon</option>
+        <option value="2">3. Morning Valley Haze</option>
+        <option value="3">4. Overcast Winter Sky</option>
+        <option value="4">5. Monsoon Rainstorm</option>
+        <option value="5">6. Golden-Hour Sunset</option>
+        <option value="6">7. Nighttime Urban + TIA PAPI Lights</option>
+      </select>
+    </div>
+    <div id="coords-readout" style="margin-top:7px;font-size:10px;color:#9fb1c7;font-variant-numeric:tabular-nums;">UTM E: -- | N: -- | Elev: -- m</div>
+  </div>
+
+  <div id="top-right" class="hud-panel">
+    <div style="font-weight:700;color:#ffd166;margin-bottom:4px;">15 Verified Landmarks (Teleport)</div>
+    <div id="landmark-list"></div>
+  </div>
+
+  <div id="minimap-box" class="hud-panel">
+    <canvas id="minimap" width="240" height="188"></canvas>
+    <div id="zone-name" style="margin-top:5px;font-size:11px;color:#ffd166;font-weight:600;">Koteshwor Chowk • कोटेश्वर चोक</div>
+  </div>
+
+  <div id="speedo" class="hud-panel">
+    <div id="veh-label" style="font-size:12px;font-weight:700;color:#ffd166;">Scorpio Classic W110 (RHD)</div>
+    <div><span id="speed-num">0</span> <span style="font-size:13px;color:#a7b4c6;">km/h</span></div>
+    <div id="plate-label" style="font-size:11px;color:#cbd5e1;">Plate: BAGMATI BAA 2952 (2026 Embossed)</div>
+    <div id="fps-label" style="font-size:10px;color:#7dd3fc;margin-top:2px;">FPS: --</div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

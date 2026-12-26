@@ -8,6 +8,9 @@ public class GTAKathmanduEditorTarget : TargetRules
         DefaultBuildSettings = BuildSettingsVersion.V6;
         IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
         CppStandard = CppStandardVersion.Cpp20;
-        ExtraModuleNames.AddRange(new string[] { "GeospatialSystems", "WorldGeneration", "EnvironmentAssets", "LandmarkAssets" });
+        ExtraModuleNames.AddRange(new string[] {
+            "GeospatialSystems", "WorldGeneration", "EnvironmentAssets", "LandmarkAssets",
+            "RoadSystems", "VehicleSystems", "TrafficAI", "PedestrianAI", "Gameplay"
+        });
     }
 }

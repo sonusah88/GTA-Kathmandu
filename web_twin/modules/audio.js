@@ -46,7 +46,7 @@ export class KathmanduAudioEngine {
     const ch = noiseBuf.getChannelData(0);
     for (let i = 0; i < bufSize; i++) ch[i] = Math.random() * 2 - 1;
 
-    // Tire rolling noise
+    // Tire rolling noise + drift screech synth
     this.tireSrc = this.ctx.createBufferSource();
     this.tireSrc.buffer = noiseBuf;
     this.tireSrc.loop = true;
@@ -59,6 +59,21 @@ export class KathmanduAudioEngine {
     this.tireFilter.connect(this.tireGain);
     this.tireGain.connect(this.master);
     this.tireSrc.start();
+
+    this.screechOsc = this.ctx.createOscillator();
+    this.screechOsc.type = "triangle";
+    this.screechOsc.frequency.value = 920;
+    this.screechFilter = this.ctx.createBiquadFilter();
+    this.screechFilter.type = "bandpass";
+    this.screechFilter.frequency.value = 1150;
+    this.screechFilter.Q.value = 4.2;
+    this.screechGain = this.ctx.createGain();
+    this.screechGain.gain.value = 0;
+    this.screechOsc.connect(this.screechFilter);
+    this.screechFilter.connect(this.screechGain);
+    this.screechGain.connect(this.master);
+    this.screechOsc.start();
+    this.noiseBuf = noiseBuf;
 
     // Monsoon Rain layer
     this.rainSrc = this.ctx.createBufferSource();
@@ -145,20 +160,55 @@ export class KathmanduAudioEngine {
     }
   }
 
-  playImpact(strength) {
+  playImpact(strength, kind = "building") {
     if (!this.ctx || this.muted || strength <= 0.05) return;
     const now = this.ctx.currentTime;
+    const amp = Math.min(1.0, strength);
+
+    // 1. Deep chassis thud
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = "sine";
-    o.frequency.setValueAtTime(95, now);
-    o.frequency.exponentialRampToValueAtTime(28, now + 0.16);
-    g.gain.setValueAtTime(0.28 * strength, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    o.frequency.setValueAtTime(105, now);
+    o.frequency.exponentialRampToValueAtTime(26, now + 0.18);
+    g.gain.setValueAtTime(0.32 * amp, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
     o.connect(g);
     g.connect(this.master);
     o.start(now);
-    o.stop(now + 0.2);
+    o.stop(now + 0.22);
+
+    // 2. Metallic crunch / concrete scrape noise burst
+    if (this.noiseBuf) {
+      const nSrc = this.ctx.createBufferSource();
+      nSrc.buffer = this.noiseBuf;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(kind === "pole" || kind === "bridge_railing" ? 1600 : 780, now);
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.26 * amp, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + (0.14 + amp * 0.18));
+      nSrc.connect(bp);
+      bp.connect(ng);
+      ng.connect(this.master);
+      nSrc.start(now);
+      nSrc.stop(now + 0.36);
+    }
+
+    // 3. Heavy hit metallic clang / shatter overtone
+    if (amp > 0.45) {
+      const cOsc = this.ctx.createOscillator();
+      const cg = this.ctx.createGain();
+      cOsc.type = "square";
+      cOsc.frequency.setValueAtTime(kind === "pole" ? 840 : 420, now);
+      cOsc.frequency.exponentialRampToValueAtTime(190, now + 0.24);
+      cg.gain.setValueAtTime(0.11 * amp, now);
+      cg.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      cOsc.connect(cg);
+      cg.connect(this.master);
+      cOsc.start(now);
+      cOsc.stop(now + 0.26);
+    }
   }
 
   _triggerTempleBell() {
@@ -209,6 +259,12 @@ export class KathmanduAudioEngine {
       const tireVol = Math.min(0.14, (speedMs / 35) * (wetRoad ? 0.14 : 0.08));
       this._safeSet(this.tireGain.gain, tireVol, now, 0.08);
       this._safeSet(this.tireFilter.frequency, wetRoad ? 780 : 380 + speedMs * 12, now, 0.08);
+
+      // Tire screech driven by real wheel slip ratio
+      const slipVal = Math.max(0, Math.min(1, (phys.tireSlip || 0)));
+      const screechAmp = !wetRoad && speedMs > 3.5 ? slipVal * 0.095 : slipVal * 0.035;
+      this._safeSet(this.screechGain.gain, screechAmp, now, 0.04);
+      this._safeSet(this.screechOsc.frequency, 840 + slipVal * 320 + Math.min(200, speedMs * 6), now, 0.05);
     }
 
     this._safeSet(this.rainGain.gain, isRaining ? 0.12 : 0.0, now, 0.2);

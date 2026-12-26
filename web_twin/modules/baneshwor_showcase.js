@@ -15,10 +15,18 @@ export function isInsideBaneshworShowcase(x, z) {
   return Math.abs(x) <= 155 && Math.abs(z) <= 88;
 }
 
-export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm = null, assetLib = null) {
+export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm = null, assetLib = null, surfaceSys = null) {
   const grp = new THREE.Group();
   const pedestrians = [];
   const handledIndices = new Set();
+  const obstacleColliders = [];
+  const knockableProps = [];
+  const surfY = (x, z) => (surfaceSys ? surfaceSys.sampleSurface(x, z).y : terrainSampler(x, z));
+  const isRoadSurf = (x, z) => {
+    if (!surfaceSys) return false;
+    const k = surfaceSys.sampleSurface(x, z).kind;
+    return k === "arterial" || k === "street" || k === "bridge" || k === "junction" || k === "alley";
+  };
 
   const concreteMat = new THREE.MeshStandardMaterial({ color: 0xb7b1a6, roughness: 0.9, normalMap: facTex.normalMap });
   const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x2c333d, roughness: 0.45, metalness: 0.72 });
@@ -171,7 +179,7 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     grp.add(bGrp);
   }
 
-  // 2. Central Concrete Median Planters with Shrubs (Crosswalks unified in roads_and_curbs.js)
+  // 2. Central Concrete Median Planters with Shrubs (only off arterial junctions)
   const dirtMat = new THREE.MeshStandardMaterial({ color: 0x3b3126, roughness: 0.96 });
   for (const mx of [-110, -68, 68, 110]) {
     const my = terrainSampler(mx, 0) + 0.56;
@@ -182,6 +190,7 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     const planter = new THREE.Mesh(new THREE.BoxGeometry(32, 0.12, 0.72), dirtMat);
     planter.position.set(mx, my + 0.36, 0);
     grp.add(med, planter);
+    obstacleColliders.push({ x: mx, z: 0, w: 34, d: 1.1, rot: 0, kind: "planter" });
     for (let sx = -12; sx <= 12; sx += 6) {
       const shrub = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.1), leafMat);
       shrub.position.set(mx + sx, my + 0.82, 0);
@@ -208,6 +217,7 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     stair.position.set(pedX + 2.4, pedY + 2.8, sz + (sz > 0 ? 3.5 : -3.5));
     stair.rotation.x = sz > 0 ? 0.62 : -0.62;
     grp.add(pier, stair);
+    obstacleColliders.push({ x: pedX, z: sz, w: 1.0, d: 1.0, rot: 0, kind: "bridge_pier" });
   }
   const bridgeSign = new THREE.Mesh(
     new THREE.BoxGeometry(0.18, 1.3, 10.5),
@@ -232,23 +242,29 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
   fountainWater.rotation.x = -Math.PI / 2;
   fountainWater.position.set(151.05, biccY + 0.55, 22.0);
   grp.add(fountainRim, fountainWater);
+  obstacleColliders.push({ x: 151.05, z: 22.0, r: 12.5, kind: "fountain" });
 
   // 5. NEA Underground Feeder Pillars on Avenue + Side-Street Utility Poles & Sagging Cables
   for (const fx of [-90, -25, 35, 95]) {
+    if (isRoadSurf(fx, 11.5)) continue;
     const feeder = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.5, 0.7), new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.5 }));
-    feeder.position.set(fx, terrainSampler(fx, 11.5) + 0.75, 11.5);
+    feeder.position.set(fx, surfY(fx, 11.5) + 0.75, 11.5);
     grp.add(feeder);
+    obstacleColliders.push({ x: fx, z: 11.5, w: 0.9, d: 0.7, rot: 0, kind: "feeder" });
   }
   for (const sideX of [-18, 22]) {
     const poleCoords = [];
     for (let pz = -80; pz <= 80; pz += 32) {
-      if (Math.abs(pz) < 18) continue;
-      const py = terrainSampler(sideX, pz);
+      if (Math.abs(pz) < 18 || isRoadSurf(sideX, pz)) continue;
+      const py = surfY(sideX, pz);
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 8.8, 6), concreteMat);
       pole.position.set(sideX, py + 4.4, pz);
       pole.castShadow = true;
       grp.add(pole);
       poleCoords.push(new THREE.Vector3(sideX, py + 8.3, pz));
+      const pid = `sh_pole_${knockableProps.length}`;
+      knockableProps.push({ id: pid, mesh: pole, origX: sideX, origY: py + 4.4, origZ: pz, origYaw: 0, baseOffsetY: 4.4, x: sideX, y: py + 4.4, z: pz, vx: 0, vy: 0, vz: 0, avx: 0, avz: 0, knocked: false, timer: 0, kind: "pole" });
+      obstacleColliders.push({ x: sideX, z: pz, r: 0.25, kind: "pole", knockableId: pid });
     }
     for (let i = 0; i < poleCoords.length - 1; i++) {
       if (Math.abs(poleCoords[i].z - poleCoords[i + 1].z) > 40) continue;
@@ -260,59 +276,67 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
     }
   }
 
-  // 6. Multi-Branch Leafy Kathmandu Showcase Trees + Roadside Kiosks & CC0 Props + Pedestrians
-  const cc0Tree = assetLib?.models?.island_tree_01;
+  // 6. Multi-Branch Leafy Kathmandu Showcase Trees + Roadside Kiosks & Props + Pedestrians
   const barkMat = new THREE.MeshStandardMaterial({ color: 0x4f3a2b, roughness: 0.95 });
   for (const [tx, tz] of [[-110, -13], [-75, 13], [-18, -14], [18, 14], [75, -13], [115, 13]]) {
-    const ty = terrainSampler(tx, tz);
-    if (cc0Tree) {
-      const tClone = cc0Tree.clone();
-      tClone.position.set(tx, ty + 0.1, tz);
-      tClone.scale.setScalar(0.85);
-      grp.add(tClone);
-    } else {
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.34, 4.0, 7), barkMat);
-      trunk.position.set(tx, ty + 2.0, tz);
-      trunk.castShadow = true;
-      grp.add(trunk);
-      for (let ang = 0; ang < 3; ang++) {
-        const card = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.6), leafMat);
-        card.position.set(tx, ty + 4.9, tz);
-        card.rotation.y = (ang * Math.PI) / 3;
-        card.castShadow = true;
-        grp.add(card);
-      }
+    if (isRoadSurf(tx, tz)) continue;
+    const ty = surfY(tx, tz);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.34, 4.0, 7), barkMat);
+    trunk.position.set(tx, ty + 2.0, tz);
+    trunk.castShadow = true;
+    grp.add(trunk);
+    obstacleColliders.push({ x: tx, z: tz, r: 0.36, kind: "tree" });
+    for (let ang = 0; ang < 3; ang++) {
+      const card = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.6), leafMat);
+      card.position.set(tx, ty + 4.9, tz);
+      card.rotation.y = (ang * Math.PI) / 3;
+      card.castShadow = true;
+      grp.add(card);
     }
   }
 
-  // Authentic Nepali Roadside Shops / Stalls + CC0 Crates, Trash Bins & Benches
+  // Authentic Nepali Roadside Shops / Stalls + Crates, Trash Bins & CC0 Benches
   const stallSrc = assetLib?.models?.ktm_roadside_stall;
-  const crateSrc = assetLib?.models?.plastic_crate_01;
-  const binSrc = assetLib?.models?.metal_trash_can;
+  const crateSrc = assetLib?.models?.ktm_market_crate;
+  const binSrc = assetLib?.models?.ktm_trash_bin;
   const benchSrc = assetLib?.models?.painted_wooden_bench;
   for (const [sx, sz, yaw] of [[-95, -12.6, 0], [-62, 12.6, Math.PI], [34, -12.6, 0], [82, 12.6, Math.PI]]) {
-    const sy = terrainSampler(sx, sz) + 0.56;
+    if (isRoadSurf(sx, sz)) continue;
+    const sy = surfY(sx, sz);
     if (stallSrc) {
       const st = stallSrc.clone();
       st.position.set(sx, sy, sz);
       st.rotation.y = yaw;
       grp.add(st);
+      obstacleColliders.push({ x: sx, z: sz, w: 3.2, d: 2.0, rot: yaw, kind: "stall" });
     }
     if (crateSrc) {
+      const cy = surfY(sx + 2.4, sz);
       const cr = crateSrc.clone();
-      cr.position.set(sx + 2.4, sy, sz);
+      cr.position.set(sx + 2.4, cy, sz);
       grp.add(cr);
+      const kid = `crate_${knockableProps.length}`;
+      knockableProps.push({ id: kid, mesh: cr, origX: sx + 2.4, origY: cy, origZ: sz, origYaw: 0, x: sx + 2.4, y: cy, z: sz, vx: 0, vy: 0, vz: 0, avx: 0, avz: 0, knocked: false, timer: 0, kind: "prop" });
+      obstacleColliders.push({ x: sx + 2.4, z: sz, r: 0.55, kind: "prop", knockableId: kid });
     }
     if (binSrc) {
+      const by = surfY(sx - 2.4, sz);
       const bn = binSrc.clone();
-      bn.position.set(sx - 2.4, sy, sz);
+      bn.position.set(sx - 2.4, by, sz);
       grp.add(bn);
+      const bid = `bin_${knockableProps.length}`;
+      knockableProps.push({ id: bid, mesh: bn, origX: sx - 2.4, origY: by, origZ: sz, origYaw: 0, x: sx - 2.4, y: by, z: sz, vx: 0, vy: 0, vz: 0, avx: 0, avz: 0, knocked: false, timer: 0, kind: "pole" });
+      obstacleColliders.push({ x: sx - 2.4, z: sz, r: 0.38, kind: "pole", knockableId: bid });
     }
     if (benchSrc) {
+      const bcy = surfY(sx + 5.2, sz);
       const bc = benchSrc.clone();
-      bc.position.set(sx + 5.2, sy, sz);
+      bc.position.set(sx + 5.2, bcy, sz);
       bc.rotation.y = yaw;
       grp.add(bc);
+      const beid = `bench_${knockableProps.length}`;
+      knockableProps.push({ id: beid, mesh: bc, origX: sx + 5.2, origY: bcy, origZ: sz, origYaw: yaw, x: sx + 5.2, y: bcy, z: sz, vx: 0, vy: 0, vz: 0, avx: 0, avz: 0, knocked: false, timer: 0, kind: "prop" });
+      obstacleColliders.push({ x: sx + 5.2, z: sz, w: 1.8, d: 0.7, rot: yaw, kind: "prop", knockableId: beid });
     }
   }
 
@@ -331,11 +355,11 @@ export function buildNewBaneshworShowcase(scene, buildings, terrainSampler, facT
 
     const sideZ = i % 2 === 0 ? -10.5 : 10.5;
     const startX = -115 + i * 14;
-    pGrp.position.set(startX, terrainSampler(startX, sideZ) + 0.45, sideZ);
+    pGrp.position.set(startX, surfY(startX, sideZ), sideZ);
     grp.add(pGrp);
     pedestrians.push({ grp: pGrp, legL, legR, x: startX, z: sideZ, dir: i % 3 === 0 ? -1 : 1, speed: 1.2 + (i % 4) * 0.25 });
   }
 
   scene.add(grp);
-  return { grp, pedestrians, handledIndices };
+  return { grp, pedestrians, handledIndices, obstacleColliders, knockableProps };
 }

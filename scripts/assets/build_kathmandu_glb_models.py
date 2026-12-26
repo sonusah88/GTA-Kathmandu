@@ -339,6 +339,8 @@ def build_scorpio_classic_glb():
         make_box(0, 0.46, -2.18, 1.84, 0.28, 0.22),  # Rear bumper
         make_box(0, 0.38, 0.0, 1.82, 0.10, 2.10),    # Rocker steps
         make_box(0, 0.91, 2.17, 1.06, 0.32, 0.08),   # Grille surround
+        make_box(0, 1.48, -2.185, 1.32, 0.56, 0.03), # Rear tailgate window bezel
+        make_box(0.08, 1.24, -2.20, 0.36, 0.03, 0.03), # Rear wiper blade
     ]
     # Wheel arch flares + black wheel wells
     for sx in [-0.84, 0.84]:
@@ -346,18 +348,21 @@ def build_scorpio_classic_glb():
             trim_parts.append(make_cylinder(sx * 0.90, 0.45, wz, 0.44, 0.44, 0.30, 14, "x"))
             trim_parts.append(make_box(sx * 1.04, 0.80, wz, 0.10, 0.14, 0.82))
 
-    chrome_parts = [make_box(0, 0.36, 2.27, 0.96, 0.16, 0.10), make_box(0, 1.00, -2.20, 1.08, 0.07, 0.06)]
+    chrome_parts = [make_box(0, 0.36, 2.27, 0.96, 0.16, 0.10), make_box(0, 1.03, -2.20, 1.08, 0.08, 0.06)]
     for s in range(-3, 4):
         chrome_parts.append(make_box(s * 0.135, 0.91, 2.20, 0.045, 0.26, 0.08))
     for sx in [-0.74, 0.74]:
         chrome_parts.append(make_box(sx, 1.94, -0.55, 0.05, 0.07, 2.30))  # Roof rails
 
-    # Flush angled windshields & recessed side windows
+    # Flush angled windshields, recessed side windows, and rear tailgate window
     glass_parts = []
     f_w = np.array([[-0.72, 1.24, 0.85], [0.72, 1.24, 0.85], [0.69, 1.84, 0.37], [-0.69, 1.84, 0.37]], np.float32)
     f_i = np.array([0, 1, 2, 0, 2, 3], np.uint32)
     f_uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], np.float32)
     glass_parts.append((f_w, f_i, f_uv))
+    # Rear tailgate glass facing -Z (double-sided order + crisp black frame)
+    r_w = np.array([[0.61, 1.24, -2.195], [-0.61, 1.24, -2.195], [-0.58, 1.72, -2.195], [0.58, 1.72, -2.195]], np.float32)
+    glass_parts.append((r_w, f_i, f_uv))
     for sx, flip in [(-0.84, False), (0.84, True)]:
         sg = np.array([[sx, 1.22, -1.85], [sx, 1.22, 0.72], [sx * 0.90, 1.82, 0.32], [sx * 0.89, 1.78, -1.92]], np.float32)
         si = np.array([0, 1, 2, 0, 2, 3] if flip else [0, 2, 1, 0, 3, 2], np.uint32)
@@ -375,13 +380,13 @@ def build_scorpio_classic_glb():
         (*combine_parts(brake_parts), m_brake, False),
     ])
 
-    # 4 independent wheel nodes at exact Scorpio wheelbase 2.68m / track 1.56m
-    for wname, wx, wz in [("Wheel_FL", 0.78, 1.34), ("Wheel_FR", -0.78, 1.34), ("Wheel_RL", 0.78, -1.34), ("Wheel_RR", -0.78, -1.34)]:
-        tire = make_cylinder(0, 0, 0, 0.37, 0.37, 0.24, 24, "x")
-        rim = make_cylinder(0, 0, 0, 0.23, 0.23, 0.25, 16, "x")
-        spokes = [make_box(0, 0, 0, 0.26, 0.42, 0.055)]
+    # 4 independent wheel nodes at Scorpio wheelbase 2.68m / outer stance track 1.66m
+    for wname, wx, wz in [("Wheel_FL", 0.83, 1.34), ("Wheel_FR", -0.83, 1.34), ("Wheel_RL", 0.83, -1.34), ("Wheel_RR", -0.83, -1.34)]:
+        tire = make_cylinder(0, 0, 0, 0.38, 0.38, 0.25, 24, "x")
+        rim = make_cylinder(0, 0, 0, 0.23, 0.23, 0.26, 16, "x")
+        spokes = [make_box(0, 0, 0, 0.27, 0.42, 0.055)]
         b.add_node_primitives(wname, [(*tire, m_tire, True), (*rim, m_alloy, True), (*combine_parts(spokes), m_trim, False)],
-                              translation=(wx, 0.37, wz))
+                              translation=(wx, 0.38, wz))
 
     b.export(OUT_DIR / "scorpio_classic.glb")
 
@@ -676,6 +681,32 @@ def build_roadside_stall_glb():
     b.export(OUT_DIR / "ktm_roadside_stall.glb")
 
 
+def build_street_props_glb():
+    # Lightweight Kathmandu Jersey Barrier (2m)
+    b1 = GlbBuilder()
+    m_conc = b1.add_material("Barrier_Concrete", (0.72, 0.71, 0.67, 1.0), metallic=0.05, roughness=0.88)
+    m_stripe = b1.add_material("Barrier_Yellow", (0.85, 0.66, 0.22, 1.0), metallic=0.05, roughness=0.72)
+    b1.add_node_primitives("KtmConcreteBarrier", [
+        (*combine_parts([make_box(0, 0.22, 0, 2.0, 0.44, 0.56), make_box(0, 0.62, 0, 1.96, 0.36, 0.28)]), m_conc, False),
+        (*make_box(0, 0.84, 0, 1.98, 0.08, 0.30), m_stripe, False),
+    ])
+    b1.export(OUT_DIR / "ktm_barrier.glb")
+
+    # Roadside Municipal Trash Bin
+    b2 = GlbBuilder()
+    m_bin = b2.add_material("Bin_GreenMetal", (0.14, 0.46, 0.26, 1.0), metallic=0.65, roughness=0.42)
+    b2.add_node_primitives("KtmTrashBin", [
+        (*combine_parts([make_cylinder(0, 0.45, 0, 0.24, 0.20, 0.90, 10, "y"), make_box(0, 0.95, 0, 0.48, 0.08, 0.48)]), m_bin, True),
+    ])
+    b2.export(OUT_DIR / "ktm_trash_bin.glb")
+
+    # Market Crate
+    b3 = GlbBuilder()
+    m_cr = b3.add_material("Crate_Blue", (0.16, 0.38, 0.72, 1.0), metallic=0.08, roughness=0.58)
+    b3.add_node_primitives("KtmMarketCrate", [(*make_box(0, 0.18, 0, 0.56, 0.36, 0.38), m_cr, False)])
+    b3.export(OUT_DIR / "ktm_market_crate.glb")
+
+
 def main():
     builders = [
         ("scorpio_classic.glb", build_scorpio_classic_glb),
@@ -692,6 +723,9 @@ def main():
         fn()
         sz = (OUT_DIR / name).stat().st_size
         print(f"[GLB OK] {name} ({sz / 1024:.1f} KiB)")
+    build_street_props_glb()
+    for name in ["ktm_barrier.glb", "ktm_trash_bin.glb", "ktm_market_crate.glb"]:
+        print(f"[GLB OK] {name} ({(OUT_DIR / name).stat().st_size / 1024:.1f} KiB)")
 
 
 if __name__ == "__main__":

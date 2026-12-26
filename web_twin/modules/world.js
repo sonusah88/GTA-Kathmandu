@@ -10,11 +10,12 @@ import {
 } from "./textures.js";
 import { buildNewBaneshworShowcase } from "./baneshwor_showcase.js";
 import { buildRoadAndCurbSystem } from "./roads_and_curbs.js";
-import { createParallaxFacadeMaterial, registerMaterialWithCSMAndShader } from "./pbr_shaders.js";
+import { createParallaxFacadeMaterial, registerMaterialWithCSMAndShader, sanitizeSkyMaterial } from "./pbr_shaders.js";
 
 export function buildSkyAndValleyRim(scene) {
   const sky = new Sky();
   sky.scale.setScalar(45000);
+  sanitizeSkyMaterial(sky, 2.2);
   scene.add(sky);
 
   // Outer 26 km x 26 km Kathmandu Valley Rim & Himalayan northern silhouettes (eliminates black horizon edge!)
@@ -110,19 +111,28 @@ export function buildDetailedTerrain(scene, t, csm = null) {
   };
 }
 
-export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null, assetLib = null) {
-  const { roadMats, curbInst } = buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm, assetLib);
+export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null, assetLib = null, surfaceSys = null) {
+  const { roadMats, curbInst, barrierColliders, medianColliders, knockableProps } = buildRoadAndCurbSystem(
+    scene,
+    surfaceSys,
+    sharedUniforms,
+    csm,
+    assetLib
+  );
+  const obstacleColliders = [...barrierColliders, ...medianColliders];
+  const allKnockables = [...knockableProps];
 
   // Rivers & Waterbodies (natural silty Himalayan tone + animated ripples)
   const riverNormal = createRiverNormalTexture();
   const riverMat = new THREE.MeshPhysicalMaterial({
-    color: 0x3d4d42,
-    roughness: 0.24,
-    metalness: 0.18,
+    color: 0x2c3b36,
+    roughness: 0.22,
+    metalness: 0.15,
     normalMap: riverNormal,
-    normalScale: new THREE.Vector2(0.45, 0.45),
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.25,
+    normalScale: new THREE.Vector2(0.42, 0.42),
+    clearcoat: 0.15,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 0.50,
     side: THREE.DoubleSide,
   });
   const waterPolyGeos = [];
@@ -194,91 +204,155 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     }
   }
 
-  // 300 m New Baneshwor Street Architectural Showcase + Remaining Instanced City Fabric
+  // 300 m New Baneshwor Street Architectural Showcase + 4x4 Frustum-Culled Instanced City Tiles
   const facTex = createKathmanduFacadeTextures();
-  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm, assetLib);
+  const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm, assetLib, surfaceSys);
+  obstacleColliders.push(...showcase.obstacleColliders);
+  allKnockables.push(...showcase.knockableProps);
   const bldgMat = createParallaxFacadeMaterial(facTex, sharedUniforms, csm);
   const bldgGeo = new THREE.BoxGeometry(1, 1, 1);
-  const bldgInst = new THREE.InstancedMesh(bldgGeo, bldgMat, buildings.length);
-  bldgInst.castShadow = true;
-  bldgInst.receiveShadow = true;
 
-  // Lightweight cylindrical Hilltake rooftop water tanks (every 3rd non-showcase building)
-  const tankCount = Math.floor(buildings.length / 3);
-  const tankGeo = new THREE.CylinderGeometry(0.62, 0.62, 1.3, 8);
+  const tankGeo = new THREE.CylinderGeometry(0.62, 0.62, 1.3, 6);
   const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 });
   registerMaterialWithCSMAndShader(tankMat, csm, "ktm_tanks");
-  const tankInst = new THREE.InstancedMesh(tankGeo, tankMat, tankCount);
-  tankInst.visible = true;
 
   const palette = [0xebd8be, 0xd8a888, 0xc9d7e3, 0xe8e2d5, 0xc47760, 0xbbc4cf];
   const ranaPalette = [0xf4efe4, 0xebe3d3, 0xf7f3ea];
   const brickPalette = [0xb65c42, 0xc97b58, 0xe3d5c0, 0x9f4b36];
   const tankCols = [0x141619, 0x1e4d8c];
+
+  // Partition 68,674 buildings into 4x4 spatial World Partition tiles for GPU frustum culling
+  const bBins = Array.from({ length: 16 }, () => []);
+  for (let i = 0; i < buildings.length; i++) {
+    if (showcase.handledIndices.has(i)) continue;
+    const [x, , z] = buildings[i];
+    const gx = Math.max(0, Math.min(3, Math.floor(((x + 3000) / 6000) * 4)));
+    const gz = Math.max(0, Math.min(3, Math.floor(((z + 2500) / 5000) * 4)));
+    bBins[gz * 4 + gx].push(i);
+  }
+
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
-  let tIdx = 0;
+  const bldgTiles = [];
+  const tankTiles = [];
 
-  for (let i = 0; i < buildings.length; i++) {
-    const [x, y, z, w, h, d, rot, pIdx] = buildings[i];
-    if (showcase.handledIndices.has(i)) {
-      dummy.position.set(0, -500, 0);
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.set(0, 0, 0);
+  for (const bin of bBins) {
+    if (!bin.length) continue;
+    const bTile = new THREE.InstancedMesh(bldgGeo, bldgMat, bin.length);
+    bTile.castShadow = true;
+    bTile.receiveShadow = true;
+    const tCount = Math.floor(bin.length / 3);
+    const tTile = tCount > 0 ? new THREE.InstancedMesh(tankGeo, tankMat, tCount) : null;
+    let tIdx = 0;
+
+    for (let k = 0; k < bin.length; k++) {
+      const idx = bin[k];
+      const [x, y, z, w, h, d, rot, pIdx] = buildings[idx];
+      dummy.position.set(x, y + h * 0.5, z);
+      dummy.rotation.set(0, rot, 0);
+      dummy.scale.set(w, h, d);
       dummy.updateMatrix();
-      bldgInst.setMatrixAt(i, dummy.matrix);
-      continue;
-    }
-    dummy.position.set(x, y + h * 0.5, z);
-    dummy.rotation.set(0, rot, 0);
-    dummy.scale.set(w, h, d);
-    dummy.updateMatrix();
-    bldgInst.setMatrixAt(i, dummy.matrix);
+      bTile.setMatrixAt(k, dummy.matrix);
 
-    if (x < -850 && x > -1500 && z < -200 && z > -980) {
-      col.setHex(ranaPalette[i % ranaPalette.length]);
-    } else if (x > 250 && z < -1100) {
-      col.setHex(brickPalette[i % brickPalette.length]);
-    } else {
-      col.setHex(palette[pIdx]);
-    }
-    bldgInst.setColorAt(i, col);
+      if (x < -850 && x > -1500 && z < -200 && z > -980) {
+        col.setHex(ranaPalette[idx % ranaPalette.length]);
+      } else if (x > 250 && z < -1100) {
+        col.setHex(brickPalette[idx % brickPalette.length]);
+      } else {
+        col.setHex(palette[pIdx]);
+      }
+      bTile.setColorAt(k, col);
 
-    if (i % 3 === 0 && tIdx < tankCount) {
-      dummy.position.set(x, y + h + 0.65, z);
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      tankInst.setMatrixAt(tIdx, dummy.matrix);
-      col.setHex(tankCols[tIdx % 2]);
-      tankInst.setColorAt(tIdx, col);
-      tIdx++;
+      if (tTile && k % 3 === 0 && tIdx < tCount) {
+        dummy.position.set(x, y + h + 0.65, z);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        tTile.setMatrixAt(tIdx, dummy.matrix);
+        col.setHex(tankCols[tIdx % 2]);
+        tTile.setColorAt(tIdx, col);
+        tIdx++;
+      }
+    }
+    bTile.instanceMatrix.needsUpdate = true;
+    if (bTile.instanceColor) bTile.instanceColor.needsUpdate = true;
+    bTile.computeBoundingSphere();
+    scene.add(bTile);
+    bldgTiles.push(bTile);
+
+    if (tTile) {
+      tTile.instanceMatrix.needsUpdate = true;
+      if (tTile.instanceColor) tTile.instanceColor.needsUpdate = true;
+      tTile.computeBoundingSphere();
+      scene.add(tTile);
+      tankTiles.push(tTile);
     }
   }
-  bldgInst.instanceMatrix.needsUpdate = true;
-  if (bldgInst.instanceColor) bldgInst.instanceColor.needsUpdate = true;
-  bldgInst.computeBoundingSphere();
-  tankInst.instanceMatrix.needsUpdate = true;
-  if (tankInst.instanceColor) tankInst.instanceColor.needsUpdate = true;
-  tankInst.computeBoundingSphere();
-  scene.add(bldgInst, tankInst);
 
-  // Vegetation (1,200 lightweight Kathmandu Trees along parks, riverbanks & arterial avenues)
+  const bldgInst = {
+    get castShadow() { return bldgTiles[0]?.castShadow ?? true; },
+    set castShadow(v) { for (const t of bldgTiles) t.castShadow = v; },
+  };
+  const tankInst = {
+    get visible() { return tankTiles[0]?.visible ?? true; },
+    set visible(v) { for (const t of tankTiles) t.visible = v; },
+  };
+
+  // Vegetation (Kathmandu Trees kept strictly clear of roads, carriageways & chowk aprons)
+  const ROAD_CELL = 24;
+  const roadSpatialMap = new Map();
+  for (const r of worldData.roads) {
+    const isMaj = r.hw.includes("trunk") || r.hw.includes("primary") || r.hw.includes("secondary");
+    const minDist = isMaj ? 12.2 : 6.8;
+    for (let k = 0; k < r.pts.length; k++) {
+      const [rx, , rz] = r.pts[k];
+      const key = `${Math.floor(rx / ROAD_CELL)}_${Math.floor(rz / ROAD_CELL)}`;
+      let arr = roadSpatialMap.get(key);
+      if (!arr) { arr = []; roadSpatialMap.set(key, arr); }
+      arr.push([rx, rz, minDist]);
+    }
+  }
+  const isClearOfRoadsAndChowks = (tx, tz) => {
+    for (const lm of worldData.landmarks) {
+      const dx = tx - lm.ue5_cm.x * 0.01;
+      const dz = tz - lm.ue5_cm.y * 0.01;
+      if (dx * dx + dz * dz < 22 * 22) return false;
+    }
+    const cx = Math.floor(tx / ROAD_CELL);
+    const cz = Math.floor(tz / ROAD_CELL);
+    for (let gx = cx - 1; gx <= cx + 1; gx++) {
+      for (let gz = cz - 1; gz <= cz + 1; gz++) {
+        const arr = roadSpatialMap.get(`${gx}_${gz}`);
+        if (!arr) continue;
+        for (const [rx, rz, md] of arr) {
+          const dx = tx - rx, dz = tz - rz;
+          if (dx * dx + dz * dz < md * md) return false;
+        }
+      }
+    }
+    return true;
+  };
+
   const treePositions = [];
   for (const p of worldData.parks) {
     if (p.aero || p.pts.length < 3) continue;
     for (let k = 0; k < p.pts.length; k += 3) {
       const [px, , pz] = p.pts[k];
-      treePositions.push([px, terrainSampler(px, pz), pz]);
+      if (isClearOfRoadsAndChowks(px, pz)) treePositions.push([px, terrainSampler(px, pz), pz]);
     }
   }
   for (let i = 0; i < worldData.roads.length && treePositions.length < 1200; i += 5) {
     const r = worldData.roads[i];
     if (!(r.hw.includes("trunk") || r.hw.includes("primary") || r.hw.includes("secondary"))) continue;
-    for (let j = 0; j < r.pts.length; j += 3) {
+    for (let j = 0; j < r.pts.length - 1; j += 3) {
       const [rx, , rz] = r.pts[j];
-      const ox = rx + ((i + j) % 2 === 0 ? 9.5 : -9.5);
-      treePositions.push([ox, terrainSampler(ox, rz), rz]);
+      const [nxp, , nzp] = r.pts[j + 1];
+      const dx = nxp - rx, dz = nzp - rz;
+      const segLen = Math.hypot(dx, dz) || 1;
+      const side = (i + j) % 2 === 0 ? 1 : -1;
+      const ox = rx + (-dz / segLen) * 14.0 * side;
+      const oz = rz + (dx / segLen) * 14.0 * side;
+      if (isClearOfRoadsAndChowks(ox, oz)) treePositions.push([ox, terrainSampler(ox, oz), oz]);
     }
   }
   const treeCount = treePositions.length;
@@ -330,14 +404,28 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   crownInst.computeBoundingSphere();
   scene.add(trunkInst, crownInst);
 
-  // Streetlights along main arterials (glow at night)
+  // Register tree trunk colliders (skip inside showcase where showcase already registers)
+  for (let i = 0; i < treeCount; i++) {
+    const [tx, , tz] = treePositions[i];
+    obstacleColliders.push({ x: tx, z: tz, r: 0.34, kind: "tree" });
+  }
+
+  // Streetlights along main arterials (placed cleanly outside carriageway width via normal offset)
   const lightPositions = [];
   for (let i = 0; i < worldData.roads.length && lightPositions.length < 900; i++) {
     const r = worldData.roads[i];
     if (!(r.hw.includes("trunk") || r.hw.includes("primary"))) continue;
-    for (let j = 0; j < r.pts.length; j += 3) {
+    for (let j = 0; j < r.pts.length - 1; j += 3) {
       const [lx, , lz] = r.pts[j];
-      lightPositions.push([lx + 8.0, terrainSampler(lx + 8.0, lz), lz]);
+      const [nxp, , nzp] = r.pts[j + 1];
+      const dx = nxp - lx, dz = nzp - lz;
+      const segLen = Math.hypot(dx, dz) || 1;
+      const ox = lx + (-dz / segLen) * 9.8;
+      const oz = lz + (dx / segLen) * 9.8;
+      if (!isClearOfRoadsAndChowks(ox, oz)) continue;
+      const oy = surfaceSys ? surfaceSys.sampleSurface(ox, oz).y : terrainSampler(ox, oz);
+      lightPositions.push([ox, oy, oz]);
+      obstacleColliders.push({ x: ox, z: oz, r: 0.22, kind: "pole" });
     }
   }
   const poleInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.10, 0.14, 7.5, 6), new THREE.MeshStandardMaterial({ color: 0x6b7280, metalness: 0.7, roughness: 0.4 }), lightPositions.length);
@@ -371,6 +459,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   mandala.position.set(mPos[0], mPos[1] + 0.4, mPos[2]);
   mandala.receiveShadow = true;
   scene.add(mandala);
+  obstacleColliders.push({ x: mPos[0], z: mPos[2], r: 17.8, kind: "landmark" });
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 22, 12), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.25 }));
   mast.position.set(mPos[0], mPos[1] + 11, mPos[2]);
   mast.castShadow = true;
@@ -398,6 +487,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   biccBase.castShadow = true;
   biccBase.receiveShadow = true;
   scene.add(biccBase);
+  obstacleColliders.push({ x: bPos[0], z: bPos[2], w: 74, d: 56, rot: 0, kind: "landmark" });
   const biccClassicRoof = new THREE.Mesh(new THREE.CylinderGeometry(18, 25, 9, 24), new THREE.MeshStandardMaterial({ color: 0xb9543d, roughness: 0.6 }));
   biccClassicRoof.position.set(bPos[0], bPos[1] + 20.5, bPos[2]);
   biccClassicRoof.castShadow = true;
@@ -430,11 +520,13 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   raniTemple.position.set(rpPos[0], rpPos[1] + 4.5, rpPos[2]);
   raniTemple.castShadow = true;
   scene.add(raniTemple);
+  obstacleColliders.push({ x: rpPos[0], z: rpPos[2], w: 12, d: 12, rot: 0, kind: "landmark" });
   const ghPos = [-1855.8, terrainSampler(-1855.8, -1927.9), -1927.9];
   const ghTower = new THREE.Mesh(new THREE.BoxGeometry(6, 15, 6), new THREE.MeshStandardMaterial({ color: 0xf0ebe1, roughness: 0.7 }));
   ghTower.position.set(ghPos[0], ghPos[1] + 7.5, ghPos[2]);
   ghTower.castShadow = true;
   scene.add(ghTower);
+  obstacleColliders.push({ x: ghPos[0], z: ghPos[2], w: 6, d: 6, rot: 0, kind: "landmark" });
 
   // Pashupatinath 23.7m 2-Tier Gilded Pagoda (Lofted GLB when available)
   const pPos = [1230.55, terrainSampler(1230.55, -2239.71), -2239.71];
@@ -506,6 +598,8 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     aiAircraft,
     riverNormal,
     showcase,
+    obstacleColliders,
+    knockableProps: allKnockables,
     getFlag: () => ({ flagMesh, flagBasePos }),
   };
 }

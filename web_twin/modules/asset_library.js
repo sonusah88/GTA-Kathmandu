@@ -97,13 +97,12 @@ export async function loadKathmanduAssetLibrary(csm = null, maxAniso = 16) {
     "bijulibazar_arch",
     "pashupatinath_pagoda",
     "ktm_roadside_stall",
+    "ktm_barrier",
+    "ktm_trash_bin",
+    "ktm_market_crate",
   ];
   const cc0Models = [
-    "concrete_road_barrier",
-    "metal_trash_can",
-    "plastic_crate_01",
     "painted_wooden_bench",
-    "island_tree_01",
   ];
 
   const pbr = {};

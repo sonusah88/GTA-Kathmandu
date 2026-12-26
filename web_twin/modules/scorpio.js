@@ -17,10 +17,10 @@ export const VEHICLE_SPECS = [
     maxKmh: 165,
     massKg: 1860,
     wheelbase: 2.68,
-    track: 1.56,
-    wheelRadius: 0.37,
+    track: 1.66,
+    wheelRadius: 0.38,
     clearance: 0.21,
-    bodyColor: 0xdcdede, // Capped off-white Pearl Scorpio Classic (preserves panel contours under sun)
+    bodyColor: 0xcfd4d8, // Realistic non-blown-out Pearl Scorpio Classic
     seatX: -0.42, // In local +Z forward, -X is RIGHT-hand side when facing +Z! Wait: check Three.js cross(up(0,1,0), fwd(0,0,1)) = (+1, 0, 0) = LEFT! So RIGHT is -X!
     wheels: 4,
     peakTorqueNm: 300,
@@ -36,7 +36,7 @@ export const VEHICLE_SPECS = [
     maxKmh: 175,
     massKg: 1950,
     wheelbase: 2.75,
-    track: 1.64,
+    track: 1.68,
     wheelRadius: 0.38,
     clearance: 0.20,
     bodyColor: 0x1c354f, // Deep Forest/Napoli Blue
@@ -180,34 +180,34 @@ export function buildVehicleRig(spec, assetLib = null) {
     new THREE.MeshBasicMaterial({
       map: getContactShadowTex(),
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.80,
       depthWrite: false,
       polygonOffset: true,
       polygonOffsetFactor: -1,
     })
   );
   contactShadow.rotation.x = -Math.PI / 2;
-  contactShadow.position.y = 0.04;
+  contactShadow.position.y = 0.03;
   root.add(contactShadow);
 
   const paintMat = new THREE.MeshPhysicalMaterial({
     color: spec.bodyColor,
-    roughness: 0.24,
-    metalness: 0.22,
-    clearcoat: 0.95,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 1.0,
+    roughness: 0.28,
+    metalness: 0.12,
+    clearcoat: 0.70,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 0.60,
   });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1a1e24, roughness: 0.78, metalness: 0.14 });
   const wheelWellMat = new THREE.MeshStandardMaterial({ color: 0x0b0d10, roughness: 0.95 });
-  const chromeMat = new THREE.MeshPhysicalMaterial({ color: 0xe8edf3, roughness: 0.12, metalness: 0.94, clearcoat: 0.5, envMapIntensity: 1.6 });
+  const chromeMat = new THREE.MeshPhysicalMaterial({ color: 0xcfd5dc, roughness: 0.18, metalness: 0.88, clearcoat: 0.4, envMapIntensity: 0.75 });
   const glassMat = new THREE.MeshPhysicalMaterial({
     color: 0x101d28,
-    roughness: 0.05,
+    roughness: 0.06,
     metalness: 0.1,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.04,
-    envMapIntensity: 1.85,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 0.85,
     transparent: true,
     opacity: 0.58,
   });
@@ -216,10 +216,10 @@ export function buildVehicleRig(spec, assetLib = null) {
 
   let driverDoor = null;
   let steeringWheel = null;
-  let brakeMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, emissive: 0xff1e1e, emissiveIntensity: 1.45, roughness: 0.2 });
-  const amberMat = new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.25 });
+  let brakeMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, emissive: 0xff1e1e, emissiveIntensity: 0.35, roughness: 0.2 });
+  const amberMat = new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xf59e0b, emissiveIntensity: 0.15, roughness: 0.25 });
   const reverseMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0xffffff, emissiveIntensity: 0.0 });
-  const headGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xfff1c9, emissiveIntensity: 0.6 });
+  const headGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xfff1c9, emissiveIntensity: 0.0 });
 
   let mountedGlbWheels = null;
 
@@ -446,22 +446,21 @@ export function buildVehicleRig(spec, assetLib = null) {
     return { pivot, spinGrp, wx, wz, isSteer, baseY: spec.wheelRadius };
   });
 
-  return { root, chassis, wheels, steeringWheel, driverDoor, headLight, brakeMat, reverseMat, headGlowMat, spec };
+  return { root, chassis, wheels, contactShadow, steeringWheel, driverDoor, headLight, brakeMat, reverseMat, headGlowMat, spec };
 }
 
 /**
- * Upgraded Kathmandu AI traffic mesh (clones lofted original GLB fleet when loaded,
- * falling back cleanly to clearcoat boxes + wheels + contact shadows).
+ * Upgraded Kathmandu AI traffic mesh anchored strictly at Y=0.0 tire ground plane.
  */
 export function buildTrafficVehicleMesh(idx, assetLib = null) {
   const grp = new THREE.Group();
   const kind = idx % 5; // 0=Sajha Bus, 1=White Taxi, 2=Safa Tempo, 3=Nepal Yatayat, 4=Motorcycle/Scooter
   const specs = [
-    { key: "sajha_ev_bus", w: 2.38, h: 2.75, l: 8.6, col: 0x1b7a43 },
-    { key: "white_taxi", w: 1.56, h: 1.44, l: 3.65, col: 0xdcdede },
-    { key: "safa_tempo", w: 1.42, h: 1.72, l: 2.95, col: 0x2e8b57 },
-    { key: "nepal_yatayat_bus", w: 2.18, h: 2.55, l: 7.4, col: 0x1e40af },
-    { key: "commuter_bike", w: 0.65, h: 1.05, l: 1.95, col: 0xb91c1c },
+    { key: "sajha_ev_bus", w: 2.38, h: 2.75, l: 8.6, col: 0x1b7a43, mass: 11500 },
+    { key: "white_taxi", w: 1.56, h: 1.44, l: 3.65, col: 0xcfd4d8, mass: 960 },
+    { key: "safa_tempo", w: 1.42, h: 1.72, l: 2.95, col: 0x2e8b57, mass: 780 },
+    { key: "nepal_yatayat_bus", w: 2.18, h: 2.55, l: 7.4, col: 0x1e40af, mass: 8800 },
+    { key: "commuter_bike", w: 0.65, h: 1.05, l: 1.95, col: 0xb91c1c, mass: 185 },
   ];
   const s = specs[kind];
 
@@ -470,34 +469,35 @@ export function buildTrafficVehicleMesh(idx, assetLib = null) {
     new THREE.MeshBasicMaterial({ map: getContactShadowTex(), transparent: true, opacity: 0.72, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -0.82;
+  shadow.position.y = 0.03;
   grp.add(shadow);
 
   const glbSrc = assetLib?.models?.[s.key];
   if (glbSrc) {
     const clone = glbSrc.clone();
-    clone.position.y = -0.85; // Align GLB ground contact (y=0) to AI road offset (+0.85)
+    clone.position.y = 0.0; // GLB tire bottom already sits exactly at Y=0.000
     grp.add(clone);
+    grp.userData.collisionSpec = { w: s.w, l: s.l, mass: s.mass, kind: s.key };
     return grp;
   }
 
-  const paintMat = new THREE.MeshPhysicalMaterial({ color: s.col, roughness: 0.26, metalness: 0.22, clearcoat: 0.85, envMapIntensity: 0.95 });
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x122230, roughness: 0.06, metalness: 0.15, clearcoat: 1.0, envMapIntensity: 1.6 });
+  const paintMat = new THREE.MeshPhysicalMaterial({ color: s.col, roughness: 0.28, metalness: 0.12, clearcoat: 0.70, envMapIntensity: 0.60 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x122230, roughness: 0.06, metalness: 0.15, clearcoat: 0.9, envMapIntensity: 0.85 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x181b20, roughness: 0.85 });
-  const tailMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0xff1e1e, emissiveIntensity: 1.3 });
+  const tailMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0xff1e1e, emissiveIntensity: 0.45 });
 
   const body = new THREE.Mesh(new THREE.BoxGeometry(s.w, s.h * 0.56, s.l), paintMat);
-  body.position.y = s.h * 0.28 - 0.55;
+  body.position.y = s.h * 0.28 + 0.30;
   body.castShadow = true;
   grp.add(body);
 
   if (kind !== 4) {
     const cabin = new THREE.Mesh(new THREE.BoxGeometry(s.w * 0.92, s.h * 0.42, s.l * (kind === 1 ? 0.56 : 0.88)), glassMat);
-    cabin.position.set(0, s.h * 0.68 - 0.55, kind === 1 ? -0.25 : 0);
+    cabin.position.set(0, s.h * 0.68 + 0.30, kind === 1 ? -0.25 : 0);
     cabin.castShadow = true;
     grp.add(cabin);
     const roof = new THREE.Mesh(new THREE.BoxGeometry(s.w * 0.90, 0.08, s.l * (kind === 1 ? 0.54 : 0.86)), kind === 2 ? new THREE.MeshStandardMaterial({ color: 0xf4f6f8 }) : paintMat);
-    roof.position.set(0, s.h * 0.90 - 0.55, kind === 1 ? -0.25 : 0);
+    roof.position.set(0, s.h * 0.90 + 0.30, kind === 1 ? -0.25 : 0);
     grp.add(roof);
   }
 
@@ -505,15 +505,16 @@ export function buildTrafficVehicleMesh(idx, assetLib = null) {
     for (const wz of [-s.l * 0.34, s.l * 0.34]) {
       const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.20, 12), trimMat);
       wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(kind === 4 ? 0 : wx, -0.53, wz);
+      wheel.position.set(kind === 4 ? 0 : wx, 0.32, wz);
       grp.add(wheel);
     }
     if (kind !== 4) {
       const tl = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.06), tailMat);
-      tl.position.set(wx * 0.72, -0.22, -s.l * 0.505);
+      tl.position.set(wx * 0.72, 0.63, -s.l * 0.505);
       grp.add(tl);
     }
   }
+  grp.userData.collisionSpec = { w: s.w, l: s.l, mass: s.mass, kind: s.key };
   return grp;
 }
 

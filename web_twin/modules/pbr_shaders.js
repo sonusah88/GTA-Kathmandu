@@ -8,6 +8,46 @@ import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { GTAVColorGradeShader } from "../src/rendering/GTAVColorGradeShader.js";
 
+/**
+ * Sanitizes THREE.Sky against NaN/Inf/HalfFloatType overflow at the solar disc
+ * and caps maximum linear HDR radiance before rendering or baking into PMREM.
+ */
+export function sanitizeSkyMaterial(skyMesh, maxRadiance = 2.2) {
+  const mat = skyMesh?.material;
+  if (!mat || !mat.fragmentShader) return;
+  const maxR = maxRadiance.toFixed(2);
+  mat.fragmentShader = mat.fragmentShader.replace(
+    "gl_FragColor = vec4( texColor, 1.0 );",
+    `vec3 ktmSafeSky = mix(vec3(0.45, 0.65, 0.90), clamp(texColor, 0.0, ${maxR}), step(0.0, texColor));
+    if (any(isnan(ktmSafeSky)) || any(isinf(ktmSafeSky))) ktmSafeSky = vec3(0.45, 0.65, 0.90);
+    gl_FragColor = vec4(min(ktmSafeSky, vec3(${maxR})), 1.0);`
+  );
+  mat.needsUpdate = true;
+}
+
+const HDRSanitizeClampShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    varying vec2 vUv;
+    void main() {
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      if (any(isnan(c)) || any(isinf(c))) c = vec3(0.0);
+      c = clamp(c, 0.0, 3.5);
+      gl_FragColor = vec4(c, 1.0);
+    }
+  `,
+};
+
 class SceneStatsPass extends Pass {
   constructor(renderer) {
     super();
@@ -294,8 +334,12 @@ export function createGTAVisualComposer(renderer, scene, camera, width, height) 
   aoPass.uniforms.uResolution.value.set(Math.max(1, Math.floor(width * 0.5)), Math.max(1, Math.floor(height * 0.5)));
   composer.addPass(aoPass);
 
-  // Selective HDR bloom ONLY (daytime >= 1.55, nighttime >= 1.15)
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.20, 0.35, 1.55);
+  // Kill NaN/Inf & cap extreme HDR spikes before Bloom mip pyramid blurs across screen
+  const hdrClampPass = new ShaderPass(HDRSanitizeClampShader);
+  composer.addPass(hdrClampPass);
+
+  // Conservative selective HDR bloom (daytime >= 2.35, sunset >= 1.85, night >= 1.15)
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.08, 0.22, 2.35);
   composer.addPass(bloomPass);
 
   // Apply toneMapping (ACESFilmic / AgX) and Linear-to-sRGB conversion ONCE
@@ -317,6 +361,7 @@ export function createGTAVisualComposer(renderer, scene, camera, width, height) 
     aoTarget,
     aoPass,
     depthOverrideMat,
+    hdrClampPass,
     bloomPass,
     outputPass,
     gradePass,

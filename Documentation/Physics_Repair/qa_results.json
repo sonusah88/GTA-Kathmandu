@@ -1,0 +1,735 @@
+{
+  "testA_koteshwor": {
+    "fps": 510,
+    "calls": 2299,
+    "triangles": 2500440,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": 1325,
+      "y": 1.429,
+      "z": 1318
+    },
+    "heading": 3.1416,
+    "surfaceY": 1.429,
+    "surfaceKind": "arterial",
+    "chassisHeave": 0,
+    "wheelSpin": 0,
+    "pitch": 0,
+    "roll": 0,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 0
+    },
+    "groundClearanceM": 0.21,
+    "maxPenetrationM": 0,
+    "physicsMs": 2,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 0,
+    "physDebug": false
+  },
+  "testB_five_min_idle": {
+    "fps": 118,
+    "calls": 2309,
+    "triangles": 2501092,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": 1325,
+      "y": 1.429,
+      "z": 1318
+    },
+    "heading": 3.1416,
+    "surfaceY": 1.429,
+    "surfaceKind": "arterial",
+    "chassisHeave": 0,
+    "wheelSpin": 0,
+    "pitch": 0,
+    "roll": 0,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 0
+    },
+    "groundClearanceM": 0.21,
+    "maxPenetrationM": 0,
+    "physicsMs": 0,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.429,
+        "tireBottomY": 1.429,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 0,
+    "physDebug": true
+  },
+  "testC_straight": {
+    "fps": 109,
+    "calls": 2309,
+    "triangles": 2501092,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": 1325,
+      "y": 1.673,
+      "z": 1288.722
+    },
+    "heading": 3.1416,
+    "surfaceY": 1.727,
+    "surfaceKind": "arterial",
+    "chassisHeave": -0.0392,
+    "wheelSpin": 77.048,
+    "pitch": -0.0576,
+    "roll": -0.0025,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 0
+    },
+    "groundClearanceM": 0.1708,
+    "maxPenetrationM": 0,
+    "physicsMs": 0,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "arterial",
+        "surfY": 1.727,
+        "tireBottomY": 1.727,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.727,
+        "tireBottomY": 1.727,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.62,
+        "tireBottomY": 1.62,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.62,
+        "tireBottomY": 1.62,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 43.6,
+    "physDebug": true
+  },
+  "testD_drift": {
+    "fps": 95,
+    "calls": 2272,
+    "triangles": 2498858,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": 1324.804,
+      "y": 1.727,
+      "z": 1285.119
+    },
+    "heading": 3.3675,
+    "surfaceY": 1.727,
+    "surfaceKind": "arterial",
+    "chassisHeave": -0.0001,
+    "wheelSpin": 86.564,
+    "pitch": 0.002,
+    "roll": 0.0001,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 2,
+      "skidQuads": 11
+    },
+    "groundClearanceM": 0.2099,
+    "maxPenetrationM": 0,
+    "physicsMs": 0,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "arterial",
+        "surfY": 1.727,
+        "tireBottomY": 1.727,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.727,
+        "tireBottomY": 1.727,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.727,
+        "tireBottomY": 1.727,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "arterial",
+        "surfY": 1.727,
+        "tireBottomY": 1.727,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 0.1,
+    "physDebug": false
+  },
+  "testE_bijulibazar": {
+    "fps": 74,
+    "calls": 2188,
+    "triangles": 2517514,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": -617.45,
+      "y": -12.239,
+      "z": -224.41
+    },
+    "heading": 1.9,
+    "surfaceY": -12.239,
+    "surfaceKind": "junction",
+    "chassisHeave": 0,
+    "wheelSpin": 86.566,
+    "pitch": 0,
+    "roll": 0,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 11
+    },
+    "groundClearanceM": 0.21,
+    "maxPenetrationM": 0,
+    "physicsMs": 0.6,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "junction",
+        "surfY": -12.239,
+        "tireBottomY": -12.239,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "junction",
+        "surfY": -12.239,
+        "tireBottomY": -12.239,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "junction",
+        "surfY": -12.239,
+        "tireBottomY": -12.239,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "junction",
+        "surfY": -12.239,
+        "tireBottomY": -12.239,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 0,
+    "physDebug": true
+  },
+  "testE_tinkune": {
+    "fps": 20,
+    "calls": 245,
+    "triangles": 1611878,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": 1244.95,
+      "y": -15.467,
+      "z": 586.29
+    },
+    "heading": 0,
+    "surfaceY": -15.467,
+    "surfaceKind": "junction",
+    "chassisHeave": 0,
+    "wheelSpin": 86.566,
+    "pitch": 0,
+    "roll": 0,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 11
+    },
+    "groundClearanceM": 0.21,
+    "maxPenetrationM": 0,
+    "physicsMs": 0.2,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "junction",
+        "surfY": -15.467,
+        "tireBottomY": -15.467,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "junction",
+        "surfY": -15.467,
+        "tireBottomY": -15.467,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "junction",
+        "surfY": -15.467,
+        "tireBottomY": -15.467,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "junction",
+        "surfY": -15.467,
+        "tireBottomY": -15.467,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 0,
+    "physDebug": true
+  },
+  "testE_baneshwor": {
+    "fps": 20,
+    "calls": 2641,
+    "triangles": 2777782,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": -7.2,
+      "y": 0.923,
+      "z": 42
+    },
+    "heading": 2.9656,
+    "surfaceY": 0.923,
+    "surfaceKind": "street",
+    "chassisHeave": 0,
+    "wheelSpin": 86.566,
+    "pitch": 0.0062,
+    "roll": 0,
+    "collisionCount": 0,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 0,
+    "lastCollisionKind": "",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 11
+    },
+    "groundClearanceM": 0.21,
+    "maxPenetrationM": 0,
+    "physicsMs": 0.3,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "street",
+        "surfY": 0.914,
+        "tireBottomY": 0.914,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "street",
+        "surfY": 0.914,
+        "tireBottomY": 0.914,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "street",
+        "surfY": 0.932,
+        "tireBottomY": 0.932,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "street",
+        "surfY": 0.932,
+        "tireBottomY": 0.932,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 0,
+    "physDebug": true
+  },
+  "testF_building": {
+    "target": {
+      "x": -18.7,
+      "z": 15.6,
+      "kind": "building",
+      "type": "obb",
+      "r": 2.4748737341529163
+    },
+    "beforeCols": 0,
+    "after": {
+      "fps": 20,
+      "calls": 2641,
+      "triangles": 2777782,
+      "camMode": 0,
+      "preset": "high",
+      "toneMapping": "ACESFilmic",
+      "pos": {
+        "x": -16.899,
+        "y": 0.164,
+        "z": 19.146
+      },
+      "heading": -2.7308,
+      "surfaceY": 0.164,
+      "surfaceKind": "terrain",
+      "chassisHeave": 0,
+      "wheelSpin": 152.087,
+      "pitch": -0.0481,
+      "roll": 0.0313,
+      "collisionCount": 2,
+      "knockedCount": 0,
+      "lastImpactSpeedMs": 1.4,
+      "lastCollisionKind": "building",
+      "tireSlip": 0.034,
+      "isDrifting": false,
+      "frontDamage": 0.419,
+      "vfxStats": {
+        "sparks": 0,
+        "puffs": 46,
+        "skidQuads": 11
+      },
+      "groundClearanceM": 0.21,
+      "maxPenetrationM": 0,
+      "physicsMs": 0,
+      "staticColliders": 71959,
+      "wheels": [
+        {
+          "kind": "terrain",
+          "surfY": 0.17,
+          "tireBottomY": 0.17,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "terrain",
+          "surfY": 0.222,
+          "tireBottomY": 0.222,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "terrain",
+          "surfY": 0.105,
+          "tireBottomY": 0.105,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "terrain",
+          "surfY": 0.157,
+          "tireBottomY": 0.157,
+          "penetrationMm": 0
+        }
+      ],
+      "kmh": 0.2,
+      "physDebug": true
+    }
+  },
+  "testG1_knockable": {
+    "kp": {
+      "id": "barrier_0",
+      "x": -18,
+      "z": 8.2,
+      "kind": "barrier"
+    },
+    "beforeK": 0,
+    "after": {
+      "fps": 20,
+      "calls": 2406,
+      "triangles": 2754722,
+      "camMode": 0,
+      "preset": "high",
+      "toneMapping": "ACESFilmic",
+      "pos": {
+        "x": -17.525,
+        "y": 2.264,
+        "z": 3.292
+      },
+      "heading": 0,
+      "surfaceY": 2.256,
+      "surfaceKind": "bridge",
+      "chassisHeave": 0.0001,
+      "wheelSpin": 178.686,
+      "pitch": -0.0024,
+      "roll": 0.0377,
+      "collisionCount": 2,
+      "knockedCount": 0,
+      "lastImpactSpeedMs": 1.4,
+      "lastCollisionKind": "building",
+      "tireSlip": 0,
+      "isDrifting": false,
+      "frontDamage": 0,
+      "vfxStats": {
+        "sparks": 0,
+        "puffs": 0,
+        "skidQuads": 11
+      },
+      "groundClearanceM": 0.2101,
+      "maxPenetrationM": 0,
+      "physicsMs": 0.1,
+      "staticColliders": 71959,
+      "wheels": [
+        {
+          "kind": "bridge",
+          "surfY": 2.142,
+          "tireBottomY": 2.142,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "bridge",
+          "surfY": 2.256,
+          "tireBottomY": 2.256,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "bridge",
+          "surfY": 2.256,
+          "tireBottomY": 2.256,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "bridge",
+          "surfY": 2.326,
+          "tireBottomY": 2.326,
+          "penetrationMm": 0
+        }
+      ],
+      "kmh": 27.3,
+      "physDebug": true
+    }
+  },
+  "testG2_vehicle": {
+    "ai": {
+      "x": -2113.5564912271125,
+      "z": -1900.8951220512965,
+      "rotY": 0.06427121816450032,
+      "speed": 0.024
+    },
+    "beforeCols": 2,
+    "after": {
+      "fps": 20,
+      "calls": 1482,
+      "triangles": 2251094,
+      "camMode": 0,
+      "preset": "high",
+      "toneMapping": "ACESFilmic",
+      "pos": {
+        "x": -2113.976,
+        "y": -8.065,
+        "z": -1907.412
+      },
+      "heading": 0.0643,
+      "surfaceY": -8.065,
+      "surfaceKind": "arterial",
+      "chassisHeave": 0,
+      "wheelSpin": 186.215,
+      "pitch": -0.035,
+      "roll": -0.0014,
+      "collisionCount": 4,
+      "knockedCount": 0,
+      "lastImpactSpeedMs": 1.05,
+      "lastCollisionKind": "sajha_ev_bus",
+      "tireSlip": 0,
+      "isDrifting": false,
+      "frontDamage": 0,
+      "vfxStats": {
+        "sparks": 0,
+        "puffs": 0,
+        "skidQuads": 11
+      },
+      "groundClearanceM": 0.21,
+      "maxPenetrationM": 0,
+      "physicsMs": 0,
+      "staticColliders": 71959,
+      "wheels": [
+        {
+          "kind": "arterial",
+          "surfY": -8.049,
+          "tireBottomY": -8.049,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "arterial",
+          "surfY": -8.051,
+          "tireBottomY": -8.051,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "arterial",
+          "surfY": -8.078,
+          "tireBottomY": -8.078,
+          "penetrationMm": 0
+        },
+        {
+          "kind": "arterial",
+          "surfY": -8.081,
+          "tireBottomY": -8.081,
+          "penetrationMm": 0
+        }
+      ],
+      "kmh": 0,
+      "physDebug": true
+    }
+  },
+  "testH_terrain": {
+    "fps": 20,
+    "calls": 2371,
+    "triangles": 2391272,
+    "camMode": 0,
+    "preset": "high",
+    "toneMapping": "ACESFilmic",
+    "pos": {
+      "x": 1368.485,
+      "y": 0.605,
+      "z": 1320
+    },
+    "heading": 1.5708,
+    "surfaceY": 0.605,
+    "surfaceKind": "terrain",
+    "chassisHeave": 0,
+    "wheelSpin": 221.701,
+    "pitch": -0.0166,
+    "roll": 0.012,
+    "collisionCount": 4,
+    "knockedCount": 0,
+    "lastImpactSpeedMs": 1.05,
+    "lastCollisionKind": "sajha_ev_bus",
+    "tireSlip": 0,
+    "isDrifting": false,
+    "frontDamage": 0,
+    "vfxStats": {
+      "sparks": 0,
+      "puffs": 0,
+      "skidQuads": 11
+    },
+    "groundClearanceM": 0.21,
+    "maxPenetrationM": 0,
+    "physicsMs": 0,
+    "staticColliders": 71959,
+    "wheels": [
+      {
+        "kind": "terrain",
+        "surfY": 0.584,
+        "tireBottomY": 0.584,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "terrain",
+        "surfY": 0.606,
+        "tireBottomY": 0.606,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "terrain",
+        "surfY": 0.606,
+        "tireBottomY": 0.606,
+        "penetrationMm": 0
+      },
+      {
+        "kind": "terrain",
+        "surfY": 0.625,
+        "tireBottomY": 0.625,
+        "penetrationMm": 0
+      }
+    ],
+    "kmh": 26.9,
+    "physDebug": true
+  },
+  "consoleErrors": []
+}

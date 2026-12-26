@@ -18,9 +18,9 @@ function makeBeveledCurbGeometry() {
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth: 2.85,
     bevelEnabled: true,
-    bevelThickness: 0.02,
-    bevelSize: 0.02,
-    bevelSegments: 2,
+    bevelThickness: 0.015,
+    bevelSize: 0.015,
+    bevelSegments: 1,
   });
   geo.center();
   return geo;
@@ -28,9 +28,10 @@ function makeBeveledCurbGeometry() {
 
 /**
  * Builds the zero-Z-fighting Kathmandu Road, Filleted Intersection Apron,
- * Weathered Thermoplastic Markings, 3D Beveled Curbs & Sidewalk Paver System.
+ * Weathered Thermoplastic Markings, 3D Beveled Curbs & Sidewalk Paver System
+ * driven directly from RoadSurfaceSystem so visible surfaces and physics align 1:1.
  */
-export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedUniforms, csm, assetLib = null) {
+export function buildRoadAndCurbSystem(scene, surfaceSys, sharedUniforms, csm, assetLib = null) {
   const procAsphalt = createAsphaltTextures();
   const cc0Asphalt = assetLib?.pbr?.asphalt_02;
   const roadTex = cc0Asphalt ? {
@@ -50,81 +51,11 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
     aoMap: cc0Paver.aoMap || null,
   } : procWalk;
 
-  // 1. Detect intersection nodes (degree >= 3 endpoints) + major landmark chowks
-  const nodeCounts = new Map();
-  const nodeMeta = new Map();
-  const addNode = (x, y, z, halfW, lift) => {
-    const kx = Math.round(x * 0.35);
-    const kz = Math.round(z * 0.35);
-    const key = `${kx},${kz}`;
-    nodeCounts.set(key, (nodeCounts.get(key) || 0) + 1);
-    const prev = nodeMeta.get(key);
-    if (!prev) {
-      nodeMeta.set(key, { x, y, z, halfW, lift });
-    } else {
-      prev.halfW = Math.max(prev.halfW, halfW);
-      prev.lift = Math.max(prev.lift, lift);
-    }
-  };
+  const { roads, junctions, nearJunction, terrainSampler } = surfaceSys;
+  const barrierColliders = [];
+  const medianColliders = [];
 
-  const getRoadParams = (r) => {
-    const hw = r.hw || "";
-    if (r.br) return { width: 15.0, lift: 1.15, tier: 0 };
-    if (hw.includes("trunk") || hw.includes("primary")) return { width: 15.0, lift: 0.52, tier: 1 };
-    if (hw.includes("secondary") || hw.includes("tertiary")) return { width: 9.5, lift: 0.44, tier: 2 };
-    return { width: 5.8, lift: 0.36, tier: 3 };
-  };
-
-  for (const r of worldData.roads) {
-    if (r.br || r.pts.length < 2) continue;
-    const { width, lift } = getRoadParams(r);
-    const hw = width * 0.5;
-    const p0 = r.pts[0];
-    const p1 = r.pts[r.pts.length - 1];
-    addNode(p0[0], p0[1], p0[2], hw, lift);
-    addNode(p1[0], p1[1], p1[2], hw, lift);
-  }
-
-  const junctions = [];
-  for (const [key, cnt] of nodeCounts.entries()) {
-    if (cnt >= 3) junctions.push(nodeMeta.get(key));
-  }
-  // Always ensure clean rounded chowk aprons at landmark chowks
-  for (const lm of worldData.landmarks || []) {
-    if (lm.index === 13) continue; // Skip TIA ARP runway center
-    const lx = lm.ue5_cm.x / 100;
-    const lz = lm.ue5_cm.y / 100;
-    junctions.push({ x: lx, y: terrainSampler(lx, lz), z: lz, halfW: 9.5, lift: 0.53 });
-  }
-
-  // Spatial bucket lookup for junctions so marking pullback is O(1)
-  const jGrid = new Map();
-  const JCELL = 40;
-  for (const j of junctions) {
-    const k = `${Math.floor(j.x / JCELL)},${Math.floor(j.z / JCELL)}`;
-    if (!jGrid.has(k)) jGrid.set(k, []);
-    jGrid.get(k).push(j);
-  }
-  const nearJunction = (x, z, radius) => {
-    const cx = Math.floor(x / JCELL);
-    const cz = Math.floor(z / JCELL);
-    const r2 = radius * radius;
-    for (let dx = -1; dx <= 1; dx++) {
-      for (let dz = -1; dz <= 1; dz++) {
-        const list = jGrid.get(`${cx + dx},${cz + dz}`);
-        if (!list) continue;
-        for (let i = 0; i < list.length; i++) {
-          const j = list[i];
-          const ddx = x - j.x;
-          const ddz = z - j.z;
-          if (ddx * ddx + ddz * ddz < r2) return j;
-        }
-      }
-    }
-    return null;
-  };
-
-  // 2. Unified Asphalt Tier Meshes (subtle micro-bias eliminates coplanar Z-fighting)
+  // 2. Unified Asphalt Tier Meshes driven strictly by RoadSurfaceSystem elevations & bridge ramps
   const roadMats = [];
   const tierPos = [[], [], [], []];
   const tierUvs = [[], [], [], []];
@@ -141,25 +72,35 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
   const manholeSamples = [];
   const drainSamples = [];
   const medianSamples = [];
+  const bridgeRailSamples = [];
 
-  for (let ri = 0; ri < worldData.roads.length; ri++) {
-    const r = worldData.roads[ri];
+  for (let ri = 0; ri < roads.length; ri++) {
+    const r = roads[ri];
     if (r.pts.length < 2) continue;
-    const { width, lift, tier } = getRoadParams(r);
+    const { width, lift, tier } = r;
     const hw = width * 0.5;
-    const microBias = (ri % 5) * 0.0022;
     let distAcc = 0;
 
     for (let i = 0; i < r.pts.length - 1; i++) {
-      const [x0, y0, z0] = r.pts[i];
-      const [x1, y1, z1] = r.pts[i + 1];
+      const pA = r.pts[i], pB = r.pts[i + 1];
+      const x0 = pA.x, y0 = pA.terrainY, z0 = pA.z, ay = pA.y;
+      const x1 = pB.x, y1 = pB.terrainY, z1 = pB.z, by = pB.y;
       const dx = x1 - x0, dz = z1 - z0;
       const len = Math.hypot(dx, dz) || 1;
       const dirX = dx / len, dirZ = dz / len;
       const nx = -dirZ * hw, nz = dirX * hw;
 
-      const ay = y0 + lift + microBias;
-      const by = y1 + lift + microBias;
+      if (r.br && len > 2.0) {
+        const yaw = Math.atan2(dirX, dirZ);
+        const midX = 0.5 * (x0 + x1), midY = 0.5 * (ay + by), midZ = 0.5 * (z0 + z1);
+        for (const side of [-1, 1]) {
+          const rx = midX + (-dirZ * (hw - 0.18)) * side;
+          const rz = midZ + (dirX * (hw - 0.18)) * side;
+          bridgeRailSamples.push([rx, midY + 0.52, rz, yaw, len]);
+          barrierColliders.push({ x: rx, z: rz, w: 0.36, d: len, rot: yaw, kind: "bridge_railing" });
+        }
+      }
+
       const v0 = distAcc / 16.0;
       distAcc += len;
       const v1 = distAcc / 16.0;
@@ -180,8 +121,8 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
         if (len - trim0 - trim1 > 2.5) {
           const mx0 = x0 + dirX * trim0, mz0 = z0 + dirZ * trim0;
           const mx1 = x1 - dirX * trim1, mz1 = z1 - dirZ * trim1;
-          const my0 = y0 + (y1 - y0) * (trim0 / len) + lift + 0.024;
-          const my1 = y1 - (y1 - y0) * (trim1 / len) + lift + 0.024;
+          const my0 = ay + (by - ay) * (trim0 / len) + 0.024;
+          const my1 = by - (by - ay) * (trim1 / len) + 0.024;
           const mv0 = trim0 / 16.0, mv1 = (len - trim1) / 16.0;
           const mnx = -dirZ * (hw * 0.92), mnz = dirX * (hw * 0.92);
           markPos.push(
@@ -196,7 +137,7 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
             const tCenter = atStart ? trim0 + 1.9 : len - trim1 - 1.9;
             const zx0 = x0 + dirX * (tCenter - 1.8), zz0 = z0 + dirZ * (tCenter - 1.8);
             const zx1 = x0 + dirX * (tCenter + 1.8), zz1 = z0 + dirZ * (tCenter + 1.8);
-            const zy = y0 + (y1 - y0) * (tCenter / len) + lift + 0.028;
+            const zy = ay + (by - ay) * (tCenter / len) + 0.028;
             const znx = -dirZ * (hw * 0.88), znz = dirX * (hw * 0.88);
             zebraPos.push(
               zx0 - znx, zy, zz0 - znz, zx0 + znx, zy, zz0 + znz, zx1 + znx, zy, zz1 + znz,
@@ -211,8 +152,8 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
       if (!r.br && tier === 1 && Math.hypot(x0, z0) < 2400) {
         const wOffIn = hw;
         const wOffOut = hw + 2.6;
-        const swY0 = y0 + lift + 0.08;
-        const swY1 = y1 + lift + 0.08;
+        const swY0 = ay + 0.08;
+        const swY1 = by + 0.08;
         for (const side of [-1, 1]) {
           const ix0 = x0 + (-dirZ * wOffIn) * side, iz0 = z0 + (dirX * wOffIn) * side;
           const ox0 = x0 + (-dirZ * wOffOut) * side, oz0 = z0 + (dirX * wOffOut) * side;
@@ -232,7 +173,7 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
           const px = x0 + dx * frac;
           const pz = z0 + dz * frac;
           if (nearJunction(px, pz, 11.2)) continue;
-          const py = y0 + (y1 - y0) * frac + lift;
+          const py = ay + (by - ay) * frac;
           for (const side of [-1, 1]) {
             curbSamples.push([px + (-dirZ * (hw + 0.12)) * side, py + 0.06, pz + (dirX * (hw + 0.12)) * side, yaw, s % 2]);
           }
@@ -371,7 +312,7 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
     const curbMat = new THREE.MeshStandardMaterial({ roughness: 0.86, metalness: 0.04 });
     registerMaterialWithCSMAndShader(curbMat, csm, "ktm_curb");
     curbInst = new THREE.InstancedMesh(curbGeo, curbMat, curbSamples.length);
-    curbInst.castShadow = true;
+    curbInst.castShadow = false;
     curbInst.receiveShadow = true;
     for (let i = 0; i < curbSamples.length; i++) {
       const [cx, cy, cz, yaw, alt] = curbSamples[i];
@@ -441,16 +382,46 @@ export function buildRoadAndCurbSystem(scene, worldData, terrainSampler, sharedU
     scene.add(medInst);
   }
 
-  // Poly Haven CC0 concrete road barriers at key corridor chowks
-  if (assetLib?.models?.concrete_road_barrier) {
-    const barrierSrc = assetLib.models.concrete_road_barrier;
-    for (const [bx, bz, yaw] of [[-18, 0.8, 0], [18, -0.8, 0], [1245, 586, 0.6], [1315, 1323, 0.2], [-1527, -481, 0]]) {
+  // Bridge Steel Guardrails (visual + solid physics collider so vehicles cannot fall off bridges)
+  if (bridgeRailSamples.length) {
+    const brMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.65, roughness: 0.35 });
+    registerMaterialWithCSMAndShader(brMat, csm, "ktm_bridge_rail");
+    const brInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.92, 1.0), brMat, bridgeRailSamples.length);
+    brInst.castShadow = true;
+    brInst.receiveShadow = true;
+    for (let i = 0; i < bridgeRailSamples.length; i++) {
+      const [rx, ry, rz, yaw, len] = bridgeRailSamples[i];
+      dummy.position.set(rx, ry, rz);
+      dummy.rotation.set(0, yaw, 0);
+      dummy.scale.set(1, 1, len);
+      dummy.updateMatrix();
+      brInst.setMatrixAt(i, dummy.matrix);
+    }
+    brInst.instanceMatrix.needsUpdate = true;
+    brInst.computeBoundingSphere();
+    scene.add(brInst);
+  }
+
+  // Knockable concrete road barriers at key corridor chowks
+  const knockableProps = [];
+  if (assetLib?.models?.ktm_barrier) {
+    const barrierSrc = assetLib.models.ktm_barrier;
+    for (const [bx, bz, yaw] of [[-18, 8.2, 0], [18, -8.2, 0], [1245, 594, 0.6], [1311, 1323, 0.2], [-1527, -490, 0]]) {
+      const by = surfaceSys.sampleSurface(bx, bz).y;
       const bClone = barrierSrc.clone();
-      bClone.position.set(bx, terrainSampler(bx, bz) + 0.52, bz);
+      bClone.position.set(bx, by, bz);
       bClone.rotation.y = yaw;
       scene.add(bClone);
+      const id = `barrier_${knockableProps.length}`;
+      knockableProps.push({ id, mesh: bClone, origX: bx, origY: by, origZ: bz, origYaw: yaw, x: bx, y: by, z: bz, vx: 0, vy: 0, vz: 0, avx: 0, avz: 0, knocked: false, timer: 0, kind: "barrier" });
+      barrierColliders.push({ x: bx, z: bz, w: 2.2, d: 0.72, rot: yaw, kind: "barrier", knockableId: id });
     }
   }
 
-  return { roadMats, curbInst };
+  for (let i = 0; i < medianSamples.length; i++) {
+    const [mx, , mz, yaw] = medianSamples[i];
+    medianColliders.push({ x: mx, z: mz, w: 0.65, d: 2.75, rot: yaw, kind: "median" });
+  }
+
+  return { roadMats, curbInst, barrierColliders, medianColliders, knockableProps };
 }

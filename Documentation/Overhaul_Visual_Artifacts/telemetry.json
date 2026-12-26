@@ -1,0 +1,124 @@
+{
+  "consoleErrors": [],
+  "report": [
+    {
+      "fname": "koteshwor_morning.png",
+      "telemetry": {
+        "fps": 347,
+        "calls": 2237,
+        "triangles": 2473332,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": 1325,
+          "y": 0.89,
+          "z": 1318
+        },
+        "kmh": 0
+      }
+    },
+    {
+      "fname": "koteshwor_post_rain.png",
+      "telemetry": {
+        "fps": 143,
+        "calls": 2241,
+        "triangles": 2468840,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": 1325,
+          "y": 0.89,
+          "z": 1318
+        },
+        "kmh": 0
+      }
+    },
+    {
+      "fname": "baneshwor_morning.png",
+      "telemetry": {
+        "fps": 95,
+        "calls": 2706,
+        "triangles": 2757872,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": -7.2,
+          "y": -0.14,
+          "z": 42
+        },
+        "kmh": 0
+      }
+    },
+    {
+      "fname": "baneshwor_afternoon.png",
+      "telemetry": {
+        "fps": 74,
+        "calls": 2679,
+        "triangles": 2710166,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": -7.2,
+          "y": -0.14,
+          "z": 42
+        },
+        "kmh": 0
+      }
+    },
+    {
+      "fname": "baneshwor_post_rain.png",
+      "telemetry": {
+        "fps": 20,
+        "calls": 2691,
+        "triangles": 2756474,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": -7.2,
+          "y": -0.14,
+          "z": 42
+        },
+        "kmh": 0
+      }
+    },
+    {
+      "fname": "baneshwor_sunset.png",
+      "telemetry": {
+        "fps": 20,
+        "calls": 2719,
+        "triangles": 2784226,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": -7.2,
+          "y": -0.14,
+          "z": 42
+        },
+        "kmh": 0
+      }
+    },
+    {
+      "fname": "baneshwor_night.png",
+      "telemetry": {
+        "fps": 20,
+        "calls": 2756,
+        "triangles": 2688950,
+        "camMode": 0,
+        "preset": "high",
+        "toneMapping": "ACESFilmic",
+        "pos": {
+          "x": -7.2,
+          "y": -0.14,
+          "z": 42
+        },
+        "kmh": 0
+      }
+    }
+  ]
+}

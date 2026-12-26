@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "crs": "EPSG:32645",
+  "tribhuvan_intl_airport": {
+    "arp_ue5_cm": {
+      "x": 218175.0,
+      "y": -72541.0,
+      "z": 3150.0
+    },
+    "intl_terminal_ue5_cm": {
+      "x_cm": 207218.0,
+      "y_cm": -86427.0,
+      "z_cm": 2700.0
+    },
+    "domestic_parking_ue5_cm": {
+      "x_cm": 217556.0,
+      "y_cm": -136821.0,
+      "z_cm": 3000.0
+    },
+    "domestic_terminal_160m_se_ue5_cm": {
+      "x_cm": 228870.0,
+      "y_cm": -125507.0,
+      "z_cm": 3000.0
+    },
+    "runway_02_20": {
+      "length_m": 3350.0,
+      "width_m": 46.0,
+      "bearing_deg": "022/202",
+      "pcn": "54 F/A/W/T",
+      "rwy02_thr_elev_m": 1316.9,
+      "rwy20_thr_elev_m": 1339.5,
+      "rwy02_thr_ue5_cm": {
+        "x_cm": 155428.0,
+        "y_cm": 82762.0,
+        "z_cm": 890.0
+      },
+      "rwy20_thr_ue5_cm": {
+        "x_cm": 280922.0,
+        "y_cm": -227844.0,
+        "z_cm": 3150.0
+      },
+      "graded_strip_width_m": 60.0,
+      "resa_m": 240.0,
+      "cat1_approach_lights_south_m": 870.0,
+      "papi_glide_deg": 3.0,
+      "has_ils": false,
+      "taxiway_code_e_offset_m": 172.5,
+      "intl_stands": 17,
+      "domestic_stands_range": [
+        17,
+        35
+      ],
+      "helipads_range": [
+        13,
+        17
+      ],
+      "threshold_tolerance_m": 0.5
+    },
+    "caan_drone_nfz_radius_m": 5000
+  },
+  "pashupatinath_complex": {
+    "pagoda_23_7m_ue5_cm": {
+      "x": 123055.0,
+      "y": -223971.0,
+      "z": 500.0
+    },
+    "pagoda_height_m": 23.7,
+    "pandra_shivalaya_ue5_cm": {
+      "x_cm": 132519.0,
+      "y_cm": -224799.0,
+      "z_cm": 800.0
+    },
+    "mrigasthali_forest_ue5_cm": {
+      "x_cm": 147487.0,
+      "y_cm": -232864.0,
+      "z_cm": 2300.0
+    },
+    "guhyeshwari_alignment_approx_ue5_cm": {
+      "x_cm": 195883.0,
+      "y_cm": -289546.0,
+      "z_cm": 1700.0
+    },
+    "cultural_respect_restrictions": [
+      "inner_sanctum_no_combat_no_entry",
+      "arya_ghat_cremation_platforms_no_stunts",
+      "public_walkways_and_east_terraces_only"
+    ],
+    "ganga_aarati_time": "18:00",
+    "caan_drone_nfz_radius_m": 1000,
+    "placement_tolerance_m": 1.0
+  }
+}

@@ -3,7 +3,9 @@
   "traffic_audio": {
     "no_horn_policy_since": "2017-04-14",
     "ambient_horn_probability": 0.015,
-    "ev_whine_buses": ["sajha_yatayat_ev_bus", "safa_tempo_3w_ev"],
+    "police_whistle_chowks": ["koteshwor_chowk", "new_baneshwor", "gaushala_chowk"],
+    "ev_whine_buses": ["sajha_yatayat_ev_9m", "safa_tempo_3w_ev"],
+    "khalasi_stop_zones": ["koteshwor_chowk", "new_baneshwor", "ratna_park"],
     "heritage_events": [
       {
         "id": "pashupatinath_ganga_aarati",
@@ -11,11 +13,16 @@
         "local_time_start": "18:00",
         "duration_minutes": 45
       }
-    ]
+    ],
+    "tia_jet_doppler_corridor": ["koteshwor_chowk", "tinkune_park", "sinamangal_tia_gate"]
   },
   "weather_presets": [
-    {"id": "himalayan_morning_clear", "elevation_m": 1340, "mie_scattering": 0.08, "wetness": 0.0},
-    {"id": "valley_bowl_haze", "elevation_m": 1340, "mie_scattering": 0.45, "wetness": 0.0},
-    {"id": "monsoon_downpour", "elevation_m": 1340, "mie_scattering": 0.65, "wetness": 0.9}
+    {"id": "crisp_winter_morning", "elevation_m": 1340, "mie_scattering": 0.06, "wetness": 0.0, "himalayan_peaks_visible": ["Langtang", "Gaurishankar"]},
+    {"id": "clear_afternoon", "elevation_m": 1340, "mie_scattering": 0.14, "wetness": 0.0},
+    {"id": "morning_valley_haze", "elevation_m": 1340, "mie_scattering": 0.45, "wetness": 0.0},
+    {"id": "overcast_winter", "elevation_m": 1340, "mie_scattering": 0.30, "wetness": 0.05},
+    {"id": "monsoon_rainstorm", "elevation_m": 1340, "mie_scattering": 0.65, "wetness": 0.92},
+    {"id": "golden_hour_sunset", "elevation_m": 1340, "mie_scattering": 0.28, "wetness": 0.0},
+    {"id": "nighttime_urban_tia", "elevation_m": 1340, "mie_scattering": 0.12, "wetness": 0.0, "tia_papi_cat1_lights": true}
   ]
 }

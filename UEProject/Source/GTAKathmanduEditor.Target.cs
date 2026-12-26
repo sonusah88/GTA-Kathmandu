@@ -10,7 +10,8 @@ public class GTAKathmanduEditorTarget : TargetRules
         CppStandard = CppStandardVersion.Cpp20;
         ExtraModuleNames.AddRange(new string[] {
             "GeospatialSystems", "WorldGeneration", "EnvironmentAssets", "LandmarkAssets",
-            "RoadSystems", "VehicleSystems", "TrafficAI", "PedestrianAI", "Gameplay"
+            "RoadSystems", "VehicleSystems", "TrafficAI", "PedestrianAI",
+            "AudioSystems", "WeatherSystems", "Gameplay", "UI", "Optimization", "AutomatedTesting"
         });
     }
 }

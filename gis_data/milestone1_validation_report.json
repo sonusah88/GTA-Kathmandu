@@ -1,0 +1,243 @@
+{
+  "crs": "EPSG:32645",
+  "max_utm_ue5_roundtrip_err_m": 0.0,
+  "dem_summary": {
+    "crs": "EPSG:32645",
+    "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E085_00_DEM/Copernicus_DSM_COG_10_N27_00_E085_00_DEM.tif",
+    "width_px": 5888,
+    "height_px": 4608,
+    "pixel_size_m": 1.0,
+    "grid_cols": 23,
+    "grid_rows": 18,
+    "cell_size_m": 256,
+    "utm_bounds_m": {
+      "west": 333300.0,
+      "south": 3062200.0,
+      "east": 339188.0,
+      "north": 3066808.0
+    },
+    "min_elev_m": 1273.835,
+    "max_elev_m": 1356.349,
+    "mean_elev_m": 1305.961,
+    "ue5_z_scale_pct": 16.115999,
+    "ue5_center_cm": {
+      "x": 34105.0,
+      "y": -49591.0,
+      "z": 709.2163
+    }
+  },
+  "osm_counts": {
+    "roads": 5845,
+    "bridges": 98,
+    "waterways": 64,
+    "parks_and_airfield": 521
+  },
+  "tia_runway_dem_profiles": [
+    {
+      "osm_id": "340948564",
+      "ref": "02/20",
+      "length_m": 2756.1,
+      "end1_elev_m": 1336.24,
+      "end2_elev_m": 1313.44,
+      "dem_slope_pct": 0.827
+    },
+    {
+      "osm_id": "1453500826",
+      "ref": "02/20",
+      "length_m": 275.9,
+      "end1_elev_m": 1335.85,
+      "end2_elev_m": 1336.24,
+      "dem_slope_pct": 0.143
+    },
+    {
+      "osm_id": "1453500827",
+      "ref": "02/20",
+      "length_m": 284.5,
+      "end1_elev_m": 1313.44,
+      "end2_elev_m": 1311.22,
+      "dem_slope_pct": 0.782
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "koteshwor_chowk",
+      "name": "Koteshwor Chowk",
+      "utm_easting_m": 337217.9,
+      "utm_northing_m": 3062685.0,
+      "reference_elev_m": 1320.0,
+      "dem_glo30_elev_m": 1308.84,
+      "dem_delta_m": -11.16,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 1.34,
+      "nearest_osm_road_name": "footway"
+    },
+    {
+      "id": "tinkune_park",
+      "name": "Tinkune Park (OSM way 120031045)",
+      "utm_easting_m": 337147.9,
+      "utm_northing_m": 3063421.8,
+      "reference_elev_m": 1300.0,
+      "dem_glo30_elev_m": 1292.0,
+      "dem_delta_m": -8.0,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 49.53,
+      "nearest_osm_road_name": "footway"
+    },
+    {
+      "id": "new_baneshwor",
+      "name": "New Baneshwor Chowk (Origin)",
+      "utm_easting_m": 335902.95,
+      "utm_northing_m": 3064008.09,
+      "reference_elev_m": 1308.0,
+      "dem_glo30_elev_m": 1308.37,
+      "dem_delta_m": 0.37,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 0.01,
+      "nearest_osm_road_name": "\u092d\u0915\u094d\u0924\u0925\u093e\u092a\u093e \u0930\u094b\u0921"
+    },
+    {
+      "id": "bicc_parliament",
+      "name": "Federal Parliament (BICC)",
+      "utm_easting_m": 336054.0,
+      "utm_northing_m": 3063944.0,
+      "reference_elev_m": 1308.0,
+      "dem_glo30_elev_m": 1313.66,
+      "dem_delta_m": 5.66,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 49.72,
+      "nearest_osm_road_name": "service"
+    },
+    {
+      "id": "bijulibazar_bridge",
+      "name": "Bijulibazar Twin Arch Bridge",
+      "utm_easting_m": 335285.5,
+      "utm_northing_m": 3064232.5,
+      "reference_elev_m": 1298.0,
+      "dem_glo30_elev_m": 1295.35,
+      "dem_delta_m": -2.65,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 0.53,
+      "nearest_osm_road_name": "\u092d\u0915\u094d\u0924\u0925\u093e\u092a\u093e \u0930\u094b\u0921"
+    },
+    {
+      "id": "babar_mahal_revisited",
+      "name": "Babar Mahal Revisited",
+      "utm_easting_m": 334630.0,
+      "utm_northing_m": 3064479.7,
+      "reference_elev_m": 1295.0,
+      "dem_glo30_elev_m": 1292.37,
+      "dem_delta_m": -2.63,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 10.66,
+      "nearest_osm_road_name": "footway"
+    },
+    {
+      "id": "maitighar_mandala",
+      "name": "Maitighar Mandala",
+      "utm_easting_m": 334375.6,
+      "utm_northing_m": 3064489.8,
+      "reference_elev_m": 1290.0,
+      "dem_glo30_elev_m": 1286.97,
+      "dem_delta_m": -3.03,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 22.04,
+      "nearest_osm_road_name": "trunk"
+    },
+    {
+      "id": "singha_durbar",
+      "name": "Singha Durbar",
+      "utm_easting_m": 334817.5,
+      "utm_northing_m": 3064780.8,
+      "reference_elev_m": 1310.0,
+      "dem_glo30_elev_m": 1292.47,
+      "dem_delta_m": -17.53,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 0.87,
+      "nearest_osm_road_name": "service"
+    },
+    {
+      "id": "ratna_park",
+      "name": "Ratna Park",
+      "utm_easting_m": 333888.1,
+      "utm_northing_m": 3065775.3,
+      "reference_elev_m": 1300.0,
+      "dem_glo30_elev_m": 1298.78,
+      "dem_delta_m": -1.22,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 6.33,
+      "nearest_osm_road_name": "path"
+    },
+    {
+      "id": "rani_pokhari",
+      "name": "Rani Pokhari",
+      "utm_easting_m": 333912.6,
+      "utm_northing_m": 3065975.6,
+      "reference_elev_m": 1302.0,
+      "dem_glo30_elev_m": 1296.5,
+      "dem_delta_m": -5.5,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 14.05,
+      "nearest_osm_road_name": "footway"
+    },
+    {
+      "id": "old_baneshwor",
+      "name": "Old Baneshwor Chowk",
+      "utm_easting_m": 336426.5,
+      "utm_northing_m": 3065382.9,
+      "reference_elev_m": 1318.0,
+      "dem_glo30_elev_m": 1316.47,
+      "dem_delta_m": -1.53,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 7.76,
+      "nearest_osm_road_name": "\u092c\u0924\u094d\u0924\u0940\u0938\u092a\u0941\u0924\u0932\u0940 \u092e\u093e\u0930\u094d\u0917"
+    },
+    {
+      "id": "sinamangal_tia_gate",
+      "name": "Sinamangal & TIA Gate",
+      "utm_easting_m": 337800.9,
+      "utm_northing_m": 3064526.7,
+      "reference_elev_m": 1320.0,
+      "dem_glo30_elev_m": 1317.64,
+      "dem_delta_m": -2.36,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 0.04,
+      "nearest_osm_road_name": "Kathmandu Ringroad"
+    },
+    {
+      "id": "tribhuvan_intl_airport",
+      "name": "Tribhuvan International Airport (VNKT)",
+      "utm_easting_m": 338084.7,
+      "utm_northing_m": 3064733.5,
+      "reference_elev_m": 1339.5,
+      "dem_glo30_elev_m": 1331.35,
+      "dem_delta_m": -8.15,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 17.59,
+      "nearest_osm_road_name": "service"
+    },
+    {
+      "id": "gaushala_chowk",
+      "name": "Gaushala Chowk",
+      "utm_easting_m": 336673.0,
+      "utm_northing_m": 3065959.2,
+      "reference_elev_m": 1330.0,
+      "dem_glo30_elev_m": 1322.72,
+      "dem_delta_m": -7.28,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 0.34,
+      "nearest_osm_road_name": "Kathmandu Ringroad"
+    },
+    {
+      "id": "pashupatinath_complex",
+      "name": "Pashupatinath Temple Complex",
+      "utm_easting_m": 337133.5,
+      "utm_northing_m": 3066247.8,
+      "reference_elev_m": 1313.0,
+      "dem_glo30_elev_m": 1315.46,
+      "dem_delta_m": 2.46,
+      "roundtrip_err_m": 0.0,
+      "nearest_osm_road_m": 0.69,
+      "nearest_osm_road_name": "footway"
+    }
+  ]
+}

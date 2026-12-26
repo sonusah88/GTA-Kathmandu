@@ -1,0 +1,25 @@
+{
+  "crs": "EPSG:32645",
+  "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E085_00_DEM/Copernicus_DSM_COG_10_N27_00_E085_00_DEM.tif",
+  "width_px": 5888,
+  "height_px": 4608,
+  "pixel_size_m": 1.0,
+  "grid_cols": 23,
+  "grid_rows": 18,
+  "cell_size_m": 256,
+  "utm_bounds_m": {
+    "west": 333300.0,
+    "south": 3062200.0,
+    "east": 339188.0,
+    "north": 3066808.0
+  },
+  "min_elev_m": 1273.835,
+  "max_elev_m": 1356.349,
+  "mean_elev_m": 1305.961,
+  "ue5_z_scale_pct": 16.115999,
+  "ue5_center_cm": {
+    "x": 34105.0,
+    "y": -49591.0,
+    "z": 709.2163
+  }
+}

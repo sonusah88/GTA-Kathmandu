@@ -4,7 +4,7 @@
   "world_origin": {
     "name": "New Baneshwor Chowk",
     "lat": 27.69034,
-    "lon": 85.33590,
+    "lon": 85.3359,
     "elev_amsl_m": 1308.0,
     "utm_easting_m": 335902.95,
     "utm_northing_m": 3064008.09
@@ -18,5 +18,91 @@
     "grid_rows": 18,
     "total_cells": 414
   },
-  "datasets": []
+  "datasets": [
+    {
+      "id": "copernicus_glo30_ktm_phase1",
+      "name": "Copernicus DEM GLO-30 (N27 E085)",
+      "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E085_00_DEM/Copernicus_DSM_COG_10_N27_00_E085_00_DEM.tif",
+      "license": "Copernicus DEM License (Free & Open)",
+      "download_utc": "2026-12-26T15:25:19Z",
+      "crs": "EPSG:32645",
+      "summary": {
+        "crs": "EPSG:32645",
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E085_00_DEM/Copernicus_DSM_COG_10_N27_00_E085_00_DEM.tif",
+        "width_px": 5888,
+        "height_px": 4608,
+        "pixel_size_m": 1.0,
+        "grid_cols": 23,
+        "grid_rows": 18,
+        "cell_size_m": 256,
+        "utm_bounds_m": {
+          "west": 333300.0,
+          "south": 3062200.0,
+          "east": 339188.0,
+          "north": 3066808.0
+        },
+        "min_elev_m": 1273.835,
+        "max_elev_m": 1356.349,
+        "mean_elev_m": 1305.961,
+        "ue5_z_scale_pct": 16.115999,
+        "ue5_center_cm": {
+          "x": 34105.0,
+          "y": -49591.0,
+          "z": 709.2163
+        }
+      }
+    },
+    {
+      "id": "osm_kll_ktm_phase1",
+      "name": "OpenStreetMap / Kathmandu Living Labs Vector Extract",
+      "source_url": "https://overpass-api.de/api/interpreter",
+      "bbox_swne": [
+        27.674,
+        85.31,
+        27.716,
+        85.37
+      ],
+      "license": "ODbL 1.0",
+      "download_utc": "2026-12-26T15:25:19Z",
+      "crs": "EPSG:32645",
+      "summary": {
+        "road_count": 5845,
+        "bridge_count": 98,
+        "waterway_count": 64,
+        "park_airfield_count": 521,
+        "building_count": 68674
+      }
+    }
+  ],
+  "generated_utc": "2026-12-26T15:25:19Z",
+  "files": {
+    "ktm_phase1_dem_utm45n.tif": {
+      "bytes": 70341344,
+      "sha256": "999cdf08d673c6f01e237db73ea5d386e520f896dc17de780a2b004aadaffac1"
+    },
+    "ktm_phase1_heightmap.png": {
+      "bytes": 22252230,
+      "sha256": "f33dcab66fb5f4aa277caefdb53b72c3e0b2c79a265202b2d045e065d6feb4d9"
+    },
+    "ktm_phase1_heightmap.r16": {
+      "bytes": 54263808,
+      "sha256": "46bca4495839e802c0e6203fc3a1eb08f5e7e4cd0929d9cf0022091f8dd57514"
+    },
+    "ktm_phase1_heightmap_meta.json": {
+      "bytes": 606,
+      "sha256": "e5587e6cfc2d6229b28e105125d037a88d3a7c7147dbc675a6ae3d309dba6349"
+    },
+    "ktm_phase1_roads_ue5.json": {
+      "bytes": 2979888,
+      "sha256": "d3ec27f1334683693db6e7f360101705b28894727630644597f9470caa9291b2"
+    },
+    "ktm_phase1_rivers_parks_ue5.json": {
+      "bytes": 533192,
+      "sha256": "363a32a9925ce03b6984e0a4d350b5b117198f2499614236796ea84836516dc8"
+    },
+    "ktm_phase1_buildings_ue5.json": {
+      "bytes": 31480020,
+      "sha256": "b7c38feab4db22c989309beda071f0e59a8d651a9a6921db32c2ab5b838d80b2"
+    }
+  }
 }

@@ -8,12 +8,14 @@ UEProject/.vs/
 UEProject/*.sln
 UEProject/*.xcworkspace
 
-# Raw large geospatial rasters & source archives (keep manifests versioned)
+# Raw large geospatial rasters & generated UE5 extracts (reproducible via download_and_project_ktm.py; keep manifests/reports versioned)
 gis_data/*.tif
 gis_data/*.tiff
 gis_data/*.img
 gis_data/*.dem
 gis_data/*.hgt
+gis_data/*.r16
+gis_data/*.png
 gis_data/*.osm.pbf
 gis_data/*.pbf
 gis_data/*.gpkg
@@ -21,6 +23,7 @@ gis_data/*.shp
 gis_data/*.dbf
 gis_data/*.shx
 gis_data/*.zip
+gis_data/ktm_phase1_*_ue5.json
 gis_data/raw/
 gis_data/cache/
 

@@ -28,7 +28,7 @@ gis_data/raw/
 gis_data/cache/
 
 # Raw source models, staging backups & QA screenshot artifacts (optimized web assets live in web_twin/)
-materials/
+/materials/
 AssetLibrary/
 assets_raw/
 assets_raw_backup/

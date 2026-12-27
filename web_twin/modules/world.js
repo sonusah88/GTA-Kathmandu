@@ -353,7 +353,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     }
     bTile.instanceMatrix.needsUpdate = true;
     if (bTile.instanceColor) bTile.instanceColor.needsUpdate = true;
-    bTile.computeBoundingSphere();
+    bTile.frustumCulled = false;
     scene.add(bTile);
     bldgTiles.push(bTile);
   }

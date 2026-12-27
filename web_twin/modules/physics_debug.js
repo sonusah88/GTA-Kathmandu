@@ -82,6 +82,7 @@ export class PhysicsDebugVisualizer {
     this._boxEdgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 3.2, 1));
     this._redMat = new THREE.LineBasicMaterial({ color: 0xff4444 });
     this._orangeMat = new THREE.LineBasicMaterial({ color: 0xfb923c });
+    this._cyanMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
   }
 
   setEnabled(flag) {
@@ -131,15 +132,17 @@ export class PhysicsDebugVisualizer {
     const items = this.colliderGrid.queryNearby(cx, cz, 52);
     for (let i = 0; i < Math.min(48, items.length); i++) {
       const it = items[i];
-      const baseY = this.surfaceSys.sampleSurface(it.x, it.z).y;
-      const line = new THREE.LineSegments(this._boxEdgeGeo, it.kind === "building" ? this._redMat : this._orangeMat);
+      const baseY = it.minY !== null && it.minY !== undefined ? it.minY : this.surfaceSys.sampleSurface(it.x, it.z).y;
+      const mat = it.kind === "building" ? this._redMat : (it.kind === "road_closed_barricade" ? this._cyanMat : this._orangeMat);
+      const line = new THREE.LineSegments(this._boxEdgeGeo, mat);
+      const hScale = it.minY !== null && it.maxY !== null ? Math.max(0.4, (it.maxY - it.minY) / 3.2) : 1.0;
       if (it.type === "circle") {
-        line.scale.set(it.r * 2, 1, it.r * 2);
+        line.scale.set(it.r * 2, hScale, it.r * 2);
       } else {
-        line.scale.set(it.hw * 2, 1, it.hd * 2);
+        line.scale.set(it.hw * 2, hScale, it.hd * 2);
         line.rotation.y = Math.atan2(-it.sin, it.cos);
       }
-      line.position.set(it.x, baseY + 1.6, it.z);
+      line.position.set(it.x, baseY + 1.6 * hScale, it.z);
       this.colliderLines.add(line);
     }
     for (let i = 0; i < aiTraffic.length; i++) {
@@ -156,8 +159,35 @@ export class PhysicsDebugVisualizer {
     }
   }
 
-  update(phys, spec, aiTraffic) {
+  update(phys, spec, aiTraffic, acPhys = null) {
     if (!this.enabled) return;
+
+    if (acPhys && acPhys.active) {
+      this.hullMesh.position.set(acPhys.x, acPhys.y + 2.6, acPhys.z);
+      this.hullMesh.rotation.set(acPhys.pitch, acPhys.heading, acPhys.roll);
+      this.comMesh.position.set(acPhys.x, acPhys.y + 2.2, acPhys.z);
+      for (let i = 0; i < 4; i++) {
+        const gd = acPhys.gearDebug[Math.min(i, acPhys.gearDebug.length - 1)];
+        this.wheelHitSpheres[i].position.set(gd.wx || acPhys.x, (gd.surfY ?? acPhys.y) + 0.04, gd.wz || acPhys.z);
+        this.tireBotSpheres[i].position.set(gd.wx || acPhys.x, (gd.wheelBottomY ?? acPhys.y) + 0.04, gd.wz || acPhys.z);
+        const posAttr = this.rayLines[i].geometry.attributes.position;
+        posAttr.setXYZ(0, gd.wx || acPhys.x, gd.surfY ?? acPhys.y, gd.wz || acPhys.z);
+        posAttr.setXYZ(1, gd.wx || acPhys.x, acPhys.y + 1.85, gd.wz || acPhys.z);
+        posAttr.needsUpdate = true;
+      }
+      if (Math.hypot(acPhys.x - this._lastGridX, acPhys.z - this._lastGridZ) > 5.0) {
+        this._rebuildSurfaceGrid(acPhys.x, acPhys.z);
+        this._rebuildNearbyColliders(acPhys.x, acPhys.z, aiTraffic);
+      }
+      const el = document.getElementById("phys-debug-panel");
+      if (el) {
+        const maxPenMm = Math.max(...acPhys.gearDebug.map((g) => g.penMm || 0));
+        el.innerHTML =
+          `<b>AIRCRAFT PHYSICS DEBUG (B / F4)</b> | ${acPhys.spec.name} | N1=${Math.round(acPhys.throttleN1 * 100)}% | Spd=${acPhys.getSpeedKts().toFixed(1)} kts | Brake=${acPhys.parkingBrake ? "PARK" : "OFF"} | MaxPen=${maxPenMm.toFixed(2)}mm<br>` +
+          acPhys.gearDebug.map((g) => `${g.name} [${g.surfaceType}] surf=${g.surfY}m bot=${g.wheelBottomY}m pen=${g.penMm}mm`).join("<br>");
+      }
+      return;
+    }
 
     // 1. Hull & CoM
     this.hullMesh.position.set(phys.x, phys.y + 0.95 + phys.chassisHeave, phys.z);

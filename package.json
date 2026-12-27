@@ -1,0 +1,16 @@
+{
+  "name": "gta-kathmandu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node web_twin/play_node.mjs --open",
+    "play": "node web_twin/play_node.mjs --open",
+    "optimize:vehicles": "node scripts/vehicles/optimize_vehicle_glbs.mjs"
+  },
+  "dependencies": {
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
+    "three-csm": "^4.2.1"
+  }
+}

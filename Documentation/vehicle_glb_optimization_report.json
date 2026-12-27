@@ -1,0 +1,306 @@
+[
+  {
+    "file": "toyota_fortuner.glb",
+    "kind": "hero",
+    "beforeKB": 8251.1,
+    "afterKB": 1000.7,
+    "reductionPct": 87.9,
+    "beforeTris": 222166,
+    "afterTris": 25799,
+    "lod1": null,
+    "wheelNodes": [
+      "Chassis",
+      "WHEEL_RF",
+      "WHEEL_RR",
+      "WHEEL_LR",
+      "WHEEL_LF"
+    ]
+  },
+  {
+    "file": "mahindra_scorpio_real.glb",
+    "kind": "hero",
+    "beforeKB": 2044.3,
+    "afterKB": 443.2,
+    "reductionPct": 78.3,
+    "beforeTris": 56352,
+    "afterTris": 21301,
+    "lod1": null,
+    "wheelNodes": [
+      "Chassis",
+      "Wheel_RL",
+      "Wheel_FL",
+      "Wheel_RR",
+      "Wheel_FR"
+    ]
+  },
+  {
+    "file": "scorpio_n.glb",
+    "kind": "hero",
+    "beforeKB": 2898.3,
+    "afterKB": 160,
+    "reductionPct": 94.5,
+    "beforeTris": 103160,
+    "afterTris": 24243,
+    "lod1": null,
+    "wheelNodes": [
+      "Wheel_FR",
+      "Wheel_RR",
+      "Wheel_RL",
+      "Wheel_FL",
+      "Chassis"
+    ]
+  },
+  {
+    "file": "scorpio_classic.glb",
+    "kind": "hero",
+    "beforeKB": 99,
+    "afterKB": 22.9,
+    "reductionPct": 76.8,
+    "beforeTris": 1376,
+    "afterTris": 860,
+    "lod1": null,
+    "wheelNodes": [
+      "Chassis",
+      "Wheel_FL",
+      "Wheel_FR",
+      "Wheel_RL",
+      "Wheel_RR"
+    ]
+  },
+  {
+    "file": "scania_touring_bus.glb",
+    "kind": "ai",
+    "beforeKB": 2241.9,
+    "afterKB": 79.7,
+    "reductionPct": 96.4,
+    "beforeTris": 82051,
+    "afterTris": 16697,
+    "lod1": {
+      "file": "scania_touring_bus_lod1.glb",
+      "kb": 63.8,
+      "tris": 16677
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "white_taxi.glb",
+    "kind": "ai",
+    "beforeKB": 1498,
+    "afterKB": 49.3,
+    "reductionPct": 96.7,
+    "beforeTris": 59673,
+    "afterTris": 7655,
+    "lod1": {
+      "file": "white_taxi_lod1.glb",
+      "kb": 17.4,
+      "tris": 2610
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "skoda_combi.glb",
+    "kind": "ai",
+    "beforeKB": 1546.2,
+    "afterKB": 56.7,
+    "reductionPct": 96.3,
+    "beforeTris": 54389,
+    "afterTris": 7789,
+    "lod1": {
+      "file": "skoda_combi_lod1.glb",
+      "kb": 25.4,
+      "tris": 4287
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "commuter_bike.glb",
+    "kind": "ai",
+    "beforeKB": 869.4,
+    "afterKB": 220.5,
+    "reductionPct": 74.6,
+    "beforeTris": 22661,
+    "afterTris": 6680,
+    "lod1": {
+      "file": "commuter_bike_lod1.glb",
+      "kb": 60.2,
+      "tris": 1441
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "scooter.glb",
+    "kind": "ai",
+    "beforeKB": 617.9,
+    "afterKB": 53.9,
+    "reductionPct": 91.3,
+    "beforeTris": 20687,
+    "afterTris": 6763,
+    "lod1": {
+      "file": "scooter_lod1.glb",
+      "kb": 15.1,
+      "tris": 1441
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "sajha_ev_bus.glb",
+    "kind": "ai",
+    "beforeKB": 295.2,
+    "afterKB": 53.4,
+    "reductionPct": 81.9,
+    "beforeTris": 2884,
+    "afterTris": 2068,
+    "lod1": {
+      "file": "sajha_ev_bus_lod1.glb",
+      "kb": 36.4,
+      "tris": 2068
+    },
+    "wheelNodes": [
+      "Chassis",
+      "Wheel_FL",
+      "Wheel_FR",
+      "Wheel_RL",
+      "Wheel_RR"
+    ]
+  },
+  {
+    "file": "nepal_yatayat_bus.glb",
+    "kind": "ai",
+    "beforeKB": 296.4,
+    "afterKB": 52.9,
+    "reductionPct": 82.2,
+    "beforeTris": 2908,
+    "afterTris": 2092,
+    "lod1": {
+      "file": "nepal_yatayat_bus_lod1.glb",
+      "kb": 36.1,
+      "tris": 2092
+    },
+    "wheelNodes": [
+      "Chassis",
+      "Wheel_FL",
+      "Wheel_FR",
+      "Wheel_RL",
+      "Wheel_RR"
+    ]
+  },
+  {
+    "file": "nagoya_bus.glb",
+    "kind": "ai",
+    "beforeKB": 259.2,
+    "afterKB": 68.5,
+    "reductionPct": 73.6,
+    "beforeTris": 4080,
+    "afterTris": 4080,
+    "lod1": {
+      "file": "nagoya_bus_lod1.glb",
+      "kb": 29,
+      "tris": 1400
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "safa_tempo.glb",
+    "kind": "ai",
+    "beforeKB": 201.4,
+    "afterKB": 41.8,
+    "reductionPct": 79.3,
+    "beforeTris": 1948,
+    "afterTris": 1588,
+    "lod1": {
+      "file": "safa_tempo_lod1.glb",
+      "kb": 30.6,
+      "tris": 1588
+    },
+    "wheelNodes": [
+      "Chassis",
+      "Wheel_F",
+      "Wheel_RL",
+      "Wheel_RR"
+    ]
+  },
+  {
+    "file": "cycle_bike.glb",
+    "kind": "ai",
+    "beforeKB": 147.7,
+    "afterKB": 63.1,
+    "reductionPct": 57.3,
+    "beforeTris": 2113,
+    "afterTris": 2113,
+    "lod1": {
+      "file": "cycle_bike_lod1.glb",
+      "kb": 22.4,
+      "tris": 897
+    },
+    "wheelNodes": [
+      "Chassis"
+    ]
+  },
+  {
+    "file": "ktm_maple_tree.glb",
+    "kind": "veg",
+    "beforeKB": 477.6,
+    "afterKB": 187.1,
+    "reductionPct": 60.8,
+    "beforeTris": 7030,
+    "afterTris": 1494,
+    "lod1": null,
+    "wheelNodes": []
+  },
+  {
+    "file": "ktm_canopy_tree.glb",
+    "kind": "veg",
+    "beforeKB": 420.6,
+    "afterKB": 125.9,
+    "reductionPct": 70.1,
+    "beforeTris": 11284,
+    "afterTris": 8597,
+    "lod1": null,
+    "wheelNodes": []
+  },
+  {
+    "file": "ktm_pine_tree.glb",
+    "kind": "veg",
+    "beforeKB": 1021.7,
+    "afterKB": 376.1,
+    "reductionPct": 63.2,
+    "beforeTris": 10874,
+    "afterTris": 3609,
+    "lod1": null,
+    "wheelNodes": []
+  },
+  {
+    "file": "ktm_pine_tree_b.glb",
+    "kind": "veg",
+    "beforeKB": 1022.6,
+    "afterKB": 381.8,
+    "reductionPct": 62.7,
+    "beforeTris": 11278,
+    "afterTris": 4104,
+    "lod1": null,
+    "wheelNodes": []
+  },
+  {
+    "file": "ktm_forest_shrub.glb",
+    "kind": "veg",
+    "beforeKB": 148.2,
+    "afterKB": 69.3,
+    "reductionPct": 53.2,
+    "beforeTris": 126,
+    "afterTris": 126,
+    "lod1": null,
+    "wheelNodes": []
+  }
+]

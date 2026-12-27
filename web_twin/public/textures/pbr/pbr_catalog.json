@@ -1,0 +1,215 @@
+{
+  "license": "CC0 1.0",
+  "publisher": "Poly Haven",
+  "textures": [
+    {
+      "id": "asphalt_02",
+      "sizePx": 2048,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Primary Kathmandu arterial asphalt"
+    },
+    {
+      "id": "asphalt_04",
+      "sizePx": 2048,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Worn patched Ring Road & TIA asphalt"
+    },
+    {
+      "id": "gravel_road",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Road shoulder & unpaved valley track gravel"
+    },
+    {
+      "id": "concrete_floor_worn_001",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "TIA worn concrete aircraft apron slabs"
+    },
+    {
+      "id": "concrete_wall_008",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Flyover box-girders, retaining walls & piers"
+    },
+    {
+      "id": "chipped_concrete",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Weathered Kathmandu parapet & divider concrete"
+    },
+    {
+      "id": "brick_pavement_02",
+      "sizePx": 2048,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "KMC Lainchaur-Sorahkhutte sidewalk pavers"
+    },
+    {
+      "id": "brick_pavement",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Temple courtyard & plaza brick paving"
+    },
+    {
+      "id": "brick_4",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Newari terracotta red brick & Pashupatinath masonry"
+    },
+    {
+      "id": "brick_wall_001",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Aged Kathmandu compound & arterial brick infill"
+    },
+    {
+      "id": "damaged_plaster",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Weathered ochre/cream RCC stucco walls"
+    },
+    {
+      "id": "beige_wall_001",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Rana stucco & commercial pastel wall base"
+    },
+    {
+      "id": "blue_plaster_weathered",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Muted blue weathered Kathmandu commercial infill"
+    },
+    {
+      "id": "corrugated_iron",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Rolling shop shutters, rooftop jasta & hangars"
+    },
+    {
+      "id": "dark_wood",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Newari carved Sal timber struts, awnings & bazaar wood"
+    },
+    {
+      "id": "byzantine_stone_wall",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Ghat masonry & hill retaining gabion wall"
+    },
+    {
+      "id": "river_small_rocks",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Bagmati, Dhobi Khola & Manohara riverbanks"
+    },
+    {
+      "id": "aerial_grass_rock",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Valley pasture, TIA grass safety strip & hillside turf"
+    },
+    {
+      "id": "brown_mud_leaves_01",
+      "sizePx": 1024,
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "role": "Mrigasthali forest floor & planted median loam"
+    }
+  ]
+}

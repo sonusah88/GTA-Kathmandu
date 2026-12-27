@@ -1,0 +1,82 @@
+{
+  "license": "CC0 1.0",
+  "models": [
+    {
+      "id": "island_tree_01",
+      "sizeKb": 6584,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Multi-branch deciduous Kathmandu avenue tree"
+    },
+    {
+      "id": "calathea_orbifolia_01",
+      "sizeKb": 106,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Lush urban greenbelt / divider tropical shrub"
+    },
+    {
+      "id": "anthurium_botany_01",
+      "sizeKb": 214,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Ornamental park & potted facade foliage"
+    },
+    {
+      "id": "boulder_01",
+      "sizeKb": 832,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Bagmati & Pashupatinath river gorge boulder"
+    },
+    {
+      "id": "coast_rocks_01",
+      "sizeKb": 576,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Layered riverbank embankment rock outcrop"
+    },
+    {
+      "id": "wooden_crate_01",
+      "sizeKb": 127,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Bazaar shopfront produce crate"
+    },
+    {
+      "id": "barrel_03",
+      "sizeKb": 104,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Roadside / garage workshop steel drum"
+    },
+    {
+      "id": "cement_bag",
+      "sizeKb": 55,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Kathmandu construction site cement stack"
+    },
+    {
+      "id": "chinese_stool",
+      "sizeKb": 74,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Street chiya stall wooden stool"
+    },
+    {
+      "id": "brass_diya_lantern",
+      "sizeKb": 140,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Pashupatinath courtyard traditional brass lamp"
+    },
+    {
+      "id": "ceramic_pot",
+      "sizeKb": 95,
+      "license": "CC0 1.0",
+      "publisher": "Poly Haven",
+      "role": "Balcony / storefront ornamental planter pot"
+    }
+  ]
+}

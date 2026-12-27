@@ -27,6 +27,15 @@ gis_data/ktm_phase1_*_ue5.json
 gis_data/raw/
 gis_data/cache/
 
+# Raw source models, staging backups & QA screenshot artifacts (optimized web assets live in web_twin/)
+materials/
+AssetLibrary/
+assets_raw/
+assets_raw_backup/
+qa_reports/
+Documentation/*_QA/
+scripts/assets/node_modules/
+
 # Raw reference media & large scans (keep JSON style briefs & manifests)
 reference_boards/*.png
 reference_boards/*.jpg
@@ -36,12 +45,12 @@ reference_boards/*.mp4
 reference_boards/*.mov
 reference_boards/raw/
 
-# Python, Node & WebGL generated assets
+# Python, Node & WebGL generated assets (keep web_twin/data/*.json so PC clones run out-of-the-box)
 __pycache__/
 *.py[cod]
 .venv/
-node_modules/
-web_twin/node_modules/
-web_twin/data/*.json
+node_modules
+scripts/assets/node_modules
+web_twin/node_modules
 .DS_Store
 *.log

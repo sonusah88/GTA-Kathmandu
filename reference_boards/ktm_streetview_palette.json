@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "source_policy": "Kathmandu district architectural color & massing palette curated from public architectural documentation, municipal building norms, and user-provided reference photographs. Zero Google Maps / Street View pixels cached or extracted.",
+  "districts": {
+    "koteshwor_tinkune_ringroad": {
+      "label": "Koteshwor–Tinkune Ring Road Commercial Arterial",
+      "floors_range": [3, 6],
+      "wall_hex": ["#d6cbb8", "#c7a473", "#9db5c4", "#b5694e", "#e2dcd0"],
+      "shutter_hex": ["#3b5978", "#385e4b", "#7f858a", "#6e3434", "#9e7f3a"],
+      "awnings": ["corrugated_iron_blue", "corrugated_iron_green", "red_flex"],
+      "footpath": "KMC terracotta & charcoal interlocking brick + 0.38 m yellow tactile strip + alternating blue/yellow curb",
+      "clutter": ["nea_poles_catenary_wires", "parked_motorcycles", "rooftop_black_blue_tanks", "rebar_sariya"]
+    },
+    "new_baneshwor_civic_spine": {
+      "label": "New Baneshwor–BICC Madan Bhandari Path",
+      "floors_range": [4, 7],
+      "wall_hex": ["#e2dcd0", "#9db5c4", "#c7a473", "#b5694e", "#7c8691"],
+      "shutter_hex": ["#3b5978", "#7f858a", "#385e4b"],
+      "awnings": ["glass_facade", "bilingual_devanagari_flex", "corrugated_jasta"],
+      "footpath": "KMC interlocking paver + landscaped central greenbelt divider",
+      "clutter": ["underground_feeder_pillar", "steel_skybridge", "parked_scooters", "market_crates"]
+    },
+    "babar_mahal_maitighar_rana": {
+      "label": "Babar Mahal Revisited–Singha Durbar–Maitighar Rana Neo-Classical",
+      "floors_range": [2, 4],
+      "wall_hex": ["#f2ece0", "#eae1cf", "#f6f1e6", "#d8c8b0"],
+      "shutter_hex": ["#4b5563", "#5c3d28"],
+      "awnings": ["lime_plaster_cornice", "arcaded_veranda", "carved_timber"],
+      "footpath": "Stone/brick formal promenade + white/ochre perimeter compound walls",
+      "clutter": ["avenue_jacaranda_trees", "nepal_national_flag_cloth", "heritage_lamps"]
+    },
+    "ratna_park_tundikhel_old_core": {
+      "label": "Ratna Park–Ghantaghar–Rani Pokhari Transit & Civic Core",
+      "floors_range": [3, 6],
+      "wall_hex": ["#d6cbb8", "#b5694e", "#9e442f", "#9db5c4", "#cfa087"],
+      "shutter_hex": ["#3b5978", "#6e3434", "#9e7f3a"],
+      "awnings": ["corrugated_iron", "shop_signboards"],
+      "footpath": "High-density pedestrian bridge + bus bay pavers + fenced park grass",
+      "clutter": ["tea_stalls", "stools", "microbus_bays", "overhead_wires"]
+    },
+    "sinamangal_tia_plateau": {
+      "label": "Sinamangal & Tribhuvan International Airport (VNKT)",
+      "floors_range": [2, 4],
+      "wall_hex": ["#b44d38", "#d8cbb8", "#4f565f", "#c7a473"],
+      "shutter_hex": ["#4f565f", "#1d4e89"],
+      "awnings": ["terracotta_brick_terminal", "teal_truss_canopy", "grey_conc_apron"],
+      "footpath": "Blue/yellow curbed boulevard + concrete airport retaining walls",
+      "clutter": ["boom_gates", "chainlink_fence", "water_chicane", "luggage_trolley", "safety_cones"]
+    },
+    "gaushala_pashupatinath_newari": {
+      "label": "Gaushala–Pashupatinath Heritage Brick & Bagmati Gorge",
+      "floors_range": [2, 4],
+      "wall_hex": ["#9e442f", "#b5563d", "#8b3a28", "#e8dfc8"],
+      "shutter_hex": ["#5c3a21", "#385e4b"],
+      "awnings": ["carved_sal_timber", "gilded_copper_roof", "prayer_flags"],
+      "footpath": "Weathered stone ghats & river cobble embankments",
+      "clutter": ["river_boulders", "brass_diya_lanterns", "sattal_pillars", "forest_pines"]
+    }
+  }
+}

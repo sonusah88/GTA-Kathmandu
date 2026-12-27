@@ -1,129 +1,38 @@
 import * as THREE from "three";
-
-/**
- * Unified Parametric Road, Bridge Ramp, Sidewalk, Runway & Terrain Surface System.
- * Guarantees 1:1 elevation parity between visible road geometry (roads_and_curbs.js)
- * and physical wheel/pedestrian ground contact queries (physics.js).
- */
+import { getTIADrivableSurfaces, toRunwaySW, runwayElevationAtS } from "./tia_highland.js";
+import { buildGradedRoadNetwork, getRoadTierSpec } from "../src/world/RoadTerrainGrader.js";
 
 export function getRoadTierParams(r) {
-  const hw = r.hw || "";
-  if (r.br) return { width: 15.0, lift: 1.15, tier: 0, priority: 4, friction: 1.0, kind: "bridge" };
-  if (hw.includes("trunk") || hw.includes("primary")) {
-    return { width: 15.0, lift: 0.52, tier: 1, priority: 3, friction: 1.0, kind: "arterial" };
-  }
-  if (hw.includes("secondary") || hw.includes("tertiary")) {
-    return { width: 9.5, lift: 0.44, tier: 2, priority: 2, friction: 0.96, kind: "street" };
-  }
-  return { width: 5.8, lift: 0.36, tier: 3, priority: 1, friction: 0.92, kind: "alley" };
-}
-
-function smoothstep(edge0, edge1, x) {
-  const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(1e-5, edge1 - edge0)));
-  return t * t * (3 - 2 * t);
+  return getRoadTierSpec(r);
 }
 
 /**
- * Subdivides bridge polylines so their ends meet adjacent approach road lifts (0.52 m)
- * via smooth ramps up to full deck height (1.15 m), eliminating the 0.63 m step defect.
+ * Unified Parametric Road, Bridge Ramp, Beveled Curb, Footpath Deck, Runway & Terrain Surface System.
+ * Driven from the exact smoothed RoadTerrainGrader network so visual roads, carved terrain,
+ * footpaths, and wheel contact queries share 100% mathematical elevation parity.
  */
-function buildProcessedRoadEntry(r, ri, terrainSampler) {
-  const base = getRoadTierParams(r);
-  const microBias = (ri % 5) * 0.0022;
-
-  if (!r.br || r.pts.length < 2) {
-    const pts = r.pts.map((p) => ({
-      x: p[0],
-      z: p[2],
-      terrainY: p[1],
-      y: p[1] + base.lift + microBias,
-      lift: base.lift + microBias,
-    }));
-    return { ...base, ri, hw: r.hw || "", br: Boolean(r.br), nm: r.nm || "", pts };
-  }
-
-  // Compute cumulative arc length of the bridge polyline and ensure >= 8 stations
-  const cum = [0];
-  for (let i = 0; i < r.pts.length - 1; i++) {
-    cum.push(cum[i] + Math.hypot(r.pts[i + 1][0] - r.pts[i][0], r.pts[i + 1][2] - r.pts[i][2]));
-  }
-  const totalLen = Math.max(1.0, cum[cum.length - 1]);
-  const approachLift = 0.52;
-  const deckLift = base.lift; // 1.15 m
-  const rampFrac = Math.min(0.28, 12.0 / totalLen);
-
-  // Sample densely along bridge for smooth ramp slope matching mesh & physics identically
-  const sampleCount = Math.max(8, Math.ceil(totalLen / 8.0));
-  const densePts = [];
-  for (let s = 0; s <= sampleCount; s++) {
-    const frac = s / sampleCount;
-    const targetDist = frac * totalLen;
-    let segIdx = 0;
-    while (segIdx < cum.length - 2 && cum[segIdx + 1] < targetDist) segIdx++;
-    const segStart = cum[segIdx];
-    const segEnd = cum[segIdx + 1];
-    const segFrac = segEnd > segStart ? (targetDist - segStart) / (segEnd - segStart) : 0;
-    const p0 = r.pts[segIdx], p1 = r.pts[segIdx + 1];
-    const x = p0[0] + (p1[0] - p0[0]) * segFrac;
-    const z = p0[2] + (p1[2] - p0[2]) * segFrac;
-    const tY = terrainSampler(x, z);
-    const rampAlpha = Math.min(smoothstep(0.0, rampFrac, frac), smoothstep(0.0, rampFrac, 1.0 - frac));
-    const lift = approachLift + (deckLift - approachLift) * rampAlpha + microBias;
-    densePts.push({ x, z, terrainY: tY, y: tY + lift, lift });
-  }
-  return { ...base, ri, hw: r.hw || "", br: true, nm: r.nm || "", pts: densePts };
-}
-
-export function createRoadSurfaceSystem(worldData, terrainSampler) {
-  const roads = [];
-  const nodeCounts = new Map();
-  const nodeMeta = new Map();
-
-  const addNode = (x, y, z, halfW, lift) => {
-    const kx = Math.round(x * 0.35);
-    const kz = Math.round(z * 0.35);
-    const key = `${kx},${kz}`;
-    nodeCounts.set(key, (nodeCounts.get(key) || 0) + 1);
-    const prev = nodeMeta.get(key);
-    if (!prev) {
-      nodeMeta.set(key, { x, y, z, halfW, lift });
-    } else {
-      prev.halfW = Math.max(prev.halfW, halfW);
-      prev.lift = Math.max(prev.lift, lift);
-    }
-  };
-
-  for (let ri = 0; ri < worldData.roads.length; ri++) {
-    const raw = worldData.roads[ri];
-    if (!raw.pts || raw.pts.length < 2) continue;
-    const proc = buildProcessedRoadEntry(raw, ri, terrainSampler);
-    roads.push(proc);
-    if (!proc.br) {
-      const hw = proc.width * 0.5;
-      const p0 = proc.pts[0];
-      const p1 = proc.pts[proc.pts.length - 1];
-      addNode(p0.x, p0.terrainY, p0.z, hw, proc.lift);
-      addNode(p1.x, p1.terrainY, p1.z, hw, proc.lift);
-    }
-  }
+export function createRoadSurfaceSystem(worldData, terrainSampler, rawDemSampler = null) {
+  const roadField = terrainSampler.roadField || buildGradedRoadNetwork(worldData, terrainSampler);
+  const { roads, segGrid, CELL, canonicalJunctions, queryNearestRoadCorridor } = roadField;
 
   const junctions = [];
-  for (const [key, cnt] of nodeCounts.entries()) {
-    if (cnt >= 3) junctions.push(nodeMeta.get(key));
+  for (const cj of canonicalJunctions || []) {
+    junctions.push({ ...cj });
   }
   for (const lm of worldData.landmarks || []) {
     if (lm.index === 13) continue;
     const lx = lm.ue5_cm.x / 100;
     const lz = lm.ue5_cm.y / 100;
-    junctions.push({ x: lx, y: terrainSampler(lx, lz), z: lz, halfW: 9.5, lift: 0.53 });
+    const hasCanon = junctions.some((jc) => Math.hypot(jc.x - lx, jc.z - lz) < 28.0);
+    if (hasCanon) continue;
+    const nc = queryNearestRoadCorridor(lx, lz);
+    const surfY = nc && nc.dist < 18.0 ? nc.roadY + 0.004 : terrainSampler(lx, lz) + 0.48;
+    junctions.push({ x: lx, y: terrainSampler(lx, lz), z: lz, halfW: 9.5, lift: 0.48, surfaceY: surfY });
   }
   for (const j of junctions) {
     j.rad = Math.min(16.5, Math.max(8.5, j.halfW * 1.28));
-    j.surfaceY = terrainSampler(j.x, j.z) + j.lift + 0.015;
   }
 
-  // Spatial grid for fast O(1) junction lookups and exact O(1) road/sidewalk collision queries
-  const CELL = 36;
   const jGrid = new Map();
   for (const j of junctions) {
     const k = `${Math.floor(j.x / CELL)},${Math.floor(j.z / CELL)}`;
@@ -131,61 +40,50 @@ export function createRoadSurfaceSystem(worldData, terrainSampler) {
     jGrid.get(k).push(j);
   }
 
-  const segGrid = new Map();
-  const insertSegToGrid = (seg) => {
-    const pad = seg.outerHalfW + 1.0;
-    const minC = Math.floor((Math.min(seg.x0, seg.x1) - pad) / CELL);
-    const maxC = Math.floor((Math.max(seg.x0, seg.x1) + pad) / CELL);
-    const minR = Math.floor((Math.min(seg.z0, seg.z1) - pad) / CELL);
-    const maxR = Math.floor((Math.max(seg.z0, seg.z1) + pad) / CELL);
-    for (let c = minC; c <= maxC; c++) {
-      for (let r = minR; r <= maxR; r++) {
-        const key = `${c},${r}`;
-        if (!segGrid.has(key)) segGrid.set(key, []);
-        segGrid.get(key).push(seg);
-      }
-    }
-  };
-
-  for (const road of roads) {
-    const hw = road.width * 0.5;
-    const hasSidewalk = !road.br && road.tier === 1;
-    const outerHalfW = hasSidewalk ? hw + 2.6 : hw;
-    for (let i = 0; i < road.pts.length - 1; i++) {
-      const a = road.pts[i], b = road.pts[i + 1];
-      const dx = b.x - a.x, dz = b.z - a.z;
-      const len2 = dx * dx + dz * dz;
-      if (len2 < 1e-4) continue;
-      insertSegToGrid({
-        x0: a.x, z0: a.z, y0: a.y,
-        x1: b.x, z1: b.z, y1: b.y,
-        dx, dz, len2,
-        hw, outerHalfW,
-        hasSidewalk,
-        tier: road.tier,
-        priority: road.priority,
-        friction: road.friction,
-        kind: road.kind,
-        br: road.br,
-      });
-    }
-  }
-
-  // Hero flat/sloped drivable surfaces: TIA Runway 02/20 + Maitighar Mandala roundabout island step
+  // Hero flat/sloped drivable surfaces: TIA Runway 02/20, Taxiways, Aprons, Sinamangal Ramp & Maitighar Mandala
   const rwy = worldData.m4_audit?.tribhuvan_intl_airport?.runway_02_20;
   let runwaySeg = null;
   if (rwy) {
     const r02 = rwy.rwy02_thr_ue5_cm;
     const r20 = rwy.rwy20_thr_ue5_cm;
-    const rx0 = (r02.x_cm ?? r02.x) / 100, rz0 = (r02.y_cm ?? r02.y) / 100, ry0 = (r02.z_cm ?? r02.z) / 100 + 1.0;
-    const rx1 = (r20.x_cm ?? r20.x) / 100, rz1 = (r20.y_cm ?? r20.y) / 100, ry1 = (r20.z_cm ?? r20.z) / 100 + 1.0;
+    const rx0 = (r02.x_cm ?? r02.x) / 100, rz0 = (r02.y_cm ?? r02.y) / 100, ry0 = (r02.z_cm ?? r02.z) / 100 + 0.18;
+    const rx1 = (r20.x_cm ?? r20.x) / 100, rz1 = (r20.y_cm ?? r20.y) / 100, ry1 = (r20.z_cm ?? r20.z) / 100 + 0.18;
     runwaySeg = {
       x0: rx0, z0: rz0, y0: ry0,
       x1: rx1, z1: rz1, y1: ry1,
       dx: rx1 - rx0, dz: rz1 - rz0,
       len2: (rx1 - rx0) ** 2 + (rz1 - rz0) ** 2,
-      hw: 23.0,
+      hw: 24.0,
     };
+  }
+
+  const tiaSurfaces = getTIADrivableSurfaces(terrainSampler, rawDemSampler || terrainSampler);
+  for (const ts of tiaSurfaces.rampSegments) {
+    const sdx = ts.x1 - ts.x0, sdz = ts.z1 - ts.z0;
+    const slen2 = sdx * sdx + sdz * sdz;
+    if (slen2 < 1e-4) continue;
+    const len = Math.sqrt(slen2) || 1;
+    const segObj = {
+      ri: -99,
+      x0: ts.x0, z0: ts.z0, y0: ts.y0,
+      x1: ts.x1, z1: ts.z1, y1: ts.y1,
+      dx: sdx, dz: sdz, len, len2: slen2,
+      dirX: sdx / len, dirZ: sdz / len,
+      hw: ts.hw, outerHalfW: ts.hw,
+      hasSidewalk: false,
+      hasRaisedMedian: false,
+      priority: 5,
+      kind: ts.kind,
+      friction: ts.friction,
+    };
+    const pad = ts.hw + 2;
+    for (let cx = Math.floor((Math.min(ts.x0, ts.x1) - pad) / CELL); cx <= Math.floor((Math.max(ts.x0, ts.x1) + pad) / CELL); cx++) {
+      for (let cz = Math.floor((Math.min(ts.z0, ts.z1) - pad) / CELL); cz <= Math.floor((Math.max(ts.z0, ts.z1) + pad) / CELL); cz++) {
+        const key = `${cx},${cz}`;
+        if (!segGrid.has(key)) segGrid.set(key, []);
+        segGrid.get(key).push(segObj);
+      }
+    }
   }
 
   const mandalaPos = { x: -1527.35, z: -481.71, rad: 18.5, topY: terrainSampler(-1527.35, -481.71) + 0.80 };
@@ -208,88 +106,231 @@ export function createRoadSurfaceSystem(worldData, terrainSampler) {
     return null;
   }
 
-  function sampleSurface(x, z) {
-    const tY = terrainSampler(x, z);
-    let bestY = tY;
-    let bestPrio = 0;
-    let bestKind = "terrain";
-    let bestFriction = 0.72;
+  /**
+   * Returns true if (x, z) falls inside any road asphalt carriageway (excluding road `excludeRi`)
+   * or inside a junction apron — used to trim intersecting sidewalks & reject streetlights on asphalt.
+   */
+  function isPointInAsphaltOrJunction(x, z, excludeRi = -1, margin = 0.35, maxTier = 3) {
+    if (nearJunction(x, z, 13.8)) return true;
+    const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    for (let dc = -1; dc <= 1; dc++) {
+      for (let dr = -1; dr <= 1; dr++) {
+        const list = segGrid.get(`${cx + dc},${cz + dr}`);
+        if (!list) continue;
+        for (let i = 0; i < list.length; i++) {
+          const s = list[i];
+          if (s.ri === excludeRi || (s.tier ?? 1) > maxTier) continue;
+          const px = x - s.x0, pz = z - s.z0;
+          const proj = Math.max(0, Math.min(1, (px * s.dx + pz * s.dz) / s.len2));
+          const dist = Math.hypot(px - proj * s.dx, pz - proj * s.dz);
+          if (dist <= s.hw + margin) return true;
+        }
+      }
+    }
+    return false;
+  }
 
-    // 1. Check TIA Runway 02/20
+  let elevatedDecks = [];
+  function setElevatedBridgeData(bridgeRefs) {
+    elevatedDecks = bridgeRefs?.elevatedDecks || [];
+  }
+
+  let renderedGround = null;
+  function setRenderedGroundCollider(rgc) {
+    renderedGround = rgc;
+  }
+
+  function sampleSurface(x, z, referenceY = null) {
+    const tY = terrainSampler(x, z);
+    let bestAsphaltY = -Infinity;
+    let bestAsphaltPrio = 0;
+    let bestAsphaltKind = "terrain";
+    let bestAsphaltFriction = 0.72;
+
+    let bestWalkY = -Infinity;
+    let bestWalkKind = "sidewalk";
+    let bestWalkFriction = 0.92;
+
+    if (renderedGround) {
+      // Strict local-origin raycast ceiling (originY = chassisCenterY + 0.45 m, maxToi = 1.8 m)
+      const ceilY = referenceY !== null ? referenceY + 0.45 : 1e6;
+      const triHit = renderedGround.queryHighestBelow(x, z, ceilY);
+      if (triHit) {
+        if (triHit.kind === "sidewalk") {
+          bestWalkY = triHit.y;
+          bestWalkFriction = triHit.friction;
+        } else {
+          bestAsphaltY = triHit.y;
+          bestAsphaltPrio = 4;
+          bestAsphaltKind = triHit.kind;
+          bestAsphaltFriction = triHit.friction;
+        }
+      }
+    }
+
+    // 1. TIA Runway 02/20 & Sloped Terminal Apron
     if (runwaySeg) {
       const px = x - runwaySeg.x0, pz = z - runwaySeg.z0;
       const proj = (px * runwaySeg.dx + pz * runwaySeg.dz) / runwaySeg.len2;
-      if (proj >= 0 && proj <= 1) {
+      if (proj >= -0.048 && proj <= 1.048) {
         const d2 = (px - proj * runwaySeg.dx) ** 2 + (pz - proj * runwaySeg.dz) ** 2;
         if (d2 <= runwaySeg.hw * runwaySeg.hw) {
-          const ry = runwaySeg.y0 + (runwaySeg.y1 - runwaySeg.y0) * proj;
-          if (ry >= bestY) {
-            bestY = ry;
-            bestPrio = 5;
-            bestKind = "runway";
-            bestFriction = 1.04;
+          const ry = runwaySeg.y0 + (runwaySeg.y1 - runwaySeg.y0) * THREE.MathUtils.clamp(proj, 0, 1);
+          if (ry > bestAsphaltY) {
+            bestAsphaltY = ry;
+            bestAsphaltPrio = 5;
+            bestAsphaltKind = "runway";
+            bestAsphaltFriction = 1.04;
           }
         }
       }
-    }
-
-    // 2. Check Road Segments & Sidewalk Pavers in local spatial cell
-    const cx = Math.floor(x / CELL);
-    const cz = Math.floor(z / CELL);
-    const cellList = segGrid.get(`${cx},${cz}`);
-    if (cellList) {
-      for (let i = 0; i < cellList.length; i++) {
-        const s = cellList[i];
-        const px = x - s.x0, pz = z - s.z0;
-        const proj = Math.max(0, Math.min(1, (px * s.dx + pz * s.dz) / s.len2));
-        const dist = Math.hypot(px - proj * s.dx, pz - proj * s.dz);
-        if (dist <= s.hw) {
-          const sy = s.y0 + (s.y1 - s.y0) * proj;
-          if (s.priority > bestPrio || (s.priority === bestPrio && sy > bestY)) {
-            bestY = sy;
-            bestPrio = s.priority;
-            bestKind = s.kind;
-            bestFriction = s.friction;
-          }
-        } else if (s.hasSidewalk && dist <= s.outerHalfW && bestPrio < 2) {
-          const swY = s.y0 + (s.y1 - s.y0) * proj + 0.08;
-          if (swY > bestY) {
-            bestY = swY;
-            bestPrio = 2;
-            bestKind = "sidewalk";
-            bestFriction = 0.90;
+      const sw = toRunwaySW(x, z);
+      const ap = tiaSurfaces.apronSW;
+      if (sw.s >= ap.sMin && sw.s <= ap.sMax && sw.w >= ap.wMin && sw.w <= ap.wMax) {
+        const ay = runwayElevationAtS(sw.s) + 0.15;
+        if (ay > bestAsphaltY) {
+          bestAsphaltY = ay;
+          bestAsphaltPrio = 5;
+          bestAsphaltKind = "apron";
+          bestAsphaltFriction = 1.0;
+        }
+      }
+      if (tiaSurfaces.roundaboutDisc) {
+        const rd = tiaSurfaces.roundaboutDisc;
+        const distR = Math.hypot(sw.s - rd.s, sw.w - rd.w);
+        if (distR >= rd.rIn && distR <= rd.rOut) {
+          if (5 > bestAsphaltPrio || (5 === bestAsphaltPrio && rd.y > bestAsphaltY)) {
+            bestAsphaltY = rd.y;
+            bestAsphaltPrio = 5;
+            bestAsphaltKind = "tia_roundabout";
+            bestAsphaltFriction = 1.0;
           }
         }
       }
-    }
-
-    // 3. Check Filleted Intersection Apron Discs
-    for (let dx = -1; dx <= 1; dx++) {
-      for (let dz = -1; dz <= 1; dz++) {
-        const list = jGrid.get(`${cx + dx},${cz + dz}`);
-        if (!list) continue;
-        for (let i = 0; i < list.length; i++) {
-          const j = list[i];
-          const d2 = (x - j.x) ** 2 + (z - j.z) ** 2;
-          if (d2 <= j.rad * j.rad) {
-            if (bestPrio <= 3 && j.surfaceY >= bestY) {
-              bestY = j.surfaceY;
-              bestPrio = 3;
-              bestKind = "junction";
-              bestFriction = 1.0;
+      if (tiaSurfaces.plazas) {
+        for (let pi = 0; pi < tiaSurfaces.plazas.length; pi++) {
+          const pl = tiaSurfaces.plazas[pi];
+          if (sw.s >= pl.sMin && sw.s <= pl.sMax && sw.w >= pl.wMin && sw.w <= pl.wMax) {
+            if (5 > bestAsphaltPrio || (5 === bestAsphaltPrio && pl.y > bestAsphaltY)) {
+              bestAsphaltY = pl.y;
+              bestAsphaltPrio = 5;
+              bestAsphaltKind = pl.kind;
+              bestAsphaltFriction = 1.0;
             }
           }
         }
       }
     }
 
-    // 4. Maitighar Mandala circular raised podium edge check (outer ring stepped walk, inner blocked)
-    const mDist2 = (x - mandalaPos.x) ** 2 + (z - mandalaPos.z) ** 2;
-    if (mDist2 <= mandalaPos.rad * mandalaPos.rad && mandalaPos.topY > bestY) {
-      bestY = mandalaPos.topY;
-      bestPrio = 5;
-      bestKind = "mandala";
-      bestFriction = 0.90;
+    // 2. Road Carriageways, 45°/30° Beveled Curb Ramps, Solid Footpaths & Raised Medians
+    const cx = Math.floor(x / CELL);
+    const cz = Math.floor(z / CELL);
+    const inJunc = nearJunction(x, z, 14.5);
+
+    for (let dc = -1; dc <= 1; dc++) {
+      for (let dr = -1; dr <= 1; dr++) {
+        const cellList = segGrid.get(`${cx + dc},${cz + dr}`);
+        if (!cellList) continue;
+        for (let i = 0; i < cellList.length; i++) {
+          const s = cellList[i];
+          if (renderedGround && s.ri !== -99) continue;
+          const px = x - s.x0, pz = z - s.z0;
+          const proj = Math.max(0, Math.min(1, (px * s.dx + pz * s.dz) / s.len2));
+          const dist = Math.hypot(px - proj * s.dx, pz - proj * s.dz);
+          const sy = s.y0 + (s.y1 - s.y0) * proj;
+
+          if (dist <= s.hw) {
+            // Keep road surface flat at sy (impenetrable 1.50m vertical RoadDividerBuilder colliders guard closed dividers)
+            if (s.priority > bestAsphaltPrio || (s.priority === bestAsphaltPrio && sy > bestAsphaltY)) {
+              bestAsphaltY = sy;
+              bestAsphaltPrio = s.priority;
+              bestAsphaltKind = s.kind;
+              bestAsphaltFriction = s.friction;
+            }
+          } else if (s.hasSidewalk && !inJunc && dist <= s.hw + (s.footpathW || 4.4)) {
+            // Beveled curb ramp (hw -> hw+0.24) transitioning smoothly onto top paver deck (+0.14m)
+            const curbW = 0.24;
+            const edgeOffset = dist - s.hw;
+            const walkY = edgeOffset <= curbW ? sy + (edgeOffset / curbW) * 0.14 : sy + 0.14;
+            if (walkY > bestWalkY) {
+              bestWalkY = walkY;
+              bestWalkKind = edgeOffset <= curbW ? "curb" : "sidewalk";
+              bestWalkFriction = edgeOffset <= curbW ? 0.96 : 0.92;
+            }
+          }
+        }
+      }
+    }
+
+    // 3. Filleted Intersection Apron Discs
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dz = -1; dz <= 1; dz++) {
+        const list = jGrid.get(`${cx + dx},${cz + dz}`);
+        if (!list) continue;
+        for (let i = 0; i < list.length; i++) {
+          const j = list[i];
+          if ((x - j.x) ** 2 + (z - j.z) ** 2 <= j.rad * j.rad) {
+            if (3 >= bestAsphaltPrio && j.surfaceY > bestAsphaltY) {
+              bestAsphaltY = j.surfaceY;
+              bestAsphaltPrio = 3;
+              bestAsphaltKind = "junction";
+              bestAsphaltFriction = 1.0;
+            }
+          }
+        }
+      }
+    }
+
+    // 4. Maitighar Mandala stepped podium
+    if ((x - mandalaPos.x) ** 2 + (z - mandalaPos.z) ** 2 <= mandalaPos.rad * mandalaPos.rad && mandalaPos.topY > bestAsphaltY) {
+      bestAsphaltY = mandalaPos.topY;
+      bestAsphaltPrio = 5;
+      bestAsphaltKind = "mandala";
+      bestAsphaltFriction = 0.90;
+    }
+
+    // 5. Elevated Flyover / MSE Ramp / Viaduct Decks (local proximity to referenceY)
+    if (referenceY !== null && elevatedDecks.length > 0) {
+      let bestDeckY = -Infinity;
+      let bestDeckKind = null;
+      for (let i = 0; i < elevatedDecks.length; i++) {
+        const ed = elevatedDecks[i];
+        const dx = ed.x1 - ed.x0;
+        const dz = ed.z1 - ed.z0;
+        const len2 = dx * dx + dz * dz || 1;
+        let t = ((x - ed.x0) * dx + (z - ed.z0) * dz) / len2;
+        if (t < 0 || t > 1) continue;
+        const cx = ed.x0 + dx * t;
+        const cz = ed.z0 + dz * t;
+        const dist2 = (x - cx) * (x - cx) + (z - cz) * (z - cz);
+        if (dist2 <= ed.hw * ed.hw) {
+          const deckY = ed.y0 + (ed.y1 - ed.y0) * t;
+          if (Math.abs(deckY - referenceY) <= 1.85 && deckY > bestDeckY) {
+            bestDeckY = deckY;
+            bestDeckKind = ed.kind || "flyover";
+          }
+        }
+      }
+      if (bestDeckKind !== null && bestDeckY > bestAsphaltY) {
+        bestAsphaltY = bestDeckY;
+        bestAsphaltPrio = 6;
+        bestAsphaltKind = bestDeckKind;
+        bestAsphaltFriction = 1.0;
+      }
+    }
+
+    // Priority: Asphalt carriageway ALWAYS beats adjacent overlapping sidewalk; otherwise raised footpath beats depressed terrain!
+    let bestY = tY;
+    let bestKind = "terrain";
+    let bestFriction = 0.72;
+    if (bestAsphaltPrio > 0 && bestAsphaltY > -1e8) {
+      bestY = bestAsphaltY;
+      bestKind = bestAsphaltKind;
+      bestFriction = bestAsphaltFriction;
+    } else if (bestWalkY > -1e8) {
+      bestY = bestWalkY;
+      bestKind = bestWalkKind;
+      bestFriction = bestWalkFriction;
     }
 
     return {
@@ -303,9 +344,14 @@ export function createRoadSurfaceSystem(worldData, terrainSampler) {
 
   return {
     roads,
+    roadField,
     junctions,
     nearJunction,
+    isPointInAsphaltOrJunction,
+    queryNearestRoadCorridor,
     sampleSurface,
+    setElevatedBridgeData,
+    setRenderedGroundCollider,
     terrainSampler,
   };
 }

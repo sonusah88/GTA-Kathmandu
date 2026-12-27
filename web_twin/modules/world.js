@@ -1,26 +1,65 @@
 import * as THREE from "three";
-import { Sky } from "three/addons/objects/Sky.js";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import {
   createKathmanduFacadeTextures,
   createTerrainDetailTexture,
   createRiverNormalTexture,
-  createLeafClusterTexture,
 } from "./textures.js";
 import { buildNewBaneshworShowcase } from "./baneshwor_showcase.js";
 import { buildRoadAndCurbSystem } from "./roads_and_curbs.js";
-import { createParallaxFacadeMaterial, registerMaterialWithCSMAndShader, sanitizeSkyMaterial } from "./pbr_shaders.js";
+import { createParallaxFacadeMaterial, createHighlandTerrainMaterial, registerMaterialWithCSMAndShader } from "./pbr_shaders.js";
+import { createTSLMountainRimMaterial } from "../src/shaders/tslKathmanduWeathering.js";
+import { buildKathmanduVegetation } from "./vegetation.js";
+import { sculptKathmanduHeightfield, buildTIAHighlandComplex, toRunwaySW, isInsideTIAExclusion } from "./tia_highland.js";
+import { buildGradedRoadNetwork, carveTerrainHeightfieldToRoads } from "../src/world/RoadTerrainGrader.js";
+import { buildUrbanPadGrid, flattenUrbanBuildingPadsAndMask } from "../src/world/UrbanTerrainFlattener.js";
+import { buildKathmanduBridgesAndFlyovers } from "../src/world/KathmanduBridgeBuilder.js";
+import { buildKathmanduUrbanFiller } from "../src/world/UrbanFillerProps.js";
+import { buildKathmanduArchitecture } from "../src/world/KathmanduBuildingFactory.js";
+import { buildKathmanduRoadDividers } from "../src/world/RoadDividerBuilder.js";
+import { buildKathmanduUtilityPoles } from "../src/world/KathmanduUtilityPoles.js";
+import { buildKathmanduMountainBackdrop } from "../src/world/KathmanduMountainBackdrop.js";
+import { buildRealTinkuneGround } from "../src/world/TinkuneGroundBuilder.js";
+import { buildRoadClosedBarricadeSystem } from "../src/world/RoadClosedBarricadeSystem.js";
+import { RenderedGroundCollider } from "../src/physics/RenderedGroundCollider.js";
 
-export function buildSkyAndValleyRim(scene) {
-  const sky = new Sky();
-  sky.scale.setScalar(45000);
-  sanitizeSkyMaterial(sky, 2.2);
-  scene.add(sky);
+function hash2dRim(ix, iz) {
+  const s = Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453123;
+  return s - Math.floor(s);
+}
+function noise2dRim(x, z) {
+  const ix = Math.floor(x), iz = Math.floor(z);
+  const fx = x - ix, fz = z - iz;
+  const ux = fx * fx * (3 - 2 * fx), uz = fz * fz * (3 - 2 * fz);
+  const a = hash2dRim(ix, iz), b = hash2dRim(ix + 1, iz);
+  const c = hash2dRim(ix, iz + 1), d = hash2dRim(ix + 1, iz + 1);
+  return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
+}
+function fbmRim(x, z, octaves = 4) {
+  let val = 0, amp = 0.5, freq = 1.0;
+  for (let i = 0; i < octaves; i++) {
+    val += amp * noise2dRim(x * freq, z * freq);
+    freq *= 2.04;
+    amp *= 0.5;
+  }
+  return val;
+}
+function ridgedRim(x, z, octaves = 4) {
+  let val = 0, amp = 0.55, freq = 1.0;
+  for (let i = 0; i < octaves; i++) {
+    const n = 1.0 - Math.abs(noise2dRim(x * freq, z * freq) * 2.0 - 1.0);
+    val += amp * n * n;
+    freq *= 2.12;
+    amp *= 0.5;
+  }
+  return val;
+}
 
-  // Outer 26 km x 26 km Kathmandu Valley Rim & Himalayan northern silhouettes (eliminates black horizon edge!)
-  const rimSize = 26000;
-  const segs = 96;
+export function buildSkyAndValleyRim(scene, assetLib = null, sharedUniforms = null) {
+  // Sky is provided by WebGPURenderEngine's TSL SkyMesh + 5 Poly Haven 2K HDRIs; keep the 32 km Mahabharat/Himalayan rim mesh!
+  const rimSize = 12400;
+  const segs = 220;
   const rimGeo = new THREE.PlaneGeometry(rimSize, rimSize, segs, segs);
   rimGeo.rotateX(-Math.PI / 2);
   const pos = rimGeo.attributes.position;
@@ -30,25 +69,23 @@ export function buildSkyAndValleyRim(scene) {
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const z = pos.getZ(i);
-    const r = Math.hypot(x / 3400, z / 2800);
-    let h = -8.0;
-    if (r > 0.95) {
-      const t = Math.min(1.0, (r - 0.95) / 1.4);
-      const ridge = Math.sin(x * 0.00055) * Math.cos(z * 0.0005) * 140 + Math.sin(x * 0.0014 + z * 0.0011) * 75;
-      // Extra tall northern Langtang / Gaurishankar Himalayan wall (z < -4500 m)
-      const himalaya = z < -4500 ? Math.min(1650, (-z - 4500) * 0.22) * (0.7 + 0.3 * Math.sin(x * 0.0008)) : 0;
-      h = -6.0 + t * t * 420 + Math.max(0, ridge) * t + himalaya;
-    } else {
-      // Slightly below inner Copernicus DEM so zero Z-fighting inside Phase 1 area
-      h = -18.0;
+    const r = Math.hypot(x / 2580, z / 2150);
+    let h = -3.5;
+    if (r > 0.96) {
+      const u = Math.min(1.0, (r - 0.96) / 1.45);
+      const t = u * u * (3 - 2 * u);
+      const foothill = fbmRim(x * 0.00028 + 3.1, z * 0.00028 - 1.7, 4) * 110.0;
+      const ridge = ridgedRim(x * 0.00022 - 4.2, z * 0.00022 + 2.4, 4) * 95.0;
+      // Low soft green Mahabharat valley skirt blending seamlessly into the 360° Himalayan panorama cyclorama
+      h = -3.5 + t * (58.0 + foothill + ridge);
     }
     pos.setY(i, h);
-    if (h > 650) {
-      c.setHex(0xeef4fa); // Snow-capped northern peaks
-    } else if (h > 120) {
-      c.setHex(0x3a5244); // Mahabharat forested valley hills
+    if (h > 110) {
+      c.setHex(0x3a5238);
+    } else if (h > 30) {
+      c.setHex(0x41593c);
     } else {
-      c.setHex(0x4b5842);
+      c.setHex(0x4b5c44);
     }
     cols[i * 3] = c.r;
     cols[i * 3 + 1] = c.g;
@@ -56,48 +93,28 @@ export function buildSkyAndValleyRim(scene) {
   }
   rimGeo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
   rimGeo.computeVertexNormals();
-  const rimMesh = new THREE.Mesh(rimGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0.0 }));
+  const grassPbr = assetLib?.pbr?.aerial_grass_rock;
+  const stonePbr = assetLib?.pbr?.byzantine_stone_wall;
+  const rimMat = sharedUniforms
+    ? createTSLMountainRimMaterial(grassPbr, stonePbr, sharedUniforms)
+    : new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        map: grassPbr?.map || null,
+        normalMap: grassPbr?.normalMap || null,
+        roughness: 0.94,
+        metalness: 0.0,
+      });
+  const rimMesh = new THREE.Mesh(rimGeo, rimMat);
   rimMesh.receiveShadow = true;
   scene.add(rimMesh);
 
-  return sky;
+  const mountainBackdrop = buildKathmanduMountainBackdrop(scene, sharedUniforms, assetLib);
+  return { rimMesh, mountainBackdrop };
 }
 
-export function buildDetailedTerrain(scene, t, csm = null) {
-  const geo = new THREE.PlaneGeometry(t.width_m, t.depth_m, t.cols - 1, t.rows - 1);
-  geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
-  const c = new THREE.Color();
-
-  for (let i = 0; i < pos.count; i++) {
-    const h = t.elev_rel_m[i];
-    pos.setY(i, h);
-    const norm = THREE.MathUtils.clamp((h + 25) / 70, 0, 1);
-    c.setHSL(0.26 - norm * 0.08, 0.22, 0.36 + norm * 0.14);
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  geo.computeVertexNormals();
-  geo.translate(t.west_x_m + t.width_m / 2, 0, t.north_z_m + t.depth_m / 2);
-
-  const detail = createTerrainDetailTexture();
-  const terrainMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    map: detail.map,
-    normalMap: detail.normalMap,
-    normalScale: new THREE.Vector2(0.55, 0.55),
-    roughness: 0.94,
-    metalness: 0.02,
-  });
-  registerMaterialWithCSMAndShader(terrainMat, csm, "ktm_terrain");
-  const mesh = new THREE.Mesh(geo, terrainMat);
-  mesh.receiveShadow = true;
-  scene.add(mesh);
-
-  return (x, z) => {
+export function buildDetailedTerrain(scene, worldData, buildings = [], csm = null, sharedUniforms = null, assetLib = null) {
+  const t = worldData.terrain;
+  const rawDemSampler = (x, z) => {
     const fx = THREE.MathUtils.clamp((x - t.west_x_m) / t.step_m, 0, t.cols - 1.001);
     const fz = THREE.MathUtils.clamp((z - t.north_z_m) / t.step_m, 0, t.rows - 1.001);
     const c0 = Math.floor(fx), r0 = Math.floor(fz);
@@ -109,17 +126,77 @@ export function buildDetailedTerrain(scene, t, csm = null) {
     const h11 = t.elev_rel_m[i00 + t.cols + 1];
     return (h00 * (1 - tx) + h10 * tx) * (1 - tz) + (h01 * (1 - tx) + h11 * tx) * tz;
   };
+
+  const { hiCols, hiRows, stepX, stepZ, hiElev, sampler: tiaSampler } = sculptKathmanduHeightfield(t, rawDemSampler);
+  const roadField = buildGradedRoadNetwork(worldData, tiaSampler);
+  const urbanPadData = buildUrbanPadGrid(buildings, roadField, tiaSampler);
+
+  const geo = new THREE.PlaneGeometry(t.width_m, t.depth_m, hiCols - 1, hiRows - 1);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+  const urbanMixAttr = new Float32Array(pos.count);
+  const c = new THREE.Color();
+
+  for (let i = 0; i < pos.count; i++) {
+    const h = hiElev[i];
+    const norm = THREE.MathUtils.clamp((h + 25) / 70, 0, 1);
+    c.setHSL(0.26 - norm * 0.08, 0.22, 0.36 + norm * 0.14);
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+
+  // Deterministic Road-First Grading + Building-Pad Setback Flattening & Urban Concrete/Paver Splatting
+  carveTerrainHeightfieldToRoads(hiElev, colors, hiCols, hiRows, t.west_x_m, t.north_z_m, stepX, stepZ, roadField);
+  flattenUrbanBuildingPadsAndMask(
+    hiElev, urbanMixAttr, hiCols, hiRows, t.west_x_m, t.north_z_m, stepX, stepZ, roadField, urbanPadData, worldData
+  );
+  for (let i = 0; i < pos.count; i++) {
+    pos.setY(i, hiElev[i]);
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute("aUrbanMix", new THREE.BufferAttribute(urbanMixAttr, 1));
+  geo.computeVertexNormals();
+  geo.translate(t.west_x_m + t.width_m / 2, 0, t.north_z_m + t.depth_m / 2);
+
+  const detail = assetLib?.pbr?.aerial_grass_rock || createTerrainDetailTexture();
+  const stoneTex = assetLib?.pbr?.byzantine_stone_wall || assetLib?.pbr?.river_small_rocks || null;
+  const terrainMat = createHighlandTerrainMaterial(detail, sharedUniforms, csm, stoneTex);
+  const mesh = new THREE.Mesh(geo, terrainMat);
+  mesh.receiveShadow = true;
+  mesh.castShadow = false;
+  scene.add(mesh);
+
+  const finalSampler = (x, z) => {
+    const fx = THREE.MathUtils.clamp((x - t.west_x_m) / stepX, 0, hiCols - 1.001);
+    const fz = THREE.MathUtils.clamp((z - t.north_z_m) / stepZ, 0, hiRows - 1.001);
+    const c0 = Math.floor(fx), r0 = Math.floor(fz);
+    const tx = fx - c0, tz = fz - r0;
+    const i00 = r0 * hiCols + c0;
+    const h00 = hiElev[i00];
+    const h10 = hiElev[i00 + 1];
+    const h01 = hiElev[i00 + hiCols];
+    const h11 = hiElev[i00 + hiCols + 1];
+    return (h00 * (1 - tx) + h10 * tx) * (1 - tz) + (h01 * (1 - tx) + h11 * tx) * tz;
+  };
+  finalSampler.rawDemSampler = rawDemSampler;
+  finalSampler.roadField = roadField;
+  finalSampler.urbanPadData = urbanPadData;
+  return finalSampler;
 }
 
-export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null, assetLib = null, surfaceSys = null) {
-  const { roadMats, curbInst, barrierColliders, medianColliders, knockableProps } = buildRoadAndCurbSystem(
+export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler, sharedUniforms, csm = null, assetLib = null, surfaceSys = null, colliderGrid = null, maxAniso = 8) {
+  const highwayRefs = buildRoadAndCurbSystem(
     scene,
     surfaceSys,
     sharedUniforms,
     csm,
     assetLib
   );
-  const obstacleColliders = [...barrierColliders, ...medianColliders];
+  const dividerRefs = buildKathmanduRoadDividers(scene, surfaceSys, sharedUniforms, csm, maxAniso, assetLib);
+  const { roadMats, curbInst, barrierColliders, medianColliders, knockableProps } = highwayRefs;
+  const obstacleColliders = [...barrierColliders, ...medianColliders, ...dividerRefs.dividerColliders];
   const allKnockables = [...knockableProps];
 
   // Rivers & Waterbodies (natural silty Himalayan tone + animated ripples)
@@ -172,20 +249,31 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     scene.add(new THREE.Mesh(rGeo, riverMat));
   }
 
-  // Parks & Airport Apron (merged into 2 draw calls instead of 419!)
+  // Compact urban parks draped directly onto sculpted terrain vertices (removes all hovering flat aero/slope slabs!)
   const parkGeos = [];
-  const aeroGeos = [];
   for (const p of worldData.parks) {
-    if (p.pts.length < 3) continue;
+    if (p.aero || p.pts.length < 3) continue;
+    if (p.pts.length >= 6 && p.pts.some((pt) => Math.hypot(pt[0] - 1263, pt[2] - 569) < 160)) continue;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const pt of p.pts) {
+      if (pt[0] < minX) minX = pt[0];
+      if (pt[0] > maxX) maxX = pt[0];
+      if (pt[2] < minZ) minZ = pt[2];
+      if (pt[2] > maxZ) maxZ = pt[2];
+    }
+    if (maxX - minX > 260 || maxZ - minZ > 260) continue;
     const shape = new THREE.Shape();
     shape.moveTo(p.pts[0][0], p.pts[0][2]);
     for (let i = 1; i < p.pts.length; i++) shape.lineTo(p.pts[i][0], p.pts[i][2]);
     const geo = new THREE.ShapeGeometry(shape).toNonIndexed();
     geo.rotateX(Math.PI / 2);
-    const avgY = p.pts.reduce((s, v) => s + v[1], 0) / p.pts.length;
-    geo.translate(0, avgY + (p.aero ? 0.22 : 0.16), 0);
-    if (p.aero) aeroGeos.push(geo);
-    else parkGeos.push(geo);
+    const pAttr = geo.attributes.position;
+    for (let i = 0; i < pAttr.count; i++) {
+      const px = pAttr.getX(i), pz = pAttr.getZ(i);
+      pAttr.setY(i, terrainSampler(px, pz) + 0.14);
+    }
+    geo.computeVertexNormals();
+    parkGeos.push(geo);
   }
   if (parkGeos.length) {
     const mergedParks = mergeGeometries(parkGeos, false);
@@ -195,62 +283,62 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
       scene.add(m);
     }
   }
-  if (aeroGeos.length) {
-    const mergedAero = mergeGeometries(aeroGeos, false);
-    if (mergedAero) {
-      const m = new THREE.Mesh(mergedAero, new THREE.MeshStandardMaterial({ color: 0x3b404c, roughness: 0.9, side: THREE.DoubleSide }));
-      m.receiveShadow = true;
-      scene.add(m);
-    }
-  }
 
   // 300 m New Baneshwor Street Architectural Showcase + 4x4 Frustum-Culled Instanced City Tiles
   const facTex = createKathmanduFacadeTextures();
   const showcase = buildNewBaneshworShowcase(scene, buildings, terrainSampler, facTex, csm, assetLib, surfaceSys);
+  const archRefs = buildKathmanduArchitecture(scene, buildings, surfaceSys, terrainSampler, sharedUniforms, csm, assetLib, maxAniso);
   obstacleColliders.push(...showcase.obstacleColliders);
+  if (archRefs?.extraColliders?.length) obstacleColliders.push(...archRefs.extraColliders);
   allKnockables.push(...showcase.knockableProps);
   const bldgMat = createParallaxFacadeMaterial(facTex, sharedUniforms, csm);
   const bldgGeo = new THREE.BoxGeometry(1, 1, 1);
-
-  const tankGeo = new THREE.CylinderGeometry(0.62, 0.62, 1.3, 6);
-  const tankMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 });
-  registerMaterialWithCSMAndShader(tankMat, csm, "ktm_tanks");
+  // Set +Y roof & -Y base face UVs (indices 8..15) strictly to solid plaster corner -> zero windows painted on flat rooftops!
+  const bUv = bldgGeo.attributes.uv;
+  for (let vi = 8; vi < 16; vi++) {
+    bUv.setXY(vi, 0.02, 0.96);
+  }
+  bUv.needsUpdate = true;
+  const bColArr = new Float32Array(bldgGeo.attributes.position.count * 3).fill(1.0);
+  bldgGeo.setAttribute("color", new THREE.BufferAttribute(bColArr, 3));
 
   const palette = [0xebd8be, 0xd8a888, 0xc9d7e3, 0xe8e2d5, 0xc47760, 0xbbc4cf];
   const ranaPalette = [0xf4efe4, 0xebe3d3, 0xf7f3ea];
   const brickPalette = [0xb65c42, 0xc97b58, 0xe3d5c0, 0x9f4b36];
-  const tankCols = [0x141619, 0x1e4d8c];
 
-  // Partition 68,674 buildings into 4x4 spatial World Partition tiles for GPU frustum culling
-  const bBins = Array.from({ length: 16 }, () => []);
+  // Partition remaining background buildings into 2x2 spatial World Partition tiles (keeps Calls <= 420)
+  const GRID_N = 2;
+  const bBins = Array.from({ length: GRID_N * GRID_N }, () => []);
   for (let i = 0; i < buildings.length; i++) {
-    if (showcase.handledIndices.has(i)) continue;
-    const [x, , z] = buildings[i];
-    const gx = Math.max(0, Math.min(3, Math.floor(((x + 3000) / 6000) * 4)));
-    const gz = Math.max(0, Math.min(3, Math.floor(((z + 2500) / 5000) * 4)));
-    bBins[gz * 4 + gx].push(i);
+    if (showcase.handledIndices.has(i) || archRefs.handledIndices.has(i)) continue;
+    const [x, , z, , h] = buildings[i];
+    if (Math.abs(x - 151.05) < 55 && z > 10 && z < 120) continue;
+    if (Math.hypot(x - (-2325.1), z - (-1162.7)) < 36 && (h > 40 || Math.hypot(x - (-2354.3), z - (-1168.3)) < 12)) continue;
+    if (isInsideTIAExclusion(x, z)) continue;
+    const gx = Math.max(0, Math.min(GRID_N - 1, Math.floor(((x + 3000) / 6000) * GRID_N)));
+    const gz = Math.max(0, Math.min(GRID_N - 1, Math.floor(((z + 2500) / 5000) * GRID_N)));
+    bBins[gz * GRID_N + gx].push(i);
   }
 
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
   const bldgTiles = [];
-  const tankTiles = [];
 
   for (const bin of bBins) {
     if (!bin.length) continue;
     const bTile = new THREE.InstancedMesh(bldgGeo, bldgMat, bin.length);
-    bTile.castShadow = true;
+    bTile.castShadow = false; // Showcase, hero architecture, landmarks, trees & vehicles cast crisp shadows
     bTile.receiveShadow = true;
-    const tCount = Math.floor(bin.length / 3);
-    const tTile = tCount > 0 ? new THREE.InstancedMesh(tankGeo, tankMat, tCount) : null;
-    let tIdx = 0;
 
+    const padElevs = terrainSampler.urbanPadData?.buildingPadElevs;
     for (let k = 0; k < bin.length; k++) {
       const idx = bin[k];
-      const [x, y, z, w, h, d, rot, pIdx] = buildings[idx];
-      dummy.position.set(x, y + h * 0.5, z);
+      const [x, , z, w, h, d, rot, pIdx] = buildings[idx];
+      const groundBase = (padElevs && padElevs[idx] !== undefined) ? padElevs[idx] : terrainSampler(x, z);
+      const foundH = h + 1.50;
+      dummy.position.set(x, groundBase + foundH * 0.5 - 1.50, z);
       dummy.rotation.set(0, rot, 0);
-      dummy.scale.set(w, h, d);
+      dummy.scale.set(w, foundH, d);
       dummy.updateMatrix();
       bTile.setMatrixAt(k, dummy.matrix);
 
@@ -262,173 +350,57 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
         col.setHex(palette[pIdx]);
       }
       bTile.setColorAt(k, col);
-
-      if (tTile && k % 3 === 0 && tIdx < tCount) {
-        dummy.position.set(x, y + h + 0.65, z);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        tTile.setMatrixAt(tIdx, dummy.matrix);
-        col.setHex(tankCols[tIdx % 2]);
-        tTile.setColorAt(tIdx, col);
-        tIdx++;
-      }
     }
     bTile.instanceMatrix.needsUpdate = true;
     if (bTile.instanceColor) bTile.instanceColor.needsUpdate = true;
     bTile.computeBoundingSphere();
     scene.add(bTile);
     bldgTiles.push(bTile);
-
-    if (tTile) {
-      tTile.instanceMatrix.needsUpdate = true;
-      if (tTile.instanceColor) tTile.instanceColor.needsUpdate = true;
-      tTile.computeBoundingSphere();
-      scene.add(tTile);
-      tankTiles.push(tTile);
-    }
   }
 
   const bldgInst = {
-    get castShadow() { return bldgTiles[0]?.castShadow ?? true; },
-    set castShadow(v) { for (const t of bldgTiles) t.castShadow = v; },
+    get castShadow() { return bldgTiles[0]?.castShadow ?? false; },
+    set castShadow(v) { for (const t of bldgTiles) t.castShadow = false; },
   };
   const tankInst = {
-    get visible() { return tankTiles[0]?.visible ?? true; },
-    set visible(v) { for (const t of tankTiles) t.visible = v; },
+    get visible() { return archRefs.tankInstGroup?.[0]?.visible ?? true; },
+    set visible(v) { for (const t of (archRefs.tankInstGroup || [])) if (t) t.visible = v; },
   };
 
-  // Vegetation (Kathmandu Trees kept strictly clear of roads, carriageways & chowk aprons)
-  const ROAD_CELL = 24;
-  const roadSpatialMap = new Map();
-  for (const r of worldData.roads) {
-    const isMaj = r.hw.includes("trunk") || r.hw.includes("primary") || r.hw.includes("secondary");
-    const minDist = isMaj ? 12.2 : 6.8;
-    for (let k = 0; k < r.pts.length; k++) {
-      const [rx, , rz] = r.pts[k];
-      const key = `${Math.floor(rx / ROAD_CELL)}_${Math.floor(rz / ROAD_CELL)}`;
-      let arr = roadSpatialMap.get(key);
-      if (!arr) { arr = []; roadSpatialMap.set(key, arr); }
-      arr.push([rx, rz, minDist]);
-    }
-  }
-  const isClearOfRoadsAndChowks = (tx, tz) => {
-    for (const lm of worldData.landmarks) {
-      const dx = tx - lm.ue5_cm.x * 0.01;
-      const dz = tz - lm.ue5_cm.y * 0.01;
-      if (dx * dx + dz * dz < 22 * 22) return false;
-    }
-    const cx = Math.floor(tx / ROAD_CELL);
-    const cz = Math.floor(tz / ROAD_CELL);
-    for (let gx = cx - 1; gx <= cx + 1; gx++) {
-      for (let gz = cz - 1; gz <= cz + 1; gz++) {
-        const arr = roadSpatialMap.get(`${gx}_${gz}`);
-        if (!arr) continue;
-        for (const [rx, rz, md] of arr) {
-          const dx = tx - rx, dz = tz - rz;
-          if (dx * dx + dz * dz < md * md) return false;
-        }
-      }
-    }
-    return true;
+  // 6-Species Kathmandu Valley Urban Plantation, Medians, Shrubs, Grass & Botanical Wind Foliage (Real 3D GLBs)
+  const vegetation = buildKathmanduVegetation(scene, worldData, surfaceSys, colliderGrid, highwayRefs, sharedUniforms, csm, assetLib);
+  obstacleColliders.push(...vegetation.treeColliders);
+  const crownInst = {
+    get castShadow() { return vegetation.allTreeCrowns[0]?.castShadow ?? true; },
+    set castShadow(v) {
+      for (const c of vegetation.allTreeCrowns) c.castShadow = v;
+    },
   };
 
-  const treePositions = [];
-  for (const p of worldData.parks) {
-    if (p.aero || p.pts.length < 3) continue;
-    for (let k = 0; k < p.pts.length; k += 3) {
-      const [px, , pz] = p.pts[k];
-      if (isClearOfRoadsAndChowks(px, pz)) treePositions.push([px, terrainSampler(px, pz), pz]);
-    }
-  }
-  for (let i = 0; i < worldData.roads.length && treePositions.length < 1200; i += 5) {
-    const r = worldData.roads[i];
-    if (!(r.hw.includes("trunk") || r.hw.includes("primary") || r.hw.includes("secondary"))) continue;
-    for (let j = 0; j < r.pts.length - 1; j += 3) {
-      const [rx, , rz] = r.pts[j];
-      const [nxp, , nzp] = r.pts[j + 1];
-      const dx = nxp - rx, dz = nzp - rz;
-      const segLen = Math.hypot(dx, dz) || 1;
-      const side = (i + j) % 2 === 0 ? 1 : -1;
-      const ox = rx + (-dz / segLen) * 14.0 * side;
-      const oz = rz + (dx / segLen) * 14.0 * side;
-      if (isClearOfRoadsAndChowks(ox, oz)) treePositions.push([ox, terrainSampler(ox, oz), oz]);
-    }
-  }
-  const treeCount = treePositions.length;
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4f3b2c, roughness: 0.95 });
-  registerMaterialWithCSMAndShader(trunkMat, csm, "ktm_trunk");
-  const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.30, 3.6, 6), trunkMat, treeCount);
-  trunkInst.castShadow = true;
-
-  // Crossed botanical leaf cards (3 intersecting planes merged into 1 instanced geometry)
-  const leafClusterTex = createLeafClusterTexture();
-  const cardGeos = [];
-  for (let a = 0; a < 3; a++) {
-    const g = new THREE.PlaneGeometry(5.0, 4.4);
-    g.rotateY((a * Math.PI) / 3);
-    cardGeos.push(g);
-  }
-  const crownGeo = mergeGeometries(cardGeos, false);
-  const crownMat = new THREE.MeshStandardMaterial({
-    map: leafClusterTex,
-    alphaTest: 0.42,
-    side: THREE.DoubleSide,
-    roughness: 0.85,
-  });
-  registerMaterialWithCSMAndShader(crownMat, csm, "ktm_crown");
-  const crownInst = new THREE.InstancedMesh(crownGeo, crownMat, treeCount);
-  crownInst.castShadow = true;
-  crownInst.receiveShadow = true;
-  const treePalette = [0x4c8248, 0x568d4e, 0x3b6e3e, 0x9b74c7];
-  for (let i = 0; i < treeCount; i++) {
-    const [tx, ty, tz] = treePositions[i];
-    dummy.position.set(tx, ty + 1.8, tz);
-    dummy.rotation.set(0, (i * 1.1) % Math.PI, 0);
-    dummy.scale.set(1, 1, 1);
-    dummy.updateMatrix();
-    trunkInst.setMatrixAt(i, dummy.matrix);
-
-    const sc = 0.85 + (i % 5) * 0.14;
-    dummy.position.set(tx, ty + 4.3, tz);
-    dummy.scale.set(sc, sc, sc);
-    dummy.updateMatrix();
-    crownInst.setMatrixAt(i, dummy.matrix);
-    col.setHex(i % 14 === 0 ? treePalette[3] : treePalette[i % 3]);
-    crownInst.setColorAt(i, col);
-  }
-  trunkInst.instanceMatrix.needsUpdate = true;
-  crownInst.instanceMatrix.needsUpdate = true;
-  if (crownInst.instanceColor) crownInst.instanceColor.needsUpdate = true;
-  trunkInst.computeBoundingSphere();
-  crownInst.computeBoundingSphere();
-  scene.add(trunkInst, crownInst);
-
-  // Register tree trunk colliders (skip inside showcase where showcase already registers)
-  for (let i = 0; i < treeCount; i++) {
-    const [tx, , tz] = treePositions[i];
-    obstacleColliders.push({ x: tx, z: tz, r: 0.34, kind: "tree" });
-  }
-
-  // Streetlights along main arterials (placed cleanly outside carriageway width via normal offset)
+  // Outer Sidewalk-Edge Streetlights + Kathmandu Yellow/Black Base Safety Collars (inside blue/yellow curb!)
   const lightPositions = [];
-  for (let i = 0; i < worldData.roads.length && lightPositions.length < 900; i++) {
-    const r = worldData.roads[i];
-    if (!(r.hw.includes("trunk") || r.hw.includes("primary"))) continue;
-    for (let j = 0; j < r.pts.length - 1; j += 3) {
-      const [lx, , lz] = r.pts[j];
-      const [nxp, , nzp] = r.pts[j + 1];
+  for (let i = 0; i < surfaceSys.roads.length && lightPositions.length < 750; i++) {
+    const r = surfaceSys.roads[i];
+    if (r.br || !(r.hw.includes("trunk") || r.hw.includes("primary"))) continue;
+    const roadHw = r.tier === 1 ? (r.width ? r.width * 0.5 : 8.6) : 5.75;
+    for (let j = 0; j < r.pts.length - 1; j += 5) {
+      if (r.tier === 1 || r.tier === 2) continue; // Handled cleanly by NEA concrete utility poles on footpaths
+      const { x: lx, z: lz } = r.pts[j];
+      const { x: nxp, z: nzp } = r.pts[j + 1];
       const dx = nxp - lx, dz = nzp - lz;
       const segLen = Math.hypot(dx, dz) || 1;
-      const ox = lx + (-dz / segLen) * 9.8;
-      const oz = lz + (dx / segLen) * 9.8;
-      if (!isClearOfRoadsAndChowks(ox, oz)) continue;
-      const oy = surfaceSys ? surfaceSys.sampleSurface(ox, oz).y : terrainSampler(ox, oz);
+      const ox = lx + (-dz / segLen) * (roadHw + 0.52);
+      const oz = lz + (dx / segLen) * (roadHw + 0.52);
+      if (surfaceSys.nearJunction(ox, oz, 18.0)) continue;
+      if (surfaceSys.isPointInAsphaltOrJunction(ox, oz, -1, 1.5, 3)) continue;
+      const oy = surfaceSys.sampleSurface(ox, oz).y;
       lightPositions.push([ox, oy, oz]);
       obstacleColliders.push({ x: ox, z: oz, r: 0.22, kind: "pole" });
     }
   }
-  const poleInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.10, 0.14, 7.5, 6), new THREE.MeshStandardMaterial({ color: 0x6b7280, metalness: 0.7, roughness: 0.4 }), lightPositions.length);
+  const poleInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.10, 0.14, 7.5, 6), new THREE.MeshStandardMaterial({ color: 0x4b5563, metalness: 0.7, roughness: 0.4 }), lightPositions.length);
+  const collarMat = new THREE.MeshStandardMaterial({ color: 0xe0b81c, roughness: 0.55, metalness: 0.15 });
+  const collarInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.145, 0.155, 1.05, 8), collarMat, lightPositions.length);
   const lampMat = new THREE.MeshStandardMaterial({ color: 0x333842, emissive: 0xffd278, emissiveIntensity: 0.0 });
   const lampInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 6, 6), lampMat, lightPositions.length);
   for (let i = 0; i < lightPositions.length; i++) {
@@ -438,15 +410,20 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     dummy.scale.set(1, 1, 1);
     dummy.updateMatrix();
     poleInst.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(lx, ly + 0.52, lz);
+    dummy.updateMatrix();
+    collarInst.setMatrixAt(i, dummy.matrix);
     dummy.position.set(lx, ly + 7.5, lz);
     dummy.updateMatrix();
     lampInst.setMatrixAt(i, dummy.matrix);
   }
   poleInst.instanceMatrix.needsUpdate = true;
+  collarInst.instanceMatrix.needsUpdate = true;
   lampInst.instanceMatrix.needsUpdate = true;
   poleInst.computeBoundingSphere();
+  collarInst.computeBoundingSphere();
   lampInst.computeBoundingSphere();
-  scene.add(poleInst, lampInst);
+  scene.add(poleInst, collarInst, lampInst);
 
   // Hero Landmarks (Maitighar Flag .obj, BICC Era Toggle, Bijulibazar Arch, Rani Pokhari, Ghantaghar, Pashupatinath, TIA Runway 02/20 + AI Aircraft)
   const texLoader = new THREE.TextureLoader();
@@ -497,6 +474,41 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   biccFireRoof.visible = false;
   scene.add(biccFireRoof);
 
+  // Post-Fire Ruins & Rubble Props from materials/apocalyptic_city.glb (Era Toggle: 2026 Post-Fire)
+  const biccPostFireRuins = new THREE.Group();
+  if (assetLib?.models?.postfire_ruins) {
+    const ruinSrc = assetLib.models.postfire_ruins;
+    const facadeNode = ruinSrc.getObjectByName("DamagedFacade");
+    const rubbleNode = ruinSrc.getObjectByName("RubblePile");
+    if (facadeNode) {
+      for (const [ox, oz, yaw] of [[-16, -24, 0], [18, -24, Math.PI], [-1085.45 - bPos[0], -772.71 - bPos[2], 0.4]]) {
+        const fc = facadeNode.clone();
+        fc.position.set(bPos[0] + ox, bPos[1] + 4.9, bPos[2] + oz);
+        fc.rotation.y = yaw;
+        biccPostFireRuins.add(fc);
+      }
+    }
+    if (rubbleNode) {
+      for (const [rx, rz, yaw] of [[-10, -32, 0.3], [14, -30, -0.5], [-1095 - bPos[0], -782 - bPos[2], 1.1]]) {
+        const rb = rubbleNode.clone();
+        rb.position.set(bPos[0] + rx, bPos[1] + 1.65, bPos[2] + rz);
+        rb.rotation.y = yaw;
+        biccPostFireRuins.add(rb);
+      }
+    }
+  }
+  biccPostFireRuins.visible = false;
+  scene.add(biccPostFireRuins);
+
+  // Dharahara Sundhara 72m Hero Landmark (at exact Sundhara Dharahara tower footprint -2325.1, -1162.7)
+  const dhPos = [-2325.1, terrainSampler(-2325.1, -1162.7), -1162.7];
+  if (assetLib?.models?.dharahara) {
+    const dhClone = assetLib.models.dharahara.clone();
+    dhClone.position.set(dhPos[0], dhPos[1], dhPos[2]);
+    scene.add(dhClone);
+    obstacleColliders.push({ x: dhPos[0], z: dhPos[2], r: 12.5, kind: "landmark" });
+  }
+
   // Bijulibazar 51.5m Twin Network Arch Bridge (Lofted GLB when available)
   const bjPos = [-617.45, terrainSampler(-617.45, -224.41), -224.41];
   if (assetLib?.models?.bijulibazar_arch) {
@@ -528,7 +540,7 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
   scene.add(ghTower);
   obstacleColliders.push({ x: ghPos[0], z: ghPos[2], w: 6, d: 6, rot: 0, kind: "landmark" });
 
-  // Pashupatinath 23.7m 2-Tier Gilded Pagoda (Lofted GLB when available)
+  // Pashupatinath 23.7m 2-Tier Gilded Pagoda (Lofted GLB when available) + Diya & Bagmati Boulder Dressing
   const pPos = [1230.55, terrainSampler(1230.55, -2239.71), -2239.71];
   if (assetLib?.models?.pashupatinath_pagoda) {
     const pagClone = assetLib.models.pashupatinath_pagoda.clone();
@@ -546,43 +558,134 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     scene.add(pRoof);
   }
 
-  // TIA Runway 02/20 + PAPI lights + AI Aircraft
-  const rwy = worldData.m4_audit.tribhuvan_intl_airport.runway_02_20;
-  const r02 = rwy.rwy02_thr_ue5_cm;
-  const r20 = rwy.rwy20_thr_ue5_cm;
-  const p0 = new THREE.Vector3((r02.x_cm ?? r02.x) / 100, (r02.z_cm ?? r02.z) / 100 + 0.6, (r02.y_cm ?? r02.y) / 100);
-  const p1 = new THREE.Vector3((r20.x_cm ?? r20.x) / 100, (r20.z_cm ?? r20.z) / 100 + 0.6, (r20.y_cm ?? r20.y) / 100);
-  const rwyMesh = new THREE.Mesh(new THREE.BoxGeometry(46, 0.8, p0.distanceTo(p1)), new THREE.MeshStandardMaterial({ color: 0x262b33, roughness: 0.82 }));
-  rwyMesh.position.copy(p0.clone().add(p1).multiplyScalar(0.5));
-  rwyMesh.lookAt(p1);
-  rwyMesh.receiveShadow = true;
-  scene.add(rwyMesh);
-
-  const nightLightsGroup = new THREE.Group();
-  for (let i = 0; i <= 24; i++) {
-    const lp = p0.clone().lerp(p1, i / 24);
-    const bulb = new THREE.Mesh(
-      new THREE.SphereGeometry(1.5, 6, 6),
-      new THREE.MeshStandardMaterial({ color: i < 4 ? 0xff4444 : 0xfff2b2, emissive: i < 4 ? 0xff3333 : 0xffe699, emissiveIntensity: 3.2 })
-    );
-    bulb.position.set(lp.x, lp.y + 1.1, lp.z);
-    nightLightsGroup.add(bulb);
+  // Brass Diya Lanterns around Pashupatinath Temple Terrace (Poly Haven CC0 asset)
+  if (assetLib?.models?.brass_diya_lantern) {
+    const dDummy = new THREE.Object3D();
+    const diyaOffsets = [[-11, -11], [11, -11], [-11, 11], [11, 11], [0, -14], [0, 14]];
+    assetLib.models.brass_diya_lantern.traverse((ch) => {
+      if (!ch.isMesh || !ch.geometry) return;
+      const dMat = ch.material ? ch.material.clone() : new THREE.MeshStandardMaterial({ color: 0xd4a438, metalness: 0.8, roughness: 0.3 });
+      dMat.emissive = new THREE.Color(0xff9933);
+      dMat.emissiveIntensity = 1.4;
+      const dInst = new THREE.InstancedMesh(ch.geometry, dMat, diyaOffsets.length);
+      diyaOffsets.forEach(([ox, oz], idx) => {
+        const y = terrainSampler(pPos[0] + ox, pPos[2] + oz);
+        dDummy.position.set(pPos[0] + ox, y, pPos[2] + oz);
+        dDummy.scale.setScalar(1.4);
+        dDummy.updateMatrix();
+        dInst.setMatrixAt(idx, dDummy.matrix);
+      });
+      dInst.instanceMatrix.needsUpdate = true;
+      scene.add(dInst);
+    });
   }
-  nightLightsGroup.visible = false;
-  scene.add(nightLightsGroup);
 
-  const aiAircraft = [];
-  for (let i = 0; i < 2; i++) {
-    const plane = new THREE.Group();
-    const fuse = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 34, 12), new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.25 }));
-    fuse.rotation.x = Math.PI / 2;
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(32, 0.5, 5.5), new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.35 }));
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.6, 7, 4), new THREE.MeshStandardMaterial({ color: 0xc62828 }));
-    tail.position.set(0, 3.5, -14);
-    plane.add(fuse, wing, tail);
-    scene.add(plane);
-    aiAircraft.push({ mesh: plane, phase: i * 0.5, p0, p1 });
+  // Poly Haven Riverbank Boulders along Bagmati / Dhobi Khola Embankments
+  const boulderSrc = assetLib?.models?.boulder_01 || assetLib?.models?.coast_rocks_01;
+  if (boulderSrc && worldData?.rivers?.length) {
+    const boulderPts = [];
+    for (const rv of worldData.rivers) {
+      for (let i = 0; i < rv.pts.length && boulderPts.length < 180; i += 6) {
+        const [rx, , rz] = rv.pts[i];
+        const bx = rx + (i % 2 === 0 ? 11.0 : -11.0);
+        const bz = rz + ((i * 7) % 5) - 2;
+        if (!surfaceSys.isPointInAsphaltOrJunction(bx, bz, -1, 1.5, 2)) {
+          boulderPts.push([bx, terrainSampler(bx, bz) - 0.15, bz, 0.7 + (i % 4) * 0.25, (i * 1.3) % 6.28]);
+        }
+      }
+    }
+    if (boulderPts.length) {
+      const bDummy = new THREE.Object3D();
+      boulderSrc.traverse((ch) => {
+        if (!ch.isMesh || !ch.geometry) return;
+        const bInst = new THREE.InstancedMesh(ch.geometry, ch.material, boulderPts.length);
+        bInst.castShadow = false;
+        bInst.receiveShadow = true;
+        boulderPts.forEach(([bx, by, bz, sc, yaw], idx) => {
+          bDummy.position.set(bx, by, bz);
+          bDummy.rotation.set(0, yaw, 0);
+          bDummy.scale.setScalar(sc);
+          bDummy.updateMatrix();
+          bInst.setMatrixAt(idx, bDummy.matrix);
+        });
+        bInst.instanceMatrix.needsUpdate = true;
+        bInst.computeBoundingSphere();
+        scene.add(bInst);
+      });
+    }
   }
+
+  // Full Sloped Tribhuvan International Airport Highland Complex (Runway 02/20, Taxiway G, Aprons, Terminals, ATC Tower, Cat-I Trestles, Perimeter Wall & Hillside Canopy)
+  const tiaRefs = buildTIAHighlandComplex(
+    scene,
+    worldData,
+    terrainSampler,
+    terrainSampler.rawDemSampler || terrainSampler,
+    surfaceSys,
+    sharedUniforms,
+    csm,
+    highwayRefs,
+    obstacleColliders,
+    assetLib,
+    colliderGrid
+  );
+  const { nightLightsGroup, aiAircraft } = tiaRefs;
+
+  // Uplifted Kathmandu Concrete Box-Girder Flyover (>= 6.05m headroom), 3 Steel Skybridges, OSM Concrete Bridge Decks & Instanced Urban Fill
+  const bridgeRefs = buildKathmanduBridgesAndFlyovers(scene, surfaceSys, highwayRefs, sharedUniforms, csm, assetLib);
+  if (tiaRefs?.complex?.upperBarriers?.length) {
+    bridgeRefs.upperBarriers.push(...tiaRefs.complex.upperBarriers);
+  }
+  surfaceSys.setElevatedBridgeData?.(bridgeRefs);
+  obstacleColliders.push(...bridgeRefs.pierColliders);
+  const urbanFillRefs = buildKathmanduUrbanFiller(scene, buildings, surfaceSys, terrainSampler.urbanPadData, csm, assetLib);
+  const utilityRefs = buildKathmanduUtilityPoles(scene, surfaceSys, csm, assetLib, archRefs?.serviceDropAnchors || []);
+  if (utilityRefs?.poleColliders?.length) obstacleColliders.push(...utilityRefs.poleColliders);
+  const tinkuneRefs = buildRealTinkuneGround(scene, worldData, terrainSampler, surfaceSys, sharedUniforms, csm, maxAniso, assetLib);
+  if (tinkuneRefs?.fenceColliders?.length) obstacleColliders.push(...tinkuneRefs.fenceColliders);
+
+  // Automatic Nepali "बाटो बन्द छ • ROAD CLOSED" Barricades at every map boundary & inaccessible stub end
+  const roadClosedBarricades = buildRoadClosedBarricadeSystem(scene, surfaceSys, csm, maxAniso, sharedUniforms);
+  if (roadClosedBarricades?.barricadeColliders?.length) obstacleColliders.push(...roadClosedBarricades.barricadeColliders);
+
+  // Single Authoritative Ground Collider built from the EXACT rendered road, apron, sidewalk & bridge vertex triangles
+  const renderedGroundCollider = new RenderedGroundCollider(terrainSampler, 16.0);
+  const rb = highwayRefs.renderedRoadBuffers;
+  if (rb) {
+    const tierFric = [1.0, 1.0, 0.96, 0.92];
+    const tierKinds = ["bridge", "arterial", "street", "alley"];
+    for (let t = 0; t < 4; t++) {
+      if (rb.tierPos[t]?.length) renderedGroundCollider.addTrianglesFromPositions(rb.tierPos[t], tierKinds[t], tierFric[t]);
+    }
+    if (rb.mergedApronsGeo) renderedGroundCollider.addBufferGeometry(rb.mergedApronsGeo, "junction", 1.0);
+    if (rb.sidewalkPos?.length) renderedGroundCollider.addTrianglesFromPositions(rb.sidewalkPos, "sidewalk", 0.92);
+    if (rb.tactilePos?.length) renderedGroundCollider.addTrianglesFromPositions(rb.tactilePos, "sidewalk", 0.92);
+    if (rb.blisterPos?.length) renderedGroundCollider.addTrianglesFromPositions(rb.blisterPos, "sidewalk", 0.92);
+  }
+  if (tiaRefs?.groundMeshes) {
+    const gmKinds = ["runway", "runway", "runway", "runway", "taxiway", "apron", "tia_ramp"];
+    tiaRefs.groundMeshes.forEach((gm, idx) => {
+      if (gm?.geometry) renderedGroundCollider.addBufferGeometry(gm.geometry, gmKinds[idx] || "tia_ramp", 1.02);
+    });
+  }
+  if (tiaRefs?.complex?.upperDecksGeo?.length) {
+    for (const dg of tiaRefs.complex.upperDecksGeo) {
+      renderedGroundCollider.addBufferGeometry(dg, "tia_parking", 1.0);
+    }
+  }
+  if (tinkuneRefs?.colliderGeos?.length) {
+    for (const tg of tinkuneRefs.colliderGeos) {
+      renderedGroundCollider.addBufferGeometry(tg, "tinkune_turf", 0.92);
+    }
+  }
+  surfaceSys.setRenderedGroundCollider?.(renderedGroundCollider);
+
+  // Final unbreakable road-clearance safeguard: NEVER place poles, trees, shelters, stalls, or fences inside active driving lanes
+  const cleanObstacleColliders = obstacleColliders.filter((ob) => {
+    if (ob.kind === "concrete_divider" || ob.kind === "bridge_railing" || ob.kind === "road_closed_barricade" || ob.kind === "barrier") return true;
+    const rad = ob.r ? Math.min(1.2, ob.r * 0.5) : 0.4;
+    return !surfaceSys.isPointInAsphaltOrJunction(ob.x, ob.z, -1, rad, 2);
+  });
 
   return {
     bldgMat,
@@ -595,11 +698,24 @@ export function buildKathmanduWorld(scene, worldData, buildings, terrainSampler,
     nightLightsGroup,
     biccClassicRoof,
     biccFireRoof,
+    biccPostFireRuins,
     aiAircraft,
     riverNormal,
     showcase,
-    obstacleColliders,
+    obstacleColliders: cleanObstacleColliders,
     knockableProps: allKnockables,
+    vegetation,
+    highwayRefs,
+    bridges: bridgeRefs,
+    urbanFillRefs,
+    utilityRefs,
+    archRefs,
+    dividers: dividerRefs,
+    tinkune: tinkuneRefs,
+    roadClosedBarricades,
+    tiaController: tiaRefs,
+    renderedGroundCollider,
+    polePositions: lightPositions,
     getFlag: () => ({ flagMesh, flagBasePos }),
   };
 }

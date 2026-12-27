@@ -8,11 +8,27 @@
   {
     "imports": {
       "three": "./node_modules/three/build/three.module.js",
+      "three/webgpu": "./node_modules/three/build/three.webgpu.js",
+      "three/tsl": "./node_modules/three/build/three.tsl.js",
       "three/addons/": "./node_modules/three/examples/jsm/"
     }
   }
   </script>
   <style>
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("./assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("./assets/fonts/NotoSansDevanagari-Bold.ttf") format("truetype");
+      font-weight: 600 800;
+      font-style: normal;
+      font-display: swap;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #0c1017; font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif; color: #eef2f7; }
     #canvas-wrap { position: fixed; inset: 0; }
@@ -39,7 +55,35 @@
     #minimap { width: 240px; height: 188px; border-radius: 6px; background: #0f151f; display: block; border: 1px solid rgba(255,255,255,0.16); }
     #speedo { bottom: 14px; right: 14px; min-width: 250px; text-align: right; }
     #speed-num { font-size: 34px; font-weight: 800; color: #4ef0b8; font-variant-numeric: tabular-nums; }
-    #top-right { top: 14px; right: 14px; width: 265px; max-height: 55vh; overflow-y: auto; }
+    #top-right { top: 132px; right: 14px; width: 265px; max-height: 50vh; overflow-y: auto; }
+    #gtav-hud-cluster {
+      position: fixed; top: 14px; right: 14px; z-index: 26; text-align: right;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 5px; pointer-events: none;
+    }
+    #wanted-stars {
+      display: none; font-size: 21px; letter-spacing: 3px; font-weight: 900;
+      padding: 3px 10px; border-radius: 8px; background: rgba(10,14,22,0.78);
+      border: 1px solid rgba(255,255,255,0.18); text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    }
+    #cash-display {
+      font-size: 20px; font-weight: 900; color: #4ade80; font-variant-numeric: tabular-nums;
+      background: rgba(10,14,22,0.78); padding: 3px 11px; border-radius: 8px;
+      border: 1px solid rgba(74,222,128,0.32); text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+    #cash-popup {
+      display: none; font-size: 14px; font-weight: 800; padding: 2px 9px; border-radius: 6px;
+      background: rgba(10,14,22,0.85);
+    }
+    #job-meter {
+      display: none; max-width: 280px; background: rgba(12,18,28,0.88);
+      border: 1px solid rgba(250,204,21,0.45); border-radius: 8px; padding: 6px 10px;
+      font-size: 11px; text-align: right; color: #fef08a;
+    }
+    #busted-banner {
+      display: none; position: fixed; inset: 0; z-index: 48; pointer-events: none;
+      align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+      background: rgba(0,0,0,0.42); backdrop-filter: blur(2px);
+    }
     .lm-btn { display: block; width: 100%; text-align: left; margin-top: 4px; padding: 4px 7px; font-size: 11px; }
     #loading {
       position: fixed; inset: 0; z-index: 50; background: #0b0f17; display: flex;
@@ -51,7 +95,10 @@
 <body>
   <div id="loading">
     <div style="font-size:20px;font-weight:700;color:#ffd166;">GTA Kathmandu — 1:1 Digital Twin (EPSG:32645)</div>
-    <div id="load-status" style="color:#a7b4c6;font-size:13px;">Loading 16m Copernicus DEM, 3,496 Textured Roads, 68,674 Buildings &amp; Physics...</div>
+    <div id="load-status" style="color:#a7b4c6;font-size:13px;">Loading 16m Copernicus DEM, Meshopt Vehicles &amp; Physics...</div>
+    <div style="width:320px;height:6px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden;margin-top:4px;">
+      <div id="load-bar-fill" style="width:8%;height:100%;background:linear-gradient(90deg,#ffd166,#4ef0b8);transition:width 0.12s ease;"></div>
+    </div>
   </div>
   <div id="canvas-wrap"></div>
 
@@ -61,13 +108,16 @@
       <button id="btn-hud" title="Toggle HUD Panels (G)">HUD (G)</button>
     </div>
     <div id="top-left-body">
-      <div class="sub">26.76 km² Twin • Origin: Baneshwor (1308 m) • <span class="tag">LHT / RHD</span> <span class="tag">CSM + PBR</span></div>
-      <div style="font-size:11px;"><b>Drive/Walk:</b> <code>WASD</code> | <b>Brake:</b> <code>Space</code> | <b>Enter/Exit:</b> <code>E</code> | <b>Reset:</b> <code>R</code> | <b>Horn:</b> <code>H</code></div>
+      <div class="sub">26.76 km² Twin • Origin: Baneshwor (1308 m) • <span class="tag">LHT / RHD</span> <span class="tag">Char: Balen Shah 3D</span></div>
+      <div id="controls-prompt" style="font-size:11px;"><b>Drive:</b> <code>WASD</code> | <b>Brake:</b> <code>Space</code> | <b>Phone:</b> <code>↑ Arrow</code> | <b>Radio:</b> <code>Hold Q</code> | <b>Job:</b> <code>J</code></div>
       <div class="pill-row">
         <button id="btn-cam">Cam: 3P Chase (C)</button>
         <button id="btn-veh">Vehicle (V)</button>
+        <button id="btn-phone">📱 Phone (↑)</button>
         <button id="btn-era">Era: Pre-2025 (N)</button>
         <button id="btn-perf" class="active">Graphics: High (P)</button>
+        <button id="btn-traffic">Traffic: Normal</button>
+        <button id="btn-fms">Nepal FMs</button>
         <button id="btn-tonemap">Tone: ACES (L)</button>
         <button id="btn-mute">Audio: On (M)</button>
         <button id="btn-showcase">Showcase: Baneshwor</button>
@@ -90,6 +140,19 @@
     </div>
   </div>
 
+  <div id="gtav-hud-cluster">
+    <div id="wanted-stars">★ ★ ★ ☆ ☆</div>
+    <div id="cash-display">NPR 25,000</div>
+    <div id="cash-popup">+NPR 450</div>
+    <div id="job-meter"></div>
+    <button id="btn-phone-pill" style="pointer-events:auto;background:rgba(15,23,42,0.86);border-color:rgba(78,240,184,0.45);font-size:11px;padding:3px 9px;">📱 Phone (↑)</button>
+  </div>
+
+  <div id="busted-banner">
+    <div style="font-size:52px;font-weight:900;color:#ef4444;letter-spacing:4px;text-shadow:0 4px 24px rgba(0,0,0,0.9);">BUSTED • पक्राउ</div>
+    <div id="busted-sub" style="font-size:15px;font-weight:700;color:#f8fafc;background:rgba(15,23,42,0.85);padding:6px 16px;border-radius:8px;">Police Fine Paid • Respawned</div>
+  </div>
+
   <div id="top-right" class="hud-panel">
     <div style="font-weight:700;color:#ffd166;margin-bottom:4px;">15 Verified Landmarks (Teleport)</div>
     <div id="landmark-list"></div>
@@ -101,14 +164,18 @@
   </div>
 
   <div id="speedo" class="hud-panel">
-    <div id="veh-label" style="font-size:12px;font-weight:700;color:#ffd166;">Mahindra Scorpio Classic W110 (RHD)</div>
+    <div id="veh-label" style="font-size:12px;font-weight:700;color:#ffd166;">Toyota Fortuner 2.8L 4x4 (2021, RHD)</div>
     <div><span id="speed-num">0</span> <span style="font-size:13px;color:#a7b4c6;">km/h</span> &nbsp;<span id="gear-rpm" style="font-size:12px;color:#ffd166;">G1 • 820 RPM</span></div>
-    <div id="plate-label" style="font-size:11px;color:#cbd5e1;">Plate: BAGMATI BAA 2952 (2026 Embossed)</div>
+    <div id="plate-label" style="font-size:11px;color:#cbd5e1;">Plate: BAGMATI BAA 0001 (2026 Embossed)</div>
+    <div id="radio-hud-line" style="font-size:11px;color:#4da6ff;font-weight:600;margin-top:2px;">📻 96.1 MHz Radio Kantipur (Hold Q)</div>
     <div id="fps-label" style="font-size:10px;color:#7dd3fc;margin-top:2px;">FPS: --</div>
   </div>
 
   <div id="phys-debug-panel" class="hud-panel" style="display:none;bottom:14px;left:282px;right:276px;font-size:10.5px;font-family:monospace;color:#86efac;background:rgba(8,12,20,0.86);pointer-events:none;"></div>
+  <div id="wrong-way-banner" class="hud-panel" style="display:none;top:76px;left:50%;transform:translateX(-50%);background:rgba(153,27,27,0.88);border-color:#fca5a5;color:#fff;font-weight:700;font-size:13px;padding:7px 18px;pointer-events:none;">⚠ WRONG SIDE • बायाँ लेनमा चलाउनुहोस् (LHT)</div>
+  <div id="pelican-prompt" class="hud-panel" style="display:none;bottom:118px;left:50%;transform:translateX(-50%);background:rgba(12,18,28,0.90);border-color:#facc15;color:#fef08a;font-weight:700;font-size:12.5px;padding:7px 16px;pointer-events:none;"></div>
+  <div id="barricade-hint" class="hud-panel" style="display:none;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);border-color:#facc15;color:#fef08a;font-weight:700;font-size:12.5px;padding:8px 18px;pointer-events:none;">🚧 बाटो बन्द छ — Map Boundary Ahead. Please turn around.</div>
 
-  <script type="module" src="./main.js?v=13"></script>
+  <script type="module" src="./main.js?v=15"></script>
 </body>
 </html>

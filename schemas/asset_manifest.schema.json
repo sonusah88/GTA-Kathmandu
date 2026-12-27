@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GTA Kathmandu Asset Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "name",
+          "category",
+          "publisher",
+          "source_url",
+          "license_name",
+          "license_url",
+          "license_status",
+          "downloaded_at",
+          "local_files"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license_name": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string"
+          },
+          "license_status": {
+            "enum": [
+              "CLEARED",
+              "CLEARED_WITH_ATTRIBUTION",
+              "OWNER_APPROVAL_REQUIRED",
+              "REVIEW_REQUIRED",
+              "REJECTED"
+            ]
+          },
+          "attribution_required": {
+            "type": "boolean"
+          },
+          "attribution_text": {
+            "type": "string"
+          },
+          "commercial_game_use": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "redistribution_embedded": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "no_ai_tag": {
+            "type": "boolean"
+          },
+          "downloaded_at": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "local_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quality_notes": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

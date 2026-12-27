@@ -78,6 +78,27 @@ export class CollisionVFXManager {
     this.activePuffCount = 0;
     this.totalSparksEmitted = 0;
     this.totalPuffsEmitted = 0;
+    this.totalLeavesEmitted = 0;
+  }
+
+  emitLeavesBurst(x, y, z, colorHex = 0x55a630, count = 14) {
+    this.totalLeavesEmitted += count;
+    for (let i = 0; i < count; i++) {
+      const p = this.puffs[this.puffCursor];
+      this.puffCursor = (this.puffCursor + 1) % this.maxPuffs;
+      p.active = true;
+      p.x = x + (Math.random() - 0.5) * 1.4;
+      p.y = y + Math.random() * 0.8;
+      p.z = z + (Math.random() - 0.5) * 1.4;
+      p.vx = (Math.random() - 0.5) * 5.2;
+      p.vy = 1.6 + Math.random() * 3.8;
+      p.vz = (Math.random() - 0.5) * 5.2;
+      p.maxLife = 0.75 + Math.random() * 0.55;
+      p.life = p.maxLife;
+      p.size0 = 0.22;
+      p.size1 = 0.44;
+      p.colorHex = i % 3 === 0 ? colorHex : (i % 3 === 1 ? 0x3b7d34 : 0x65a346);
+    }
   }
 
   emitSparks(x, y, z, nx = 0, nz = 1, count = 18, speedScale = 1.0) {

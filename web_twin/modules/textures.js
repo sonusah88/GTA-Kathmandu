@@ -375,7 +375,7 @@ export function createKathmanduFacadeTextures() {
       ectx.fillRect(x + 28, groundY + 100, bw - 56, bh - 82);
     }
 
-    const signPalette = ["#1d4ed8", "#b91c1c", "#b45309", "#0f766e"];
+    const signPalette = ["#7c4a3a", "#5b5146", "#7a6142", "#48535c"];
     ctx.fillStyle = signPalette[bx % signPalette.length];
     ctx.fillRect(x + 8, groundY + 12, bw - 16, 62);
     ectx.fillStyle = signPalette[bx % signPalette.length];
@@ -402,26 +402,31 @@ export function createKathmanduFacadeTextures() {
 
       hctx.fillStyle = "#ececec";
       hctx.fillRect(wx - 20, wy - 24, ww + 40, 24);
-      ctx.fillStyle = "rgba(35,30,26,0.48)";
+      ctx.fillStyle = "rgba(42,38,32,0.36)";
       ctx.fillRect(wx - 20, wy - 24, ww + 40, 24);
 
-      hctx.fillStyle = "#303030";
+      // Soft sky-tinted architectural glass gradient (reduces harsh distant moire flicker)
+      const gWin = ctx.createLinearGradient(wx, wy, wx, wy + wh);
+      gWin.addColorStop(0, "#3d556e");
+      gWin.addColorStop(0.5, "#28394a");
+      gWin.addColorStop(1, "#1c2836");
+      hctx.fillStyle = "#383838";
       hctx.fillRect(wx, wy, ww, wh);
-      ctx.fillStyle = "#1d2f42";
+      ctx.fillStyle = gWin;
       ctx.fillRect(wx, wy, ww, wh);
-      ctx.strokeStyle = "#f1ece1";
-      ctx.lineWidth = 14;
+      ctx.strokeStyle = "#ded8cc";
+      ctx.lineWidth = 22;
       ctx.strokeRect(wx, wy, ww, wh);
-      ctx.fillStyle = "#e6dfd3";
-      ctx.fillRect(wx + ww / 2 - 8, wy, 16, wh);
+      ctx.fillStyle = "#d6cfc2";
+      ctx.fillRect(wx + ww / 2 - 11, wy, 22, wh);
 
-      rctx.fillStyle = "#161616"; // Highly reflective architectural glass
+      rctx.fillStyle = "#383838";
       rctx.fillRect(wx, wy, ww, wh);
 
       const emCol = warmLights[Math.floor(rnd() * warmLights.length)];
       if (emCol !== "#000000") {
         ectx.fillStyle = emCol;
-        ectx.fillRect(wx + 14, wy + 14, ww - 28, wh - 28);
+        ectx.fillRect(wx + 18, wy + 18, ww - 36, wh - 36);
       }
     }
   }
